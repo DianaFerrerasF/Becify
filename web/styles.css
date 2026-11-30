@@ -1,0 +1,1158 @@
+/* ==========================================================================
+   BECIFY — Sitio Oficial (https://becify.app)
+   Guía de Identidad Visual v1.2 (Premium Academic Tech)
+   Aplicando estándares de design-taste-frontend y ui-ux-pro-max:
+   - Ritmo de superficies contrastadas en Light Mode (#FFFCFA / #F4EFEA / #FFFFFF / Banda #7A0F1F)
+   - Diagrama arquitectónico del ecosistema (sin prometer pantallas de UI antes del prototipo)
+   - scroll-padding-top y scroll-margin-top para navegación limpia sin cortes bajo header fijo
+   ========================================================================== */
+
+:root {
+  /* 1. Paleta oficial de marca (constante en ambos temas) */
+  --brand-burgundy: #7A0F1F;
+  --brand-burgundy-dark: #560915;
+  --brand-burgundy-hover: #5E0B18;
+  --brand-crimson: #E63946;
+  --brand-gold: #D4A23A;
+  --brand-gold-soft: rgba(212, 162, 58, 0.16);
+  --brand-warm-white: #FFFCFA;
+
+  /* 2. Light Mode — Rico en matices cálidos y contraste de superficies */
+  --bg-main: #FFFCFA;              /* Blanco cálido oficial para evitar frialdad clínica */
+  --bg-alt: #F4EFEA;               /* Superficie cálida alterna para separar secciones */
+  --bg-surface: #FFFFFF;           /* Tarjetas principales elevadas en blanco puro */
+  --bg-elevated: #F9FAFB;          /* Fragmentos internos */
+  --bg-header: rgba(255, 252, 250, 0.94);
+  --text-primary: #0B0B0F;         /* Contraste 19.6:1 AAA */
+  --text-secondary: #4B5563;       /* Contraste 7.5:1 AAA */
+  --heading-accent: #7A0F1F;
+  --border-color: #E5E0DC;
+  --border-strong: rgba(122, 15, 31, 0.22);
+  --badge-bg: #FDF2F4;
+  --badge-text: #7A0F1F;
+  --badge-border: rgba(122, 15, 31, 0.22);
+  --hero-glow: radial-gradient(circle at 85% 20%, rgba(122, 15, 31, 0.08) 0%, rgba(212, 162, 58, 0.08) 38%, rgba(255, 252, 250, 0) 70%);
+  --grid-pattern: radial-gradient(rgba(122, 15, 31, 0.09) 1px, transparent 1px);
+
+  /* 3. Colores semánticos oficiales */
+  --sem-verified: #16A34A;
+  --sem-verified-bg: #ECFDF5;
+  --sem-verified-text: #15803D;
+  --sem-reminder: #F59E0B;
+  --sem-reminder-bg: #FFFBEB;
+  --sem-reminder-text: #B45309;
+
+  /* 4. Tipografía del sistema (sin dependencias externas) */
+  --font-heading: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* 5. Radios y sombras cálidas en Light Mode */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 10px 28px -6px rgba(122, 15, 31, 0.07), 0 2px 6px -1px rgba(11, 11, 15, 0.04);
+  --shadow-eco: 0 18px 40px -10px rgba(122, 15, 31, 0.11), 0 2px 10px -2px rgba(11, 11, 15, 0.05);
+}
+
+/* ==========================================================================
+   Dark Mode — Carbón neutro (#18191D -> #25272D -> #30333A)
+   Sin sombras pesadas ni negro puro (Página 4 de la guía)
+   ========================================================================== */
+[data-theme="dark"] {
+  --bg-main: #18191D;
+  --bg-alt: #1E2026;
+  --bg-surface: #25272D;
+  --bg-elevated: #30333A;
+  --bg-header: rgba(24, 25, 29, 0.94);
+  --text-primary: #F5F5F5;
+  --text-secondary: #C4C6CC;
+  --heading-accent: #F5F5F5;
+  --border-color: #3B3E46;
+  --border-strong: rgba(230, 57, 70, 0.35);
+  --badge-bg: #30333A;
+  --badge-text: #F5F5F5;
+  --badge-border: #3B3E46;
+  --hero-glow: radial-gradient(circle at 85% 20%, rgba(230, 57, 70, 0.12) 0%, rgba(212, 162, 58, 0.06) 40%, rgba(24, 25, 29, 0) 70%);
+  --grid-pattern: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+
+  --sem-verified-bg: rgba(22, 163, 74, 0.16);
+  --sem-verified-text: #86EFAC;
+  --sem-reminder-bg: rgba(245, 158, 11, 0.16);
+  --sem-reminder-text: #FDE68A;
+
+  --shadow-card: none;
+  --shadow-eco: none;
+}
+
+/* Reset y prevención de cortes al hacer clic en enlaces de ancla (#funciones, #identidad, etc.) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 88px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Skip link accesible para teclado */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 999;
+  background-color: var(--brand-burgundy);
+  color: #FFFFFF;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-crimson);
+  outline-offset: 2px;
+}
+
+/* Contenedor de bordes iguales (Equal edges) */
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Encabezado superior fijo */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-header);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-inner {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand-logo {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.logo-dark {
+  display: none;
+}
+
+[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-nav a {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.35rem 0.2rem;
+  transition: color 0.15s ease;
+}
+
+.header-nav a:hover {
+  color: var(--text-primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--badge-text);
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--sem-verified);
+  display: inline-block;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--brand-crimson);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   SECCIÓN 1: HERO (2 columnas: Propuesta de valor + Diagrama Ecosistema Becify)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  padding: 2.75rem 0 3.75rem;
+  background-image: var(--hero-glow), var(--grid-pattern);
+  background-size: 100% 100%, 24px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  animation: heroEnter 0.45s ease-out both;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--badge-text);
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.15rem;
+}
+
+.eyebrow-pill svg {
+  color: var(--brand-gold);
+  flex-shrink: 0;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.hero-title-accent {
+  color: var(--brand-burgundy);
+}
+
+[data-theme="dark"] .hero-title-accent {
+  color: var(--brand-gold);
+}
+
+.hero-lead {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.35rem;
+  max-width: 560px;
+}
+
+.hero-lead strong {
+  color: var(--text-primary);
+}
+
+/* Chips de niveles académicos */
+.levels-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+
+.level-chip {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(11, 11, 15, 0.03);
+}
+
+/* Botones de acción principales (>= 48px de alto) */
+.cta-row {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.25rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.75rem 1.4rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: #FFFFFF;
+  background-color: var(--brand-burgundy);
+  border: 2px solid var(--brand-burgundy);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(122, 15, 31, 0.22);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+[data-theme="dark"] .btn-primary {
+  border-color: var(--brand-crimson);
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-burgundy-hover);
+  border-color: var(--brand-crimson);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.75rem 1.35rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--brand-crimson);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.hero-meta-note {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero-meta-note svg {
+  color: var(--sem-verified);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   DIAGRAMA ARQUITECTÓNICO DEL ECOSISTEMA BECIFY (Hero Columna Derecha)
+   Reemplaza el prototipo de pantalla por una visualización limpia del sistema
+   ========================================================================== */
+.ecosystem-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.ecosystem-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--brand-burgundy);
+  border-radius: var(--radius-xl);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-eco);
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="dark"] .ecosystem-card {
+  border-top-color: var(--brand-gold);
+}
+
+.eco-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.eco-kicker {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.sem-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.sem-badge.verified {
+  background-color: var(--sem-verified-bg);
+  color: var(--sem-verified-text);
+}
+
+.sem-badge.reminder {
+  background-color: var(--sem-reminder-bg);
+  color: var(--sem-reminder-text);
+}
+
+.eco-node {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem;
+}
+
+.eco-node-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--brand-burgundy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .eco-node-icon {
+  color: var(--brand-crimson);
+}
+
+.eco-node-icon.is-gold {
+  color: var(--brand-burgundy);
+  background-color: var(--brand-gold-soft);
+  border-color: rgba(212, 162, 58, 0.4);
+}
+
+[data-theme="dark"] .eco-node-icon.is-gold {
+  color: var(--brand-gold);
+}
+
+.eco-node-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  margin: 0 0 0.2rem;
+}
+
+.eco-node-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.eco-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.45rem 0;
+}
+
+.eco-line {
+  height: 1px;
+  flex: 1;
+  background-color: var(--border-color);
+}
+
+.eco-pill-step {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+.eco-hub {
+  background: linear-gradient(135deg, var(--brand-burgundy) 0%, var(--brand-burgundy-dark) 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(212, 162, 58, 0.45);
+}
+
+.eco-hub-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 252, 250, 0.16);
+}
+
+.eco-hub-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.eco-hub-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #FFFFFF;
+}
+
+.eco-hub-sub {
+  font-size: 0.76rem;
+  color: var(--brand-gold);
+  font-weight: 600;
+}
+
+.eco-lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.eco-lane-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: rgba(255, 252, 250, 0.95);
+  background-color: rgba(24, 25, 29, 0.25);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+.eco-lane-item svg {
+  color: var(--brand-gold);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECCIÓN 2: ARQUITECTURA FUNCIONAL (Superficie cálida alterna --bg-alt)
+   ========================================================================== */
+.features-section {
+  background-color: var(--bg-alt);
+  padding: 3.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 2.25rem;
+}
+
+.section-kicker {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-crimson);
+  margin: 0 0 0.35rem;
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 0.6rem;
+  line-height: 1.22;
+}
+
+.section-sub {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.feature-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.feature-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--brand-burgundy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+[data-theme="dark"] .feature-icon-box {
+  color: var(--brand-gold);
+}
+
+.feature-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.feature-desc {
+  margin: 0 0 1.15rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.card-ui-fragment {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.fragment-code {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   SECCIÓN 3: BANDA EDITORIAL DE MARCA (Borgoña profundo #7A0F1F en ambos temas)
+   ========================================================================== */
+.brand-band-section {
+  background: linear-gradient(135deg, var(--brand-burgundy) 0%, var(--brand-burgundy-dark) 100%);
+  color: var(--brand-warm-white);
+  padding: 3.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand-band-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.brand-band-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-gold);
+  margin-bottom: 0.5rem;
+}
+
+.brand-band-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  color: #FFFFFF;
+  margin: 0 0 0.85rem;
+  line-height: 1.2;
+}
+
+.brand-band-text {
+  color: rgba(255, 252, 250, 0.92);
+  font-size: 1.02rem;
+  margin: 0 0 1rem;
+}
+
+.brand-band-quote {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--brand-gold);
+  margin: 1.15rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 252, 250, 0.18);
+}
+
+.etymology-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.etymology-box {
+  background-color: rgba(24, 25, 29, 0.32);
+  border: 1px solid rgba(212, 162, 58, 0.38);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+}
+
+.etymology-term {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--brand-gold);
+  margin: 0 0 0.25rem;
+}
+
+.etymology-meaning {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(255, 252, 250, 0.92);
+}
+
+/* ==========================================================================
+   SECCIÓN 4: DOS ROLES (Estudiantes e Instituciones) + CANALES OFICIALES
+   Proporción simétrica y botones alineados en la base de cada tarjeta
+   ========================================================================== */
+.roles-section {
+  padding: 3.75rem 0;
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  align-items: stretch;
+}
+
+.role-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.role-panel-tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--badge-text);
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.85rem;
+}
+
+.role-panel h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0 0 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.role-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.role-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.role-checklist svg {
+  color: var(--sem-verified);
+  flex-shrink: 0;
+  margin-top: 0.22rem;
+}
+
+.role-panel-action {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+}
+
+.role-btn {
+  width: 100%;
+  font-size: 0.94rem;
+  padding: 0.75rem 1.35rem;
+}
+
+/* Barra de canales oficiales */
+.channels-bar {
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.channels-info h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin: 0 0 0.3rem;
+  color: var(--text-primary);
+}
+
+.channels-info p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.contact-pill:hover {
+  border-color: var(--brand-crimson);
+  transform: translateY(-1px);
+}
+
+/* Páginas legales (privacidad.html y terminos.html) */
+.main-container {
+  flex: 1;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.legal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.35rem;
+  box-shadow: var(--shadow-card);
+}
+
+.legal-card h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--heading-accent);
+  margin: 0 0 0.5rem;
+}
+
+.legal-meta {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.legal-notice {
+  background-color: var(--sem-reminder-bg);
+  border: 1px solid var(--sem-reminder);
+  color: var(--sem-reminder-text);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.legal-card h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.18rem;
+  color: var(--text-primary);
+  margin: 1.6rem 0 0.5rem;
+}
+
+.legal-card p,
+.legal-card li {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.legal-card strong {
+  color: var(--text-primary);
+}
+
+.legal-card a {
+  color: var(--brand-crimson);
+  font-weight: 600;
+}
+
+/* Pie de página */
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 1.75rem 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: center;
+}
+
+.footer-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-nav a:hover {
+  color: var(--brand-crimson);
+  text-decoration: underline;
+}
+
+/* Accesibilidad: respetar reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-logo {
+    height: 34px;
+  }
+  .header-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .header-nav {
+    display: flex;
+  }
+  .cta-row {
+    flex-direction: row;
+    align-items: center;
+  }
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .brand-band-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+  }
+  .roles-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .role-btn {
+    width: auto;
+  }
+  .channels-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .legal-card {
+    padding: 2.5rem 2.25rem;
+  }
+  .footer-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero-section {
+    padding: 3.75rem 0 4.5rem;
+  }
+  .hero-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.25rem;
+  }
+}
