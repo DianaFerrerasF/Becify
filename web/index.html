@@ -5,12 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <meta name="description" content="Becify — Aplicación móvil que centraliza becas, intercambios y oportunidades académicas verificadas desde secundaria hasta doctorado.">
+  <meta name="description" content="Becify es una aplicación móvil en desarrollo que busca reunir en un solo lugar becas y oportunidades de estudio. Participa en su diseño respondiendo nuestra encuesta.">
   <title>Becify — Tu talento. Más oportunidades.</title>
+
+  <!-- Vista previa al compartir el enlace (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Becify">
+  <meta property="og:locale" content="es_DO">
+  <meta property="og:url" content="https://becify.app/">
+  <meta property="og:title" content="Becify — Tu talento. Más oportunidades.">
+  <meta property="og:description" content="Estamos construyendo una app para reunir becas y oportunidades de estudio en un solo lugar. Ayúdanos a diseñarla.">
+  <meta property="og:image" content="https://becify.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo de Becify con el texto: becas y oportunidades de estudio, en un solo lugar.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script src="theme-init.js"></script>
+
   <link rel="icon" type="image/png" href="favicon.png?v=2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/Manrope-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,10 +41,10 @@
       </a>
 
       <nav class="header-nav" aria-label="Navegación principal">
-        <a href="#funciones">Funciones</a>
-        <a href="#identidad">¿Por qué Becify?</a>
-        <a href="#perfiles">Perfiles</a>
-        <a href="#canales">Contacto</a>
+        <a href="#idea">La idea</a>
+        <a href="#estado">Estado</a>
+        <a href="#participa">Participa</a>
+        <a href="#contacto">Contacto</a>
       </nav>
 
       <div class="header-actions">
@@ -53,28 +68,21 @@
 
   <main id="contenido-principal">
     <!-- ====================================================================
-         PANTALLA 1: HERO + DIAGRAMA VISUAL DEL ECOSISTEMA BECIFY
-         (Sin prototipo de pantallas para no comprometer el diseño antes de Figma)
+         PANTALLA 1: BIENVENIDA + ESTADO REAL DEL PROYECTO
+         (Sin describir funciones como hechos: la app aún está en diseño)
          ==================================================================== -->
     <section class="hero-section" aria-labelledby="hero-heading">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow-pill">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
-            </svg>
-            <span>Aplicación móvil en diseño para iOS y Android</span>
-          </div>
-
           <h1 id="hero-heading" class="hero-title">
-            Becas y oportunidades verificadas, <span class="hero-title-accent">en un solo lugar.</span>
+            Becas y oportunidades de estudio, <span class="hero-title-accent">en un solo lugar.</span>
           </h1>
 
           <p class="hero-lead">
-            <strong>Becify</strong> centraliza convocatorias de estudio publicadas por instituciones verificadas para que descubras, filtres, guardes y des seguimiento a tu próxima beca sin perder ninguna fecha límite.
+            <strong>Becify</strong> es una aplicación móvil que estamos construyendo para reunir convocatorias de becas y programas de estudio que hoy están dispersas en muchos sitios. Todavía no está disponible para descargar.
           </p>
 
-          <div class="levels-row" aria-label="Niveles educativos cubiertos">
+          <div class="levels-row" aria-label="Niveles de estudio que contemplamos">
             <span class="level-chip">Secundaria</span>
             <span class="level-chip">Grado</span>
             <span class="level-chip">Posgrado</span>
@@ -108,123 +116,98 @@
           </p>
         </div>
 
-        <!-- Diagrama arquitectónico del ecosistema Becify (en lugar de un prototipo de pantalla) -->
-        <div class="ecosystem-stage" aria-label="Flujo de conexión segura de Becify">
-          <div class="ecosystem-card">
+        <!-- Estado del proyecto: etapas reales, sin fechas comprometidas -->
+        <div class="ecosystem-stage">
+          <section id="estado" class="ecosystem-card" aria-labelledby="estado-heading">
             <div class="eco-header">
-              <span class="eco-kicker">Cómo funciona el ecosistema</span>
-              <span class="sem-badge verified">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                Seguridad desde el diseño
-              </span>
+              <h2 id="estado-heading" class="eco-kicker">Estado del proyecto</h2>
+              <span class="sem-badge reminder">Sin fecha de lanzamiento</span>
             </div>
 
-            <!-- Nodo 1: Origen institucional -->
-            <div class="eco-node">
-              <div class="eco-node-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1m-6 4h1m4 0h1"/>
-                </svg>
-              </div>
-              <div class="eco-node-body">
-                <h2 class="eco-node-title">1. Instituciones verificadas</h2>
-                <p class="eco-node-desc">Universidades, fundaciones y centros educativos aprobados tras validar su dominio y sitio web oficial.</p>
-              </div>
-            </div>
-
-            <!-- Conector vertical -->
-            <div class="eco-connector" aria-hidden="true">
-              <span class="eco-line"></span>
-              <span class="eco-pill-step">Publican convocatorias oficiales</span>
-              <span class="eco-line"></span>
-            </div>
-
-            <!-- Nodo Central: Núcleo Becify -->
-            <div class="eco-hub">
-              <div class="eco-hub-top">
-                <img src="favicon.png?v=2" alt="Emblema oficial de Becify" class="eco-hub-icon" width="42" height="42">
+            <ol class="roadmap">
+              <li class="roadmap-step is-done">
+                <span class="roadmap-dot" aria-hidden="true"></span>
                 <div>
-                  <div class="eco-hub-name">Núcleo Centralizado Becify</div>
-                  <div class="eco-hub-sub">Tu talento. Más oportunidades.</div>
+                  <p class="roadmap-title">Idea, nombre e identidad</p>
+                  <p class="roadmap-status">Completado</p>
                 </div>
-              </div>
-              <div class="eco-lanes">
-                <div class="eco-lane-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Filtros por nivel, carrera, país y modalidad</span>
+              </li>
+              <li class="roadmap-step is-done">
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <div>
+                  <p class="roadmap-title">Reglas y diseño técnico inicial</p>
+                  <p class="roadmap-status">Completado</p>
                 </div>
-                <div class="eco-lane-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Redirección directa al enlace oficial de la beca</span>
+              </li>
+              <li class="roadmap-step is-current">
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <div>
+                  <p class="roadmap-title">Investigación con estudiantes e instituciones</p>
+                  <p class="roadmap-status">En curso · <a href="https://encuesta-becify.netlify.app/">responde la encuesta</a></p>
                 </div>
-                <div class="eco-lane-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Recordatorios a 7 días y 24 horas del cierre</span>
+              </li>
+              <li class="roadmap-step">
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <div>
+                  <p class="roadmap-title">Diseño de pantallas</p>
+                  <p class="roadmap-status">Próximo</p>
                 </div>
-              </div>
-            </div>
-
-            <!-- Conector vertical -->
-            <div class="eco-connector" aria-hidden="true">
-              <span class="eco-line"></span>
-              <span class="eco-pill-step">Descubren y dan seguimiento</span>
-              <span class="eco-line"></span>
-            </div>
-
-            <!-- Nodo 3: Estudiantes -->
-            <div class="eco-node">
-              <div class="eco-node-icon is-gold" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-              </div>
-              <div class="eco-node-body">
-                <h2 class="eco-node-title">2. Estudiantes (Secundaria a Doctorado)</h2>
-                <p class="eco-node-desc">Guardan oportunidades, registran en cuáles ya aplicaron y postulan con seguridad sin intermediarios.</p>
-              </div>
-            </div>
-          </div>
+              </li>
+              <li class="roadmap-step">
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <div>
+                  <p class="roadmap-title">Desarrollo y pruebas</p>
+                  <p class="roadmap-status">Pendiente</p>
+                </div>
+              </li>
+              <li class="roadmap-step">
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <div>
+                  <p class="roadmap-title">Lanzamiento</p>
+                  <p class="roadmap-status">Pendiente</p>
+                </div>
+              </li>
+            </ol>
+          </section>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         PANTALLA 2: PILARES FUNCIONALES CON FRAGMENTOS DE UI
+         PANTALLA 2: EL PROBLEMA Y LA DIRECCIÓN DEL PRODUCTO (SIN PROMESAS)
          ==================================================================== -->
-    <section id="funciones" class="features-section" aria-labelledby="features-heading">
+    <section id="idea" class="features-section" aria-labelledby="features-heading">
       <div class="wrap">
         <div class="section-header">
-          <p class="section-kicker">Propuesta de valor</p>
-          <h2 id="features-heading" class="section-heading">Diseñada para eliminar la dispersión y el fraude</h2>
+          <p class="section-kicker">La idea</p>
+          <h2 id="features-heading" class="section-heading">Las oportunidades existen, pero están dispersas</h2>
           <p class="section-sub">
-            Cada decisión técnica prioriza la claridad de los requisitos, la seguridad de los enlaces y la protección de los datos estudiantiles.
+            Las convocatorias de becas suelen publicarse en portales, redes sociales y sitios institucionales distintos. Eso hace fácil perder una fecha límite o encontrar información desactualizada. Estas son las ideas en las que trabajamos; pueden cambiar según lo que aprendamos de la encuesta y de las pruebas.
           </p>
         </div>
 
         <div class="features-grid">
-          <!-- Pilar 1 -->
+          <!-- Idea 1 -->
           <article class="feature-card">
             <div>
               <div class="feature-icon-box" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M21 21l-4.35-4.35"/>
                 </svg>
               </div>
-              <h3 class="feature-title">Filtros por nivel, carrera y país</h3>
+              <h3 class="feature-title">Encontrar en un solo lugar</h3>
               <p class="feature-desc">
-                Explora oportunidades desde secundaria hasta doctorado filtrando por tu carrera específica (o convocatorias abiertas a todas las carreras), país de estudio y modalidad.
+                Queremos que puedas explorar oportunidades de estudio según tu nivel, tu área y el país donde quieres estudiar.
               </p>
             </div>
             <div class="card-ui-fragment">
-              <span class="fragment-code">Nivel · Carrera · País</span>
-              <span class="sem-badge verified">Lectura libre</span>
+              <span class="fragment-code">Búsqueda y filtros</span>
+              <span class="sem-badge reminder">En diseño</span>
             </div>
           </article>
 
-          <!-- Pilar 2 -->
+          <!-- Idea 2 -->
           <article class="feature-card">
             <div>
               <div class="feature-icon-box" aria-hidden="true">
@@ -233,34 +216,34 @@
                   <path d="M9 12l2 2 4-4"/>
                 </svg>
               </div>
-              <h3 class="feature-title">Verificación institucional anti-fraude</h3>
+              <h3 class="feature-title">Fuentes confiables</h3>
               <p class="feature-desc">
-                Ninguna cuenta institucional publica en automático: verificamos dominio oficial y sitio web antes de aprobarla, y cada beca enlaza directamente a su portal oficial.
+                Nuestro objetivo es que solo publiquen instituciones revisadas y que cada oportunidad lleve a su sitio oficial.
               </p>
             </div>
             <div class="card-ui-fragment">
-              <span class="fragment-code">Aprobación manual</span>
-              <span class="sem-badge verified">Enlace oficial</span>
+              <span class="fragment-code">Revisión de instituciones</span>
+              <span class="sem-badge reminder">En diseño</span>
             </div>
           </article>
 
-          <!-- Pilar 3 -->
+          <!-- Idea 3 -->
           <article class="feature-card">
             <div>
               <div class="feature-icon-box" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <path d="M16 2v4M8 2v4M3 10h18"/>
                 </svg>
               </div>
-              <h3 class="feature-title">Seguimiento y alertas de cierre</h3>
+              <h3 class="feature-title">No perder fechas límite</h3>
               <p class="feature-desc">
-                Guarda becas en tu lista privada, marca aquellas en las que ya aplicaste y recibe recordatorios configurables 7 días y 24 horas antes del cierre de la convocatoria.
+                Estamos explorando formas de guardar las oportunidades que te interesan y recordarte cuándo cierran.
               </p>
             </div>
             <div class="card-ui-fragment">
-              <span class="fragment-code">Avisos: 7d · 24h</span>
-              <span class="sem-badge reminder">Configurable</span>
+              <span class="fragment-code">Guardar y recordar</span>
+              <span class="sem-badge reminder">En diseño</span>
             </div>
           </article>
         </div>
@@ -268,7 +251,7 @@
     </section>
 
     <!-- ====================================================================
-         PANTALLA 3: BANDA EDITORIAL DE MARCA (#7A0F1F) — ¿POR QUÉ BECIFY?
+         PANTALLA 3: BANDA DE MARCA (VERSIÓN BREVE)
          ==================================================================== -->
     <section id="identidad" class="brand-band-section" aria-labelledby="story-heading">
       <div class="wrap brand-band-grid">
@@ -277,47 +260,29 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
             </svg>
-            <span>Identidad y propósito</span>
+            <span>Por qué Becify</span>
           </span>
-          <h2 id="story-heading" class="brand-band-title">¿Por qué elegimos el nombre Becify?</h2>
+          <h2 id="story-heading" class="brand-band-title">«Beca» + «-ify»</h2>
           <p class="brand-band-text">
-            Elegimos el nombre <strong>Becify</strong> porque representa nuestra misión: acercar las oportunidades educativas a quienes tienen el talento, la dedicación y la determinación de alcanzar sus metas.
-          </p>
-          <p class="brand-band-text">
-            Buscábamos un nombre corto, moderno, fácil de recordar y con personalidad tecnológica, pero con un significado directamente ligado a lo que queremos impulsar: el desarrollo académico y profesional de las personas.
+            Unimos el propósito central del proyecto, las becas, con un sufijo que transmite transformación y acción. Queremos acercar las oportunidades educativas a quienes tienen el talento y la determinación para alcanzarlas.
           </p>
           <p class="brand-band-quote">
-            “Becify es más que encontrar una beca; es convertir el esfuerzo y el talento en oportunidades para construir un mejor futuro.”
+            “Becify: porque el talento merece oportunidades.”
           </p>
-        </div>
-
-        <div class="etymology-cards">
-          <div class="etymology-box">
-            <h3 class="etymology-term">«Beca»</h3>
-            <p class="etymology-meaning">
-              Refleja el propósito central de nuestra plataforma: democratizar el acceso a becas, intercambios y programas de mérito académico.
-            </p>
-          </div>
-          <div class="etymology-box">
-            <h3 class="etymology-term">«-ify»</h3>
-            <p class="etymology-meaning">
-              Sufijo que transmite transformación, innovación y acción: convertir la búsqueda dispersa en un camino claro y seguro.
-            </p>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         PANTALLA 4: DOS PERFILES + CANALES OFICIALES DE COMUNICACIÓN
+         PANTALLA 4: PARTICIPACIÓN + AVISO DE SEGURIDAD + CONTACTO
          ==================================================================== -->
-    <section id="perfiles" class="roles-section" aria-labelledby="roles-heading">
+    <section id="participa" class="roles-section" aria-labelledby="roles-heading">
       <div class="wrap">
         <div class="section-header">
           <p class="section-kicker">Participa en el diseño</p>
-          <h2 id="roles-heading" class="section-heading">Un ecosistema pensado para estudiantes e instituciones</h2>
+          <h2 id="roles-heading" class="section-heading">Ayúdanos a construir Becify</h2>
           <p class="section-sub">
-            Tu opinión en nuestra encuesta anónima nos permite construir exactamente las herramientas que necesitas.
+            Tus respuestas nos ayudan a decidir qué construir primero. La encuesta toma unos 3 minutos.
           </p>
         </div>
 
@@ -325,25 +290,25 @@
           <article class="role-panel">
             <div class="role-panel-content">
               <span class="role-panel-tag">Estudiantes</span>
-              <h3>Para quienes buscan su próxima oportunidad</h3>
+              <h3>Si buscas becas u oportunidades de estudio</h3>
               <ul class="role-checklist">
                 <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Exploración libre del catálogo de becas sin necesidad de subir documentos sensibles.</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  <span>Cómo buscas oportunidades hoy y dónde las encuentras.</span>
                 </li>
                 <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Lista privada de becas guardadas y registro personal de postulaciones (<em>"Ya apliqué"</em>).</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  <span>Qué información te falta al momento de decidir si aplicar.</span>
                 </li>
                 <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Protección especial para estudiantes de secundaria (13 a 17 años) con validación de su tutor legal.</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  <span>Qué te ayudaría a no perder una convocatoria.</span>
                 </li>
               </ul>
             </div>
             <div class="role-panel-action">
               <a href="https://encuesta-becify.netlify.app/" class="btn-primary role-btn">
-                <span>Contestar encuesta como Estudiante</span>
+                <span>Responder como estudiante</span>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7"/>
                 </svg>
@@ -354,25 +319,25 @@
           <article class="role-panel">
             <div class="role-panel-content">
               <span class="role-panel-tag">Instituciones</span>
-              <h3>Para universidades, fundaciones y entidades oferentes</h3>
+              <h3>Si ofreces becas o programas de estudio</h3>
               <ul class="role-checklist">
                 <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Perfil institucional verificado con insignia de confianza oficial dentro de la app.</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  <span>Cómo difunden hoy sus convocatorias.</span>
                 </li>
                 <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Difusión segmentada por nivel académico, área de estudio, país y modalidad.</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  <span>Qué dificultades encuentran para llegar a más estudiantes.</span>
                 </li>
                 <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Redirección directa al formulario o portal oficial de su propia institución.</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  <span>Qué necesitarían para confiar en una plataforma como Becify.</span>
                 </li>
               </ul>
             </div>
             <div class="role-panel-action">
               <a href="https://encuesta-becify.netlify.app/" class="btn-secondary role-btn">
-                <span>Contestar encuesta como Institución</span>
+                <span>Responder como institución</span>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7"/>
                 </svg>
@@ -381,11 +346,23 @@
           </article>
         </div>
 
+        <!-- Aviso de seguridad: protege contra suplantación mientras la app no existe -->
+        <aside class="safety-notice" aria-labelledby="aviso-heading">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <path d="M12 9v4M12 17h.01"/>
+          </svg>
+          <div>
+            <h3 id="aviso-heading">Aviso importante</h3>
+            <p>Becify todavía no está disponible y hoy no solicita pagos, contraseñas ni documentos por ningún medio. Si alguien te los pide en nombre de Becify, no los envíes y escríbenos.</p>
+          </div>
+        </aside>
+
         <!-- Barra de canales oficiales -->
-        <div id="canales" class="channels-bar">
+        <div id="contacto" class="channels-bar">
           <div class="channels-info">
             <h3>Canales oficiales de comunicación</h3>
-            <p>Escríbenos directamente para consultas institucionales, alianzas o verificación del proyecto:</p>
+            <p>Escríbenos para consultas institucionales, alianzas o para verificar el proyecto:</p>
           </div>
           <div class="contact-links">
             <span data-email-slot data-pill-style></span>
@@ -396,9 +373,6 @@
               </svg>
               <span>@becifyapp</span>
             </a>
-            <a href="https://encuesta-becify.netlify.app/" class="contact-pill">
-              <span>Encuesta activa (3 min) &rarr;</span>
-            </a>
           </div>
         </div>
       </div>
@@ -408,7 +382,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>
-        <strong>Becify</strong> · Porque el talento merece oportunidades.
+        <strong>Becify</strong> · Proyecto en desarrollo · Porque el talento merece oportunidades.
       </div>
       <nav class="footer-nav" aria-label="Enlaces legales y de navegación">
         <a href="index.html">Inicio</a>
