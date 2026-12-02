@@ -3,7 +3,7 @@
 | Metadato | Detalle |
 | :--- | :--- |
 | **Dirección visual** | Premium Academic Tech |
-| **Versión** | `1.2` |
+| **Versión** | `1.3` (el PDF sigue en `1.1`: pendiente de regenerar con estos cambios) |
 | **Eslogan oficial** | *Tu talento. Más oportunidades.* |
 | **Lema de marca** | *Becify: porque el talento merece oportunidades.* |
 | **Issue vinculado** | [#12](https://github.com/DianaFerrerasF/Becify/issues/12) (`Definir identidad visual: logo y colores`) |
@@ -41,6 +41,19 @@ Buscábamos un nombre corto, moderno, fácil de recordar y con personalidad tecn
 - No estirar, inclinar, recolorear ni aplicar sombras pesadas sobre los logotipos.
 - Para fondos oscuros, utilizar siempre la variante negativa aprobada ([becify_logo_dark.png](./becify_logo_dark.png)) en lugar de aplicar filtros de inversión automática (`invert()`), preservando intactos el Dorado (`#D4A23A`) y el Carmesí (`#E63946`).
 
+### Tamaños mínimos y área de protección *(propuesta v1.3, por validar)*
+- **Logo horizontal con eslogan:** usar solo con **200 px de ancho o más** en pantalla. Por debajo, el eslogan deja de leerse.
+- **Logo horizontal sin eslogan:** para encabezados y tamaños pequeños (desde **120 px** de ancho). *Activo pendiente de crear.*
+- **Isotipo:** mínimo **24 px**. Para favicon (16–32 px) se recomienda una **versión simplificada** del símbolo (menos detalles). *Activo pendiente de crear.*
+- **Área de protección:** dejar alrededor del logo un espacio libre igual a la altura de la letra «B» de *Becify*.
+
+### Activos pendientes
+| Activo | Motivo |
+| :--- | :--- |
+| Logos en **SVG** (vector) | Escalar sin pixelarse (impresión, banners) y exportar PNG livianos. Hoy `Becify_wordmark.png` pesa ~19 MB. |
+| Logo horizontal **sin eslogan** (claro y oscuro) | Encabezados de la web y la app, donde el eslogan es ilegible. |
+| Isotipo **simplificado** | Favicon y tamaños menores a 32 px. |
+
 ---
 
 ## 3. Paleta oficial de marca
@@ -65,7 +78,7 @@ La paleta institucional permanece constante en ambos temas; las superficies de i
 | `Background` | `#FFFFFF` | — | Fondo general de pantalla |
 | `Surface / Card` | `#F9FAFB` | — | Tarjetas de becas y contenedores |
 | `Primary text` | `#0B0B0F` | **`19.64:1` (AAA)** | Títulos y texto principal de lectura |
-| `Secondary text` | `#4B5563` | **`7.23:1` (AAA)** | Metadatos, fechas y texto secundario |
+| `Secondary text` | `#4B5563` | **`7.56:1` (AAA)** | Metadatos, fechas y texto secundario |
 | `Border` | `#E5E7EB` | — | Divisores y bordes sutiles de tarjetas |
 | `Primary action` | `#7A0F1F` | **`10.96:1` (AAA con texto `#FFFFFF`)** | Botones CTA y filtros activos |
 | `Accent` | `#E63946` | **`4.17:1` (AA Large / UI)** | Acentos, bordes activos e iconos destacados |
@@ -94,20 +107,24 @@ Construido sin negro puro (`#000000`) ni grises azulados, diferenciando la profu
 
 Los estados deben combinar siempre **color + icono + etiqueta de texto** (no depender únicamente del color):
 
-| Estado | HEX | Uso en Becify |
-| :--- | :---: | :--- |
-| **Institución verificada** | `#16A34A` | Insignia de confianza institucional (aprobada por admin) |
-| **Recordatorio · 7 días** | `#F59E0B` | Aviso preventivo de fecha límite próxima |
-| **Alerta · 24 horas** | `#DC2626` | Vencimiento urgente de convocatoria o error de validación |
-| **Ya apliqué** | `#EC4899` | Indicador de seguimiento personal en becas guardadas |
-| **Aplicación confirmada** | `#16A34A` | Confirmación de estado (aplicaciones internas en Fase 2) |
+| Estado | HEX base | Texto en Light Mode | Texto en Dark Mode | Uso en Becify |
+| :--- | :---: | :---: | :---: | :--- |
+| **Institución verificada** | `#16A34A` | `#15803D` (5.02:1) | `#4ADE80` (8.57:1) | Insignia de confianza institucional (aprobada por admin) |
+| **Recordatorio · 7 días** | `#F59E0B` | `#B45309` (5.02:1) | `#FBBF24` (8.94:1) | Aviso preventivo de fecha límite próxima |
+| **Alerta · 24 horas** | `#DC2626` | `#DC2626` (4.83:1) | `#F87171` (5.40:1) | Vencimiento urgente de convocatoria o error de validación |
+| **Ya apliqué** | `#EC4899` | `#BE185D` (6.04:1) | `#F472B6` (5.64:1) | Indicador de seguimiento personal en becas guardadas |
+| **Aplicación confirmada** | `#16A34A` | `#15803D` (5.02:1) | `#4ADE80` (8.57:1) | Confirmación de estado (aplicaciones internas en Fase 2) |
+
+> **Regla de contraste para estados:** el **HEX base** se usa en iconos, rellenos y bordes. Para **texto**, usar la variante de su tema: los HEX base no alcanzan 4.5:1 sobre blanco (verde `3.30:1`, ámbar `2.15:1`, rosa `3.53:1`). Contrastes calculados sobre `#FFFFFF` (Light) y `#25272D` (Dark).
 
 ---
 
 ## 5. Tipografía, componentes y estructura en Flutter
 
 - **Marca y encabezados:** `Manrope` (`Bold 700` / `SemiBold 600`).
-- **Lectura y contenido:** `Inter` (`Regular 400` / `Medium 500`).
+- **Lectura y contenido:** `Inter` (`Regular 400` / `Medium 500`). En la web también se usa `SemiBold 600` para etiquetas y enlaces.
+- **Carga de fuentes:** incluir los archivos en el proyecto (app: `assets/google_fonts/`; web: `web/fonts/`) en lugar de descargarlas de Google en cada uso, por privacidad y uso sin conexión.
+- **Navegación inferior (pendiente de decisión):** la guía PDF v1.1 nombra una pestaña *Postulaciones*, pero en el MVP no se postula dentro de la app: cada oportunidad enlaza a su sitio oficial (RN-18) y el estudiante solo marca *Ya apliqué*. Alternativas a evaluar en Figma: *Seguimiento* o *Mis becas*.
 - **Organización recomendada en el proyecto Flutter (`app/`):**
 
 ```text
