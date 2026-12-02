@@ -1,7 +1,7 @@
 ## Resumen de cambios
 Describe brevemente qué implementa o corrige este Pull Request.
 
-**Issue vinculado:** Closes #
+**Issue vinculado:** `Closes #`
 
 ## Tipo de cambio
 - [ ] Nueva funcionalidad (`feat`)

@@ -138,7 +138,6 @@ Al finalizar cada Sprint y fusionar el PR de `develop` hacia `main`, se genera u
   5. `Hecho` (Cumple el *Definition of Done* y fue fusionado a `develop`, listo para el PR de cierre de Sprint hacia `main`)
 - **Trazabilidad:** Cada **GitHub Issue** corresponde a una Historia de Usuario o tarea técnica, y cada **Milestone** corresponde a un Sprint (`Sprint 0`, `Sprint 1`, etc.).
 - **Etiquetas Oficiales (*Labels*):** `frontend`, `database`, `security`, `docs`, `bug`.
-- **Tipos de Issue (*Issue Types*):** todo Issue debe tener tipo `Feature` (historia de usuario), `Task` (tarea técnica o documental) o `Bug` (error). Se asigna automáticamente al usar la plantilla correspondiente en `.github/ISSUE_TEMPLATE/`.
 - **Seguridad Automatizada en GitHub:** Activación obligatoria de **Dependabot** (alertas de dependencias vulnerables en Flutter/terceros) y **Secret Scanning** (bloqueo de llaves o tokens expuestos accidentalmente).
 
 ---

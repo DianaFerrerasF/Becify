@@ -3,7 +3,6 @@ name: Reporte de bug
 about: Reportar un error o comportamiento inesperado en Becify
 title: "[Bug] "
 labels: bug
-type: Bug
 assignees: ""
 ---
 

@@ -3,7 +3,6 @@ name: Historia de usuario / Feature
 about: Crear una historia de usuario del Product Backlog de Becify
 title: "[Historia] "
 labels: ""
-type: Feature
 assignees: ""
 ---
 
