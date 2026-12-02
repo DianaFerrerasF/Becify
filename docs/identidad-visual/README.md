@@ -35,6 +35,12 @@ Buscábamos un nombre corto, moderno, fácil de recordar y con personalidad tecn
 | [becify_icon_1x.png](./becify_icon_1x.png) | **Isotipo** / símbolo aislado sin wordmark (fondo transparente) | Emblemas, marcadores, avatares internos y usos sin texto |
 | [Becify_wordmark.png](./Becify_wordmark.png) | **Logotipo horizontal principal** (símbolo + nombre + eslogan) | Splash/portada en Light Mode, encabezados y presentaciones claras |
 | [becify_logo_dark.png](./becify_logo_dark.png) | **Logotipo horizontal negativo** (en Blanco cálido `#FFFCFA`) | Encabezados, splash y superficies en Dark Mode (`#18191D` / `#25272D`) |
+| [becify_logo_sin_eslogan.svg](./becify_logo_sin_eslogan.svg) · [PNG](./becify_logo_sin_eslogan.png) | **Logotipo horizontal sin eslogan** (vector, fondo transparente) | Encabezados de la web y la app, y tamaños pequeños en Light Mode |
+| [becify_logo_sin_eslogan_dark.svg](./becify_logo_sin_eslogan_dark.svg) · [PNG](./becify_logo_sin_eslogan_dark.png) | **Logotipo horizontal sin eslogan, negativo** (Blanco cálido `#FFFCFA`) | Encabezados y tamaños pequeños en Dark Mode |
+| [becify_isotipo.svg](./becify_isotipo.svg) · [PNG](./becify_isotipo.png) | **Isotipo en vector** (fondo transparente) | Usos sin texto a cualquier tamaño (≥ 24 px) |
+| [becify_isotipo_dark.svg](./becify_isotipo_dark.svg) | **Isotipo negativo en vector** | Usos sin texto sobre fondos oscuros |
+
+> **Origen de los vectores (v1.3):** los SVG se generaron por **vectorización automática** de los PNG oficiales, reduciendo la imagen a los colores de marca. Limitaciones conocidas: el degradado dorado del arco y la estrella queda como un tono plano y, en ampliaciones muy grandes, los bordes muestran leves irregularidades heredadas del original. El logotipo **con eslogan** se mantiene en PNG porque la vectorización automática pierde detalles del texto (tildes y puntos).
 
 ### Reglas de uso de logotipos
 - No confundir el **App Icon** con el **logo horizontal** ni añadir el wordmark dentro del icono cuadrado.
@@ -43,16 +49,19 @@ Buscábamos un nombre corto, moderno, fácil de recordar y con personalidad tecn
 
 ### Tamaños mínimos y área de protección *(propuesta v1.3, por validar)*
 - **Logo horizontal con eslogan:** usar solo con **200 px de ancho o más** en pantalla. Por debajo, el eslogan deja de leerse.
-- **Logo horizontal sin eslogan:** para encabezados y tamaños pequeños (desde **120 px** de ancho). *Activo pendiente de crear.*
-- **Isotipo:** mínimo **24 px**. Para favicon (16–32 px) se recomienda una **versión simplificada** del símbolo (menos detalles). *Activo pendiente de crear.*
+- **Logo horizontal sin eslogan:** para encabezados y tamaños pequeños (desde **120 px** de ancho).
+- **Isotipo:** mínimo **24 px**.
+- **Favicon:** se mantiene el **App Icon** actual en `web/favicon.ico` (16, 32 y 48 px), `web/favicon.png` (128 px, esquinas transparentes) y `web/apple-touch-icon.png` (180 px). Una versión simplificada del símbolo para tamaños menores a 32 px queda en evaluación.
 - **Área de protección:** dejar alrededor del logo un espacio libre igual a la altura de la letra «B» de *Becify*.
 
 ### Activos pendientes
-| Activo | Motivo |
+| Activo | Estado |
 | :--- | :--- |
-| Logos en **SVG** (vector) | Escalar sin pixelarse (impresión, banners) y exportar PNG livianos. Hoy `Becify_wordmark.png` pesa ~19 MB. |
-| Logo horizontal **sin eslogan** (claro y oscuro) | Encabezados de la web y la app, donde el eslogan es ilegible. |
-| Isotipo **simplificado** | Favicon y tamaños menores a 32 px. |
+| Logos en **SVG** (vector) | ✅ Isotipo y logo sin eslogan (v1.3). Pendiente: logo **con eslogan** en SVG (redibujo o texto real). |
+| Logo horizontal **sin eslogan** (claro y oscuro) | ✅ Disponible en SVG y PNG (v1.3). |
+| Degradado dorado en los SVG | ⏳ Pendiente: los vectores automáticos lo aplanan. |
+| Isotipo **simplificado** | ⏳ En evaluación. Por ahora el favicon usa el App Icon actual. |
+| Logos actualizados en la app (`app/assets/branding/`) | ⏳ Pendiente de integrar tras el PR de la base Flutter. |
 
 ---
 
