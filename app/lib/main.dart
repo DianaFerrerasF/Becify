@@ -1,12 +1,14 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/config/env_config.dart';
 import 'core/theme/app_theme.dart';
 import 'src/routes.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await EnvConfig.load();
+  // Usa solo las fuentes empaquetadas en assets/google_fonts/:
+  // evita descargas en tiempo de ejecución (privacidad y uso sin conexión).
+  GoogleFonts.config.allowRuntimeFetching = false;
   runApp(const BecifyApp());
 }
 

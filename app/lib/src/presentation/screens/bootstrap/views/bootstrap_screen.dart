@@ -124,8 +124,8 @@ class BootstrapScreen extends StatelessWidget {
                             ),
                             Text(
                               EnvConfig.hasSupabaseCredentials
-                                  ? 'Variables locales cargadas de forma segura.'
-                                  : 'Sin .env local cargado (copia .env.example a .env).',
+                                  ? 'Variables de entorno recibidas al compilar.'
+                                  : 'Sin variables de entorno (ver app/README.md).',
                               style: theme.textTheme.bodySmall,
                             ),
                           ],
