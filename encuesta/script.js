@@ -188,6 +188,18 @@ function setupFormInteractions(formEl) {
     const isValid = validateForm(formEl);
     if (!isValid) {
       event.preventDefault();
+      return;
+    }
+    // Evita envíos repetidos (doble clic): desactiva el botón mientras se envía
+    const submitBtn = formEl.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      if (submitBtn.disabled) {
+        event.preventDefault();
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
+      submitBtn.textContent = "Enviando…";
     }
   });
 }
