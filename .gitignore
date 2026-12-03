@@ -124,3 +124,11 @@ app.*.symbols
 .env
 *.key
 secrets/
+
+
+# Becify: versionar las versiones exactas de los paquetes de la app
+!app/pubspec.lock
+
+# Archivos locales del IDE (no se suben)
+/.idea/
+*.iml
