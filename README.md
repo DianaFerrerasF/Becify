@@ -16,8 +16,8 @@ Las convocatorias de becas y programas académicos suelen encontrarse dispersas 
 
 | Integrante | Especialidad | Rol en el Proyecto |
 | :--- | :--- | :--- |
-| **Diana Estephan Ferreras Feliz** | Ingeniería de Software (INTEC) | **Scrum Master**, Líder de Frontend Móvil (**Flutter / Dart**) & Diseño **UI/UX (Figma)** |
-| **Deurys Mercedes Batista** | Ciberseguridad | **Líder de Ciberseguridad**, Análisis Forense, Base de Datos Relacional (**PostgreSQL**) & Backend (**Supabase / RLS**) |
+| **Diana Estephan Ferreras Feliz** | Ingeniería de Software | **Scrum Master**, Líder de Frontend Móvil (**Flutter / Dart**) & Diseño **UI/UX (Figma)** |
+| **Deurys Mercedes Batista** | Ingenieria en Ciberseguridad | **Líder de Ciberseguridad**, Base de Datos Relacional (**PostgreSQL**) & Backend (**Supabase / RLS**) |
 
 ---
 
