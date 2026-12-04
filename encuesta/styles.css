@@ -3,6 +3,13 @@
    Diseño Mobile-First, Accesible (WCAG AA), Light Mode y Dark Mode (Carbón neutro).
    ========================================================================== */
 
+/* Tipografías oficiales alojadas en fonts/ (sin solicitudes a servidores de terceros).
+   Inter y Manrope — SIL Open Font License 1.1 (ver fonts/OFL-*.txt) */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Inter-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Inter-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Manrope-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Manrope-Bold.woff2") format("woff2"); }
+
 :root {
   /* 1. Paleta oficial de marca (constante en ambos temas) */
   --brand-burgundy: #7A0F1F;       /* Borgoña profundo: CTA y color primario */
