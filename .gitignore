@@ -132,3 +132,6 @@ secrets/
 # Archivos locales del IDE (no se suben)
 /.idea/
 *.iml
+
+# Encuesta: nunca versionar respuestas exportadas (datos de participantes)
+encuesta/**/*.csv
