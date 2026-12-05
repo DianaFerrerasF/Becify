@@ -18,3 +18,7 @@
   }
   document.documentElement.setAttribute("data-theme", theme);
 })();
+
+// Marca que JavaScript está activo: los estados iniciales de las animaciones
+// solo se aplican con esta clase, así el contenido nunca queda oculto sin JS.
+document.documentElement.classList.add("js");
