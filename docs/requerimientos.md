@@ -97,7 +97,7 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 
 | ID | Título | Requerimiento | Prioridad | Origen | Evidencia | Estado | Issue |
 |---|---|---|---|---|---|---|---|
-| RF-24 | Publicación asistida | Como administrador, quiero publicar convocatorias públicas de instituciones aún no registradas, marcadas como "Revisada por Becify" y con enlace a la fuente oficial. | — | Equipo | Riesgo: pocas instituciones registradas al lanzar. | Propuesto | — |
+| RF-24 | Publicación asistida | Como administrador, quiero publicar convocatorias públicas de instituciones aún no registradas, marcadas como "Revisada por Becify" y con enlace a la fuente oficial. | — | Equipo | Riesgo: pocas instituciones registradas al lanzar (R-01 en Visión y alcance). | Propuesto | — |
 
 ### Módulo 3. Seguimiento
 
