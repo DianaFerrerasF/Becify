@@ -119,12 +119,6 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 | RF-29 | Resumen de nuevas oportunidades | Como estudiante, quiero recibir un resumen de nuevas oportunidades que coinciden con mis intereses, si lo activo en mis preferencias. | Importante | RN-29, RN-30, Encuesta | P7: 80 % quiere este aviso (IC 66–90 %). | Aprobado* | — |
 | RF-30 | Bandeja de avisos | Como estudiante, quiero ver mis avisos en una bandeja dentro de la app aunque no haya permitido las notificaciones push. | Importante | RN-32 | — | Aprobado | — |
 
-**Criterios de aceptación de RNF-04:**
-- Se rechaza al publicar (RF-21 y RF-24) cualquier enlace que no empiece con `https://`, con un mensaje claro de por qué.
-- Se rechazan direcciones IP, `localhost`, redes internas y acortadores (por ejemplo, bit.ly), porque ocultan el destino real.
-- Si el dominio del enlace no coincide con el dominio verificado de la institución (RN-10), se muestra un aviso a quien publica y el administrador lo revisa.
-- El enlace se abre en el navegador del sistema, no dentro de la app.
-
 **Criterios de aceptación de RF-26:**
 - El permiso se pide en contexto (al guardar la primera oportunidad o al activar un aviso), nunca al abrir la app por primera vez.
 - Antes del aviso del sistema, la app explica en una pantalla breve para qué sirven las notificaciones.
