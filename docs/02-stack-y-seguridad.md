@@ -5,7 +5,7 @@
 | :--- | :--- |
 | **Código de Documento** | `DOC-02-ARCH-SEC` |
 | **Nombre del Producto** | **Becify** |
-| **Versión** | `1.1.0` |
+| **Versión** | `1.2.0` |
 | **Estado** | Aprobado — Baseline Sprint 0 |
 | **Autores** | **Deurys Mercedes Batista** (Líder de Ciberseguridad, Base de Datos Relacional & Backend)<br>**Diana Estephan Ferreras Feliz** (Líder de Frontend Móvil Flutter/UI & Scrum Master) |
 
@@ -83,20 +83,9 @@ flowchart LR
 
 ## 4. Decisiones Arquitectónicas (ADRs)
 
-### ADR-01: Elección de Flutter Nativo frente a Progressive Web App (PWA)
-- **Contexto:** Se evaluó construir una PWA para evitar la compilación móvil nativa.
-- **Decisión:** Construir una aplicación móvil compilada nativamente con **Flutter**.
-- **Justificación Técnica:**
-  1. En **iOS (iPhone)**, las notificaciones Web Push de una PWA solo funcionan si el usuario instala manualmente la página en su pantalla de inicio, lo cual degrada severamente la tasa de recepción de alertas de vencimiento de becas.
-  2. Flutter compila a código nativo ARM, ofreciendo notificaciones push de primer nivel en Android e iOS, mejor rendimiento en listas y filtros, y acceso seguro al llavero del sistema operativo para resguardar tokens de sesión.
-
-### ADR-02: Elección de Supabase (PostgreSQL) frente a Firebase Firestore (NoSQL)
-- **Contexto:** Se evaluó utilizar la suite completa de Firebase (incluyendo Cloud Firestore como base de datos).
-- **Decisión:** Adoptar **Supabase (PostgreSQL)** para datos, autenticación y backend, manteniendo de Firebase únicamente **FCM** para notificaciones push.
-- **Justificación Técnica:**
-  1. El dominio del problema es intrínsecamente **relacional**: oportunidades vinculadas a instituciones verificadas, niveles educativos, áreas de estudio, países, usuarios y estados de postulación.
-  2. Las búsquedas combinadas y filtros multicriterio en el feed se resuelven de forma óptima, consistente y sin duplicación de datos mediante consultas SQL indexadas en PostgreSQL, mientras que en bases orientadas a documentos (NoSQL) imponen limitaciones en consultas compuestas y costos por lectura.
-  3. **Row Level Security (RLS)** de PostgreSQL permite definir reglas criptográficas y declarativas de control de acceso directamente sobre las tablas.
+Las decisiones de arquitectura se registran en [`docs/adr/`](./adr/README.md), un archivo por decisión. Allí se encuentran, entre otras:
+- [ADR-0001: Flutter nativo frente a PWA](./adr/0001-flutter-nativo-frente-a-pwa.md)
+- [ADR-0002: Supabase (PostgreSQL) frente a Firebase Firestore](./adr/0002-supabase-postgresql-frente-a-firestore.md)
 
 ---
 
