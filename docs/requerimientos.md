@@ -2,7 +2,7 @@
 
 | Dato | Valor |
 |---|---|
-| Versión del documento | 0.4 (borrador) |
+| Versión del documento | 1.0 |
 | Última actualización | 5 de diciembre de 2026 |
 | Relacionado con | [Reglas de negocio](sprint-0/01-reglas-de-negocio.md) · [Visión y alcance](01-vision-y-alcance.md) |
 
