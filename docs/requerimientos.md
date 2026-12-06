@@ -272,6 +272,7 @@ Ninguno de estos puntos es una opinión legal; deben confirmarse con asesoría.
 | C-3 | Qué secciones de la oportunidad son obligatorias. | D-2 | RF-17 |
 | C-4 | A qué hora se envía el resumen de nuevas oportunidades. | D-3 | RF-29 |
 | C-5 | Metas medibles (con números y plazo) para empezar la versión 2.0. | Equipo | Sección 3 |
+| C-6 | ¿La búsqueda por texto entra al MVP? Visión y alcance (RF-04, sección 6.1) la incluye, pero este documento no la recoge ni la descarta. | Equipo | RF-18 |
 
 ---
 
