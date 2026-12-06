@@ -165,6 +165,15 @@ Aplican a todos los módulos.
 | RNF-09 | Notificaciones configurables | El usuario elige qué avisos recibir y nunca recibe dos veces el mismo aviso. | Importante | RN-30, RN-31, Encuesta | Respuestas abiertas: 2 menciones sobre exceso de mensajes. | Aprobado | — |
 | RNF-10 | Contenido claro | La información de cada oportunidad debe ser fácil de entender (lenguaje claro e interfaz intuitiva). | Importante | Encuesta | Respuestas abiertas: pocas menciones. | Aprobado | #20 |
 | RNF-11 | Accesibilidad | La interfaz cumple WCAG AA (contraste, tamaño de áreas táctiles y compatibilidad con lectores de pantalla). | Importante | Equipo | — | Aprobado | — |
+| RNF-12 | Cifrado en tránsito | Toda comunicación entre la app, Supabase y FCM viaja cifrada (HTTPS con TLS 1.2 o superior). | Crítico | Equipo | OWASP MASVS (comunicación segura). Antes RNF-01 en `02-stack-y-seguridad.md`. | Aprobado | — |
+| RNF-13 | Rendimiento del listado | Las consultas filtradas del listado responden en menos de 500 ms por página, medido con un volumen de datos realista. | Importante | Equipo | Antes RNF-03 en `02-stack-y-seguridad.md`. | Aprobado | — |
+| RNF-14 | Cambios de base de datos versionados | Todo cambio en el esquema o en las políticas de seguridad se guarda como migración versionada en el repositorio. | Importante | Equipo | Antes RNF-05 en `02-stack-y-seguridad.md`. | Aprobado | #74 |
+
+**Criterios de aceptación de RNF-04:**
+- Se rechaza al publicar (RF-21 y RF-24) cualquier enlace que no empiece con `https://`, con un mensaje claro de por qué.
+- Se rechazan direcciones IP, `localhost`, redes internas y acortadores (por ejemplo, bit.ly), porque ocultan el destino real.
+- Si el dominio del enlace no coincide con el dominio verificado de la institución (RN-10), se muestra un aviso a quien publica y el administrador lo revisa.
+- El enlace se abre en el navegador del sistema, no dentro de la app.
 
 ---
 
