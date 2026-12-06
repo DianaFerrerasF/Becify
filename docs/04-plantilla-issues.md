@@ -38,6 +38,7 @@ El título describe el resultado con un verbo en infinitivo, sin prefijo (el tip
 - **Los criterios de aceptación son verificables:** alguien que no hizo el trabajo puede comprobarlos. Incluyen los casos límite (datos faltantes, errores, sin conexión).
 - **Un Issue, un resultado.** Si hay dos entregables independientes, son dos Issues.
 - **Trazabilidad:** se citan los IDs de `docs/requerimientos.md` (RF, RN, RNF) que el Issue cumple.
+- **Issues afectados:** si el Issue cambia una decisión, un requerimiento, el esquema o el trabajo de otro Issue, la sección "Issues afectados" lista cada uno con `#N` (para que GitHub lo enlace) y explica en una línea cómo lo afecta. Solo se listan consecuencias de decisiones o cambios **aprobados**. Antes de cerrar el Issue se deja un comentario en cada Issue afectado abierto; su responsable decide cómo actualizarlo. Si el Issue afectado ya está cerrado, no se reabre: se crea un Issue nuevo que haga el ajuste y cite el Issue afectado en "Antecedentes".
 - **Issues cerrados no se reabren para trabajo nuevo.** Si un Issue ya se cerró con su PR y después hay que agregar o corregir algo de ese trabajo, se crea un Issue nuevo que cita el Issue y el PR anteriores en la sección "Antecedentes", al inicio del Issue.
 - **Coordinación:** si afecta la base de datos, el backend o los datos personales, se indica en "Impacto" para coordinar con Deurys. Si afecta pantallas o la experiencia de uso, para coordinar con Diana.
 - **Seguridad:** no se pegan claves, tokens, correos privados ni capturas con datos personales reales.
@@ -66,6 +67,13 @@ El título describe el resultado con un verbo en infinitivo, sin prefijo (el tip
 - [ ] Criterio verificable 1
 - [ ] Caso límite: ...
 - [ ] Probado en dispositivo móvil o emulador
+
+## Issues afectados
+| Issue | Cómo lo afecta |
+| :--- | :--- |
+| #N | Qué cambia en ese Issue (una línea). Si está cerrado: Issue nuevo #M |
+
+(o "Ninguno")
 
 ## Impacto técnico y de seguridad (Definition of Ready)
 - **Requerimientos y reglas de negocio:** (ej. RF-13, RN-14 / No aplica)
@@ -97,6 +105,13 @@ Qué se debe lograr y por qué es necesario.
 ## Criterios de aceptación
 - [ ] Criterio verificable 1
 - [ ] Criterio verificable 2
+
+## Issues afectados
+| Issue | Cómo lo afecta |
+| :--- | :--- |
+| #N | Qué cambia en ese Issue (una línea). Si está cerrado: Issue nuevo #M |
+
+(o "Ninguno")
 
 ## Impacto técnico y de seguridad (Definition of Ready)
 - **Requerimientos y reglas de negocio:** (IDs / No aplica)
@@ -136,6 +151,13 @@ Qué falló.
 ## Qué hay que arreglar
 Causa probable y qué cambiar, si se conoce. Si no: "Por investigar".
 
+## Issues afectados
+| Issue | Cómo lo afecta |
+| :--- | :--- |
+| #N | Qué cambia en ese Issue (una línea). Si está cerrado: Issue nuevo #M |
+
+(o "Ninguno")
+
 ## Criterios de aceptación
 - [ ] El error ya no ocurre siguiendo los pasos para reproducir
 - [ ] Se agregó una prueba que lo detecta (o "No aplica" con el motivo)
@@ -150,4 +172,5 @@ Causa probable y qué cambiar, si se conoce. Si no: "Por investigar".
 - [ ] Todas las secciones de la plantilla están completas o dicen "No aplica".
 - [ ] Type, Assignees, Labels, Milestone y Projects están asignados en el panel lateral.
 - [ ] Si continúa un trabajo cerrado, la sección "Antecedentes" cita el Issue y el PR anteriores.
+- [ ] "Issues afectados" lista cada Issue con `#N` y cómo lo afecta, o dice "Ninguno".
 - [ ] No hay datos personales, claves ni tokens.
