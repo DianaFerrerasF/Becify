@@ -1,9 +1,9 @@
 # ADR-0003: Organizar la app por funcionalidad (monolito modular)
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-12-06
 - **Responsable:** Diana Estephan Ferreras Feliz
-- **Aprobaciones:** Diana ☑ · Deurys ☐
+- **Aprobaciones:** Diana ☑ · Deurys ☑
 - **Issue / PR:** #68
 
 ## Contexto
@@ -23,7 +23,7 @@ Opción 2. Una sola app (monolito modular) con esta estructura de primer nivel:
 | `lib/shared/` | Componentes y validaciones reutilizables entre funcionalidades. |
 | `lib/features/<funcionalidad>/` | Un módulo por funcionalidad, con sus capas `data/`, `domain/` (opcional) y `presentation/`. |
 
-El propósito de cada subcarpeta y archivo se detalla en `docs/arquitectura-app.md`.
+El propósito de cada subcarpeta y archivo se detalla en `docs/arquitectura-app.md` (pendiente, #67).
 
 ## Consecuencias
 - **Positivas:** límites claros, menos conflictos al trabajar en paralelo, pruebas por módulo, y errores más fáciles de rastrear porque cada fallo queda acotado a su funcionalidad.
