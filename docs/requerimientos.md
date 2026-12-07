@@ -249,7 +249,7 @@ Sin entradas por ahora.
 
 - **D-1 Enlaces seguros:** sí. CHECK `^https://` y función en el servidor que rechaza IP, `localhost`, redes internas y acortadores; si el dominio no coincide, avisa sin bloquear.
 - **D-2 Secciones:** sí, con columnas fijas (beneficios, requisitos, documentos, pasos para postular). Catálogo de documentos: no en el MVP; propuesto para 1.x junto con RF-35.
-- **D-3 Resumen:** sí. Columna `notificar_resumen` (empieza en falso) y tabla `avisos_enviados`, que evita duplicados y sirve de bandeja (RF-30).
+- **D-3 Resumen:** sí. Columna `frecuencia_resumen` (desactivado, diaria o semanal; empieza desactivado) y tabla `avisos_enviados`, que evita duplicados y sirve de bandeja (RF-30).
 - **D-4 Publicación asistida:** sí a la opción híbrida, con ADR. Falta la consulta legal (6.3).
 - **D-5 Países y carreras:** sí; es lo primero que hace (#47).
 - **D-6 Supabase Auth:** sí (deep link, PKCE, enlaces que caducan en 1 hora o menos, límites de intentos). Con usuarios reales se necesita SMTP propio (#52).
@@ -285,10 +285,12 @@ Ninguno de estos puntos es una opinión legal; deben confirmarse con asesoría.
 |---|---|---|---|
 | C-1 | ¿iOS forma parte del lanzamiento del MVP? | Evaluación de costos | RNF-02, D-8 |
 | C-2 | Publicación en el MVP. Preferencia de Diana: **híbrida** (el equipo publica al inicio y las instituciones reclaman sus publicaciones al registrarse). Falta la revisión de Deurys y el ADR. | Contacto con instituciones, ADR y D-4 | RF-23, RF-24 |
-| C-3 | Qué secciones de la oportunidad son obligatorias. Propuesta de Deurys: descripción, requisitos y pasos para postular. Falta confirmación de Diana. | D-2 | RF-17 |
-| C-4 | Frecuencia y hora del resumen. Propuesta de Diana: lo elige el estudiante (diario o semanal). Deurys propuso semanal. Falta su confirmación. Hora de envío por definir. | D-3 | RF-29 |
+| C-3 | Qué secciones de la oportunidad son obligatorias. Propuesta de Deurys: descripción, requisitos y pasos para postular. Propuesta de Diana: además, documentos, con la opción "La convocatoria no indica documentos por ahora"; si se marca, el estudiante ve un aviso y recibe RF-28 si la institución los agrega (depende de C-8). Falta acordar. | D-2 | RF-17, RF-28 |
+| C-4 | Frecuencia y hora del resumen. **Decidido (7/12/2026):** el estudiante elige diaria o semanal; empieza desactivado (`frecuencia_resumen`). Hora de envío por definir. | D-3 | RF-29 |
 | C-5 | Metas medibles (con números y plazo) para empezar la versión 2.0. | Equipo | Sección 3 |
-| C-6 | ¿La búsqueda por texto entra al MVP? Propuesta de Diana: sí, como Importante (RF-47). Falta confirmación de Deurys. | Equipo | RF-18, RF-47 |
+| C-6 | ¿La búsqueda por texto entra al MVP? **Decidido (7/12/2026):** sí, como Importante (RF-47). Búsqueda de texto completo de PostgreSQL con `unaccent` e índice GIN, después de D-5. | Equipo | RF-18, RF-47 |
+| C-7 | Admisión continua (RN-16): permitir oportunidades sin fecha límite, con etiqueta "Admisión continua" y una fecha de revisión obligatoria; si vence sin confirmación, la oportunidad se oculta y se avisa al administrador. Propuesta de Diana; falta confirmación de Deurys. | Equipo | RF-16, RF-27, RN-16 |
+| C-8 | Avisos de cambios (RN-19): avisar cuando cambie contenido que afecte la postulación (fecha o tipo de plazo, requisitos, documentos, pasos, beneficios, modalidad, nivel, país, enlace y estado). El título y la descripción no generan aviso, pero toda edición muestra "Actualizada el …". Propuesta de Diana; falta confirmación de Deurys. | Equipo | RF-28, RN-19 |
 
 ---
 
