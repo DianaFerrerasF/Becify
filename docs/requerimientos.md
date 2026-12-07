@@ -2,8 +2,8 @@
 
 | Dato | Valor |
 |---|---|
-| Versión del documento | 1.0 |
-| Última actualización | 5 de diciembre de 2026 |
+| Versión del documento | 1.1 |
+| Última actualización | 7 de diciembre de 2026 |
 | Relacionado con | [Reglas de negocio](sprint-0/01-reglas-de-negocio.md) · [Visión y alcance](01-vision-y-alcance.md) |
 
 ## Cómo usar este documento
@@ -100,6 +100,11 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 |---|---|---|---|---|---|---|---|
 | RF-24 | Publicación asistida | Como administrador, quiero publicar convocatorias públicas de instituciones aún no registradas, marcadas como "Revisada por Becify" y con enlace a la fuente oficial. | — | Equipo | Riesgo: pocas instituciones registradas al lanzar (R-01 en Visión y alcance). | Propuesto | — |
 
+**Criterios de aceptación de RF-17:**
+- Son obligatorias: descripción, requisitos, pasos para postular y documentos.
+- "Documentos" solo puede quedar vacío si quien publica marca "La convocatoria no indica documentos por ahora". En ese caso, el estudiante ve: "La institución no ha indicado documentos para postular por ahora. Te avisaremos si los agrega".
+- Beneficios también es obligatoria. Si no hay beneficio económico, se indica de forma explícita en el texto (por ejemplo, "No remunerada; ofrece experiencia y certificado").
+
 ### Módulo 3. Seguimiento
 
 #### Estudiante
@@ -116,7 +121,7 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 |---|---|---|---|---|---|---|---|
 | RF-26 | Permiso de notificaciones | Como estudiante, quiero que la app me pida permiso para enviarme notificaciones cuando lo necesite (por ejemplo, al guardar mi primera oportunidad), entender para qué sirven y poder activarlas después desde la configuración. | Crítico | RN-32, Equipo | Android 13 o superior e iOS exigen pedir este permiso; sin él, los recordatorios no llegan como push. | Aprobado | — |
 | RF-27 | Recordatorio de fecha límite | Como estudiante, quiero recibir recordatorios 7 días y 24 horas antes de la fecha límite de las oportunidades que guardé. | Crítico | RN-16, RN-29, Encuesta | P6: 85 % le dio 5. P7: 73 % quiere este aviso. | Aprobado | — |
-| RF-28 | Aviso de cambios | Como estudiante, quiero recibir un aviso cuando cambie la fecha límite o los requisitos de una oportunidad que guardé. | Importante | RN-19, RN-29 | — | Aprobado | — |
+| RF-28 | Aviso de cambios | Como estudiante, quiero recibir un aviso cuando cambie información que afecte la postulación de una oportunidad que guardé. | Importante | RN-19, RN-29 | — | Aprobado | — |
 | RF-29 | Resumen de nuevas oportunidades | Como estudiante, quiero recibir un resumen diario o semanal, según elija, de nuevas oportunidades que coinciden con mis intereses, si lo activo en mis preferencias. | Importante | RN-29, RN-30, Encuesta | P7: 80 % quiere este aviso (IC 66–90 %). | Aprobado* | — |
 | RF-30 | Bandeja de avisos | Como estudiante, quiero ver mis avisos en una bandeja dentro de la app aunque no haya permitido las notificaciones push. | Importante | RN-32 | — | Aprobado | — |
 
@@ -125,6 +130,12 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 - Antes del aviso del sistema, la app explica en una pantalla breve para qué sirven las notificaciones.
 - Si el estudiante lo niega, la app sigue funcionando y los avisos quedan en la bandeja (RF-30).
 - No se vuelve a pedir en cada uso; se puede activar después desde la configuración.
+
+**Criterios de aceptación de RF-28:**
+- Generan aviso los cambios en: fecha límite, requisitos, documentos, pasos para postular, beneficios, modalidad, nivel, país, carreras, enlace oficial y estado (cerrada o retirada).
+- El título y la descripción no generan aviso.
+- Se envía **un solo aviso por edición**, aunque cambien varios campos (RN-31).
+- Toda edición, genere aviso o no, muestra "Actualizada el …" en el detalle.
 
 **Criterios de aceptación de RF-29** (condiciones para darlo por terminado):
 - Está desactivado hasta que el estudiante lo active en sus preferencias.
@@ -218,6 +229,7 @@ Se evalúan según lo que pidan los usuarios del MVP.
 |---|---|---|---|---|---|
 | IDEA-01 | Cursos | Incluir cursos como tipo de oportunidad. Requiere resolver los cursos sin fecha límite (RN-16) y agregar el tipo en RN-14. | Encuesta | 51 % busca cursos (IC 36–66 %). | Propuesto |
 | IDEA-02 | Foto o logo de perfil | Foto de perfil para estudiantes mayores de edad y logo para instituciones, con el selector de fotos del sistema (no requiere permiso de acceso a la galería). No aplica a menores (RN-25). | Equipo | — | Propuesto |
+| IDEA-03 | Admisión continua | Permitir oportunidades sin fecha límite, con la etiqueta "Admisión continua" y una fecha de revisión obligatoria. No entra al MVP porque contradice RN-16 y la decisión 8 de las reglas de negocio (C-7). Se reconsidera si las entrevistas con instituciones muestran que es un caso frecuente. | Equipo | — | Propuesto |
 
 ---
 
@@ -244,6 +256,7 @@ Sin entradas por ahora.
 | D-9 | Detección de cambios y enlaces rotos (RF-36, RF-37). | Es backend y seguridad: el servidor visita URLs externas. | Tarea programada que guarda una huella (hash) del contenido y avisa si cambia; lista de dominios permitidos y bloqueo de direcciones internas para evitar SSRF; límites de frecuencia. Depende de la decisión C-2. |
 | D-10 | Este documento. | Revisión cruzada del PR. | Confirmar que los requerimientos no contradicen las reglas de negocio ni el esquema. |
 | D-11 | Búsqueda por texto (RF-47). | Es consulta e índice en la base de datos. | Índice y consulta de texto en PostgreSQL (búsqueda de texto completo o similar), sin servicios externos, dentro del límite de RNF-13. |
+| D-12 | Detección de cambios para avisos (RF-28, C-8). | Es lógica de base de datos. | Triggers que detectan cambios en los campos de RF-28, también en las tablas de país y carreras (después de D-5), y generan un solo aviso por edición (RN-31). |
 
 ### 6.1.1 Respuestas de Deurys (6 de diciembre de 2026)
 
@@ -285,12 +298,12 @@ Ninguno de estos puntos es una opinión legal; deben confirmarse con asesoría.
 |---|---|---|---|
 | C-1 | ¿iOS forma parte del lanzamiento del MVP? | Evaluación de costos | RNF-02, D-8 |
 | C-2 | Publicación en el MVP. Preferencia de Diana: **híbrida** (el equipo publica al inicio y las instituciones reclaman sus publicaciones al registrarse). Falta la revisión de Deurys y el ADR. | Contacto con instituciones, ADR y D-4 | RF-23, RF-24 |
-| C-3 | Qué secciones de la oportunidad son obligatorias. Propuesta de Deurys: descripción, requisitos y pasos para postular. Propuesta de Diana: además, documentos, con la opción "La convocatoria no indica documentos por ahora"; si se marca, el estudiante ve un aviso y recibe RF-28 si la institución los agrega (depende de C-8). Falta acordar. | D-2 | RF-17, RF-28 |
+| C-3 | Qué secciones de la oportunidad son obligatorias. **Decidido (7/12/2026):** descripción, requisitos, pasos para postular y documentos, con la opción "La convocatoria no indica documentos por ahora". En el esquema, `documentos` solo puede quedar vacío si esa opción está marcada (CHECK). Beneficios también es obligatoria (confirmado el 7/12/2026); si no hay beneficio económico, se indica en el texto. Cada sección obligatoria lleva `NOT NULL` y `CHECK (length(trim(columna)) > 0)` para rechazar textos vacíos (#89). | D-2 | RF-17, RF-28 |
 | C-4 | Frecuencia y hora del resumen. **Decidido (7/12/2026):** el estudiante elige diaria o semanal; empieza desactivado (`frecuencia_resumen`). Hora de envío por definir. | D-3 | RF-29 |
 | C-5 | Metas medibles (con números y plazo) para empezar la versión 2.0. | Equipo | Sección 3 |
 | C-6 | ¿La búsqueda por texto entra al MVP? **Decidido (7/12/2026):** sí, como Importante (RF-47). Búsqueda de texto completo de PostgreSQL con `unaccent` e índice GIN, después de D-5. | Equipo | RF-18, RF-47 |
-| C-7 | Admisión continua (RN-16): permitir oportunidades sin fecha límite, con etiqueta "Admisión continua" y una fecha de revisión obligatoria; si vence sin confirmación, la oportunidad se oculta y se avisa al administrador. Propuesta de Diana; falta confirmación de Deurys. | Equipo | RF-16, RF-27, RN-16 |
-| C-8 | Avisos de cambios (RN-19): avisar cuando cambie contenido que afecte la postulación (fecha o tipo de plazo, requisitos, documentos, pasos, beneficios, modalidad, nivel, país, enlace y estado). El título y la descripción no generan aviso, pero toda edición muestra "Actualizada el …". Propuesta de Diana; falta confirmación de Deurys. | Equipo | RF-28, RN-19 |
+| C-7 | Admisión continua (RN-16). **No aprobada para el MVP (7/12/2026):** contradice RN-16 y la decisión 8 de las reglas de negocio, que ya cubre el caso (cierre del ciclo vigente y republicación). Pasa a IDEA-03 y se reconsidera con evidencia de instituciones. | Equipo | IDEA-03, RN-16 |
+| C-8 | Avisos de cambios (RN-19). **Decidido (7/12/2026):** avisar cuando cambie contenido que afecte la postulación (ver criterios de RF-28), con un solo aviso por edición e incluyendo carreras. El título y la descripción no generan aviso, pero toda edición muestra "Actualizada el …". | D-12 | RF-28, RN-19, RN-31 |
 
 ---
 
