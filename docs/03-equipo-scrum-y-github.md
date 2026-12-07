@@ -5,7 +5,7 @@
 | :--- | :--- |
 | **Código de Documento** | `DOC-03-GOV-SCRUM` |
 | **Nombre del Producto** | **Becify** |
-| **Versión** | `1.1.0` |
+| **Versión** | `1.2.0` |
 | **Estado** | Aprobado — Baseline Sprint 0 |
 | **Autores** | **Diana Estephan Ferreras Feliz** (Scrum Master & Líder de Frontend Móvil / UI)<br>**Deurys Mercedes Batista** (Líder de Ciberseguridad, Base de Datos & Backend) |
 
@@ -96,7 +96,7 @@ flowchart LR
 
 ```text
 beca-app/
-├── .github/                # Plantillas de Pull Request, Issues y flujos CI/CD
+├── .github/                # Plantilla de Pull Request y flujos CI/CD
 ├── app/                    # Código fuente de la aplicación móvil en Flutter / Dart
 ├── database/               # Esquemas SQL, migraciones de PostgreSQL, políticas RLS y seed data
 ├── docs/                   # Documentación de ingeniería y gestión del proyecto
@@ -138,6 +138,7 @@ Al finalizar cada Sprint y fusionar el PR de `develop` hacia `main`, se genera u
   5. `Hecho` (Cumple el *Definition of Done* y fue fusionado a `develop`, listo para el PR de cierre de Sprint hacia `main`)
 - **Trazabilidad:** Cada **GitHub Issue** corresponde a una Historia de Usuario o tarea técnica, y cada **Milestone** corresponde a un Sprint (`Sprint 0`, `Sprint 1`, etc.).
 - **Etiquetas Oficiales (*Labels*):** `frontend`, `database`, `security`, `docs`, `bug`.
+- **Plantilla de Issues:** todo Issue nuevo, creado a mano o con un asistente de IA, sigue [`04-plantilla-issues.md`](./04-plantilla-issues.md): tipo (`Feature`, `Task` o `Bug`), estructura según el tipo y los campos Type, Assignees, Labels, Milestone y Projects siempre asignados. Un Issue cerrado no se reabre: los cambios posteriores van en un Issue nuevo que cita el Issue y el PR anteriores.
 - **Seguridad Automatizada en GitHub:** Activación obligatoria de **Dependabot** (alertas de dependencias vulnerables en Flutter/terceros) y **Secret Scanning** (bloqueo de llaves o tokens expuestos accidentalmente).
 
 ---
