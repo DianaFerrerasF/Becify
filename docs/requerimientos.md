@@ -103,7 +103,7 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 **Criterios de aceptación de RF-17:**
 - Son obligatorias: descripción, requisitos, pasos para postular y documentos.
 - "Documentos" solo puede quedar vacío si quien publica marca "La convocatoria no indica documentos por ahora". En ese caso, el estudiante ve: "La institución no ha indicado documentos para postular por ahora. Te avisaremos si los agrega".
-- Beneficios: propuesta de Diana (7/12/2026) para que también sea obligatoria; falta confirmación de Deurys.
+- Beneficios también es obligatoria. Si no hay beneficio económico, se indica de forma explícita en el texto (por ejemplo, "No remunerada; ofrece experiencia y certificado").
 
 ### Módulo 3. Seguimiento
 
@@ -298,7 +298,7 @@ Ninguno de estos puntos es una opinión legal; deben confirmarse con asesoría.
 |---|---|---|---|
 | C-1 | ¿iOS forma parte del lanzamiento del MVP? | Evaluación de costos | RNF-02, D-8 |
 | C-2 | Publicación en el MVP. Preferencia de Diana: **híbrida** (el equipo publica al inicio y las instituciones reclaman sus publicaciones al registrarse). Falta la revisión de Deurys y el ADR. | Contacto con instituciones, ADR y D-4 | RF-23, RF-24 |
-| C-3 | Qué secciones de la oportunidad son obligatorias. **Decidido (7/12/2026):** descripción, requisitos, pasos para postular y documentos, con la opción "La convocatoria no indica documentos por ahora". En el esquema, `documentos` solo puede quedar vacío si esa opción está marcada (CHECK). **Propuesta de Diana (7/12/2026):** que beneficios también sea obligatoria, porque sin ella el estudiante no puede valorar si la oportunidad le conviene. Falta confirmación de Deurys. | D-2 | RF-17, RF-28 |
+| C-3 | Qué secciones de la oportunidad son obligatorias. **Decidido (7/12/2026):** descripción, requisitos, pasos para postular y documentos, con la opción "La convocatoria no indica documentos por ahora". En el esquema, `documentos` solo puede quedar vacío si esa opción está marcada (CHECK). Beneficios también es obligatoria (confirmado el 7/12/2026); si no hay beneficio económico, se indica en el texto. Cada sección obligatoria lleva `NOT NULL` y `CHECK (length(trim(columna)) > 0)` para rechazar textos vacíos (#89). | D-2 | RF-17, RF-28 |
 | C-4 | Frecuencia y hora del resumen. **Decidido (7/12/2026):** el estudiante elige diaria o semanal; empieza desactivado (`frecuencia_resumen`). Hora de envío por definir. | D-3 | RF-29 |
 | C-5 | Metas medibles (con números y plazo) para empezar la versión 2.0. | Equipo | Sección 3 |
 | C-6 | ¿La búsqueda por texto entra al MVP? **Decidido (7/12/2026):** sí, como Importante (RF-47). Búsqueda de texto completo de PostgreSQL con `unaccent` e índice GIN, después de D-5. | Equipo | RF-18, RF-47 |
