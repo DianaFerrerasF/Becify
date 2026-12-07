@@ -1,9 +1,9 @@
 # ADR-0005: Patrón MVVM + Repositorio
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-12-06
 - **Responsable:** Diana Estephan Ferreras Feliz
-- **Aprobaciones:** Diana ☑ · Deurys ☐
+- **Aprobaciones:** Diana ☑ · Deurys ☑
 - **Issue / PR:** #68
 
 ## Contexto
