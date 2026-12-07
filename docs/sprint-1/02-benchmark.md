@@ -83,9 +83,9 @@ Las decisiones de **Diana y Deurys** solo se marcan como aprobadas cuando ambos 
 
 | ID | Decisión | Brechas | Estado | Fase | Justificación |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| DB-1 | ¿Condición del postulante, búsqueda por texto y cupos entran al MVP? | B-1, B-3, B-4 | Pendiente | Propuesta: MVP (B-1); por decidir (B-3, B-4) | Se completa al decidir. |
+| DB-1 | ¿Condición del postulante, búsqueda por texto y cupos entran al MVP? | B-1, B-3, B-4 | B-3: **Aprobada** (Diana y Deurys). B-1 y B-4: Pendiente | B-3: MVP. B-1: propuesta MVP. B-4: por decidir | B-3: la búsqueda por texto entra al MVP como Importante (C-6 / RF-47 en `docs/requerimientos.md`). B-1 y B-4: se completa al decidir. |
 | DB-2 | Si entra la condición del postulante, ¿es obligatoria con "Cualquier condición" por defecto o es opcional? | B-1 | Pendiente | Propuesta: obligatoria | Se completa al decidir. |
-| DB-3 | Orden por defecto del listado | B-5 | **Aprobada** (Diana) | MVP | Si el estudiante explora, debe ver primero lo que está por vencer para no perder una oportunidad escondida entre otras. Si busca algo específico, usa filtros y búsqueda (esta última depende de DB-1). |
+| DB-3 | Orden por defecto del listado | B-5 | **Aprobada** (Diana y Deurys) | MVP | Si el estudiante explora, debe ver primero lo que está por vencer para no perder una oportunidad escondida entre otras. Si busca algo específico, usa filtros y búsqueda (esta última depende de DB-1). |
 | DB-4 | ¿Cómo se publica una oportunidad cuyo único canal es el correo? | B-7 | Pendiente | Por decidir | Se completa al decidir. Choca con RNF-04. |
 | DB-5 | ¿Un programa con varias universidades se publica como varias oportunidades o como una con varias sedes y fechas? | B-9 | Pendiente | Por decidir | Se completa al decidir. Afecta el esquema (#47). |
 | DB-6 | ¿Entran la fecha de última verificación y "Cómo verificamos" al MVP? | B-11 | Pendiente | Propuesta: MVP | Se completa al decidir. |
