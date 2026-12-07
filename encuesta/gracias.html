@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>¡Gracias por participar! — Becify</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=3">
+  <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Becify Inicio">
+        <img src="logo.png" alt="Becify" class="brand-logo logo-light" width="480" height="170">
+        <img src="logo-dark.png" alt="Becify" class="brand-logo logo-dark" width="480" height="170">
+      </a>
+      <div class="header-actions">
+        <span class="header-badge">Encuesta enviada</span>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="Activar modo oscuro"
+        >
+          <span id="theme-icon" class="theme-icon" aria-hidden="true">&#9790;</span>
+          <span id="theme-text">Oscuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="hero-card thanks-card" aria-labelledby="thanks-heading">
+      <div class="thanks-badge" aria-hidden="true">&#10003;</div>
+      <h1 id="thanks-heading" class="hero-title">¡Muchas gracias por tu tiempo!</h1>
+      <p class="hero-subtitle">
+        Tus respuestas fueron registradas correctamente y nos ayudarán a priorizar las funciones de <strong>Becify</strong> para estudiantes e instituciones.
+      </p>
+
+      <!-- Línea de contacto inyectada dinámicamente desde la única constante en script.js -->
+      <div id="thanks-contact-line" class="contact-box"></div>
+
+      <div class="submit-section">
+        <a href="index.html" class="btn-primary">Volver al inicio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Becify</strong> · Tu talento. Más oportunidades.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
