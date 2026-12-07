@@ -3,10 +3,10 @@
 | Metadato | Detalle |
 | :--- | :--- |
 | **Código de Documento** | `DOC-04-PLANTILLA-ISSUES` |
-| **Versión** | `1.0` |
+| **Versión** | `1.1` |
 | **Aplica a** | Todo Issue nuevo, creado a mano o con ayuda de un asistente de IA |
 
-Esta es la plantilla obligatoria para crear Issues. No se carga sola en GitHub: antes de crear un Issue, copia la estructura del tipo que corresponda (secciones 4 a 6) y completa todas sus secciones.
+Este documento tiene las reglas obligatorias para crear Issues. La estructura de cada tipo está en las plantillas de `.github/ISSUE_TEMPLATE/` (sección 4): úsala y completa todas sus secciones.
 
 ---
 
@@ -45,128 +45,21 @@ El título describe el resultado con un verbo en infinitivo, sin prefijo (el tip
 
 ---
 
-## 4. Plantilla: Feature (historia de usuario)
+## 4. Plantillas por tipo
 
-```markdown
-## Antecedentes
-(Continúa #Issue, cerrado con el PR #N / No aplica)
+La estructura de cada tipo está en un solo lugar: `.github/ISSUE_TEMPLATE/`. GitHub la carga al crear un Issue desde la web (una vez que llega a `main`). Si el Issue se crea a mano o con un asistente de IA, se copia la plantilla desde estos archivos:
 
-## Historia de usuario
-**Como** [estudiante / institución / administrador],
-**quiero** [acción o funcionalidad],
-**para** [beneficio o valor esperado].
-
-## Qué hay que hacer
-1. ...
-2. ...
-
-## Fuera de alcance
-- Lo que esta historia NO hará (y en qué fase o Issue irá).
-
-## Criterios de aceptación
-- [ ] Criterio verificable 1
-- [ ] Caso límite: ...
-- [ ] Probado en dispositivo móvil o emulador
-
-## Issues afectados
-| Issue | Cómo lo afecta |
+| Tipo | Plantilla |
 | :--- | :--- |
-| #N | Qué cambia en ese Issue (una línea). Si está cerrado: Issue nuevo #M |
+| Feature | [`1-feature.md`](../.github/ISSUE_TEMPLATE/1-feature.md) |
+| Task | [`2-task.md`](../.github/ISSUE_TEMPLATE/2-task.md) |
+| Bug | [`3-bug.md`](../.github/ISSUE_TEMPLATE/3-bug.md) |
 
-(o "Ninguno")
-
-## Impacto técnico y de seguridad (Definition of Ready)
-- **Requerimientos y reglas de negocio:** (ej. RF-13, RN-14 / No aplica)
-- **Impacto en base de datos / RLS:** (No requiere cambios / Requiere ... → coordinar con Deurys)
-- **Diseño:** (enlace o Issue de Figma / No aplica)
-- **Dependencias:** (depende de #, bloquea a # / Ninguna)
-- **Fase:** (MVP / 1.x / 2)
-```
-
-## 5. Plantilla: Task (tarea)
-
-```markdown
-## Antecedentes
-(Continúa #Issue, cerrado con el PR #N / No aplica)
-
-## Objetivo
-Qué se debe lograr y por qué es necesario.
-
-## Qué hay que hacer
-1. ...
-2. ...
-
-## Entregables
-- Archivo o resultado esperado y su ubicación (ej. `docs/sprint-1/02-benchmark.md`).
-
-## Fuera de alcance
-- Lo que esta tarea NO hará.
-
-## Criterios de aceptación
-- [ ] Criterio verificable 1
-- [ ] Criterio verificable 2
-
-## Issues afectados
-| Issue | Cómo lo afecta |
-| :--- | :--- |
-| #N | Qué cambia en ese Issue (una línea). Si está cerrado: Issue nuevo #M |
-
-(o "Ninguno")
-
-## Impacto técnico y de seguridad (Definition of Ready)
-- **Requerimientos y reglas de negocio:** (IDs / No aplica)
-- **Impacto en base de datos / RLS:** (No requiere cambios / Requiere ... → coordinar con Deurys)
-- **Dependencias:** (depende de #, bloquea a # / Ninguna)
-- **Fase:** (MVP / 1.x / 2)
-```
-
-## 6. Plantilla: Bug
-
-```markdown
-## Antecedentes
-(Continúa #Issue, cerrado con el PR #N / No aplica)
-
-## Descripción del error
-Qué falló.
-
-## Pasos para reproducir
-1. Ir a...
-2. Hacer...
-3. Observar...
-
-## Resultado esperado vs. resultado actual
-- **Esperado:** ...
-- **Actual:** ...
-
-## Severidad
-(Crítica: bloquea el uso o expone datos / Alta: una función principal no sirve / Media: hay forma de evitarlo / Baja: visual o menor)
-
-## ¿Afecta la seguridad o los datos personales?
-(No / Sí → avisar a Deurys / No lo sé)
-
-## Entorno
-- **Dispositivo / SO:** (ej. Android 14, iOS 18, Web)
-- **Rama o versión:** (ej. `develop`, `v0.1.0-sprint-0`)
-
-## Qué hay que arreglar
-Causa probable y qué cambiar, si se conoce. Si no: "Por investigar".
-
-## Issues afectados
-| Issue | Cómo lo afecta |
-| :--- | :--- |
-| #N | Qué cambia en ese Issue (una línea). Si está cerrado: Issue nuevo #M |
-
-(o "Ninguno")
-
-## Criterios de aceptación
-- [ ] El error ya no ocurre siguiendo los pasos para reproducir
-- [ ] Se agregó una prueba que lo detecta (o "No aplica" con el motivo)
-- [ ] Probado en dispositivo móvil o emulador
-```
+Las plantillas fijan **Type** (y `bug` en Labels para los bugs). **Assignees, Labels de área, Milestone y Projects** se asignan siempre a mano (sección 1).
 
 ---
 
-## 7. Checklist antes de crear el Issue
+## 5. Checklist antes de crear el Issue
 
 - [ ] El tipo es el correcto y el título empieza con un verbo en infinitivo.
 - [ ] Todas las secciones de la plantilla están completas o dicen "No aplica".
