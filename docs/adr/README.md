@@ -21,7 +21,7 @@ Las decisiones pequeñas o fáciles de cambiar (nombres, colores, textos) no nec
 | :--- | :--- | :--- | :--- |
 | [0001](./0001-flutter-nativo-frente-a-pwa.md) | Flutter nativo frente a PWA | Aceptado | Sprint 0 |
 | [0002](./0002-supabase-postgresql-frente-a-firestore.md) | Supabase (PostgreSQL) frente a Firestore | Aceptado | Sprint 0 |
-| [0003](./0003-estructura-por-funcionalidad.md) | Estructura de la app por funcionalidad (monolito modular) | Propuesto · aprobado por Diana | 2026-12-06 |
-| [0004](./0004-gestion-de-estado-riverpod.md) | Gestión de estado con Riverpod | Propuesto · aprobado por Diana | 2026-12-06 |
-| [0005](./0005-patron-mvvm-repositorio.md) | Patrón MVVM + Repositorio | Propuesto · aprobado por Diana | 2026-12-06 |
-| [0006](./0006-navegacion-go-router.md) | Navegación con go_router | Propuesto · aprobado por Diana | 2026-12-06 |
+| [0003](./0003-estructura-por-funcionalidad.md) | Estructura de la app por funcionalidad (monolito modular) | Aceptado | 2026-12-06 |
+| [0004](./0004-gestion-de-estado-riverpod.md) | Gestión de estado con Riverpod | Aceptado | 2026-12-06 |
+| [0005](./0005-patron-mvvm-repositorio.md) | Patrón MVVM + Repositorio | Aceptado | 2026-12-06 |
+| [0006](./0006-navegacion-go-router.md) | Navegación con go_router | Aceptado | 2026-12-06 |
