@@ -40,11 +40,12 @@
 - Administradores (el equipo), que verifican instituciones y moderan.
 
 **Datos que se recogen en la primera versión:**
-- De todos: correo, nombre, contraseña (guardada cifrada por el proveedor), fechas de aceptación de términos y consentimiento.
+- De todos: correo, nombre, contraseña (guardada con hash por el proveedor; nadie puede leerla, ni siquiera el equipo), fechas de aceptación de términos y consentimiento.
 - De estudiantes: tramo de edad (no la fecha de nacimiento), alias, nivel de estudio e intereses, oportunidades guardadas, marca "Ya apliqué", preferencias de avisos y un identificador del teléfono para enviar notificaciones.
 - De estudiantes de 13 a 17 años: nombre y correo del tutor legal, y su respuesta.
 - De instituciones: nombre, país, sitio web, logo, descripción y datos de contacto institucional.
-- No se recogen: fecha de nacimiento, documento de identidad, fotos, notas, CV ni ubicación.
+- Registros técnicos de los proveedores: dirección IP y datos del dispositivo en los registros de acceso (Supabase Auth) y del sitio web (Netlify).
+- No se recogen: fecha de nacimiento, documento de identidad, fotos, notas, CV ni ubicación precisa (la IP permite estimar una ubicación aproximada).
 
 **Dónde se guardan:** en servicios en la nube fuera del país: Supabase (base de datos y autenticación), Firebase de Google (notificaciones) y Netlify (sitio web y encuesta).
 
@@ -90,6 +91,7 @@
 | L-7 | Para alojar los datos en servidores en la nube fuera del país (Supabase, Firebase), ¿basta el consentimiento expreso e informado del usuario (art. 80, numerales 1 y 6)? | Regula la transferencia internacional de datos. | Consentimiento informado en una casilla independiente. | RN-07 | Antes del lanzamiento | Pendiente | |
 | L-19 | Los proveedores que tratan datos por cuenta de Becify (Supabase, Firebase de Google, Netlify y el futuro proveedor de correo), ¿son encargados del tratamiento? ¿Basta aceptar sus términos estándar o se necesita un contrato? ¿Deben nombrarse en la política? | Complementa L-7. | Nombrarlos en la política como destinatarios. | RN-07 | Antes del lanzamiento | Pendiente | |
 | L-10 | ¿Los datos de contacto corporativo de las instituciones (nombre, cargo, correo y teléfono institucional) quedan cubiertos por la excepción del art. 4.4? | Define las obligaciones sobre las cuentas institucionales. | Exigir correo con dominio institucional. | RN-10, RN-41 | Antes del lanzamiento | Pendiente | |
+| L-35 | Registros técnicos: Supabase Auth y Netlify guardan la dirección IP y datos del dispositivo en sus registros de acceso. ¿Son datos personales? ¿Deben informarse en la política, con qué finalidad y por cuánto tiempo? | Complementa L-21 (encuesta) para la app y el sitio web. | Informarlos como datos técnicos usados por seguridad, con el plazo de cada proveedor. | RN-07, RNF-07 | Antes del lanzamiento | Pendiente | |
 
 ### 2.4 Derechos, conservación y seguridad
 
@@ -99,7 +101,7 @@
 | L-5 | Al eliminar una cuenta de estudiante, ¿hay obligación de conservar algún dato desvinculado por razones legales o por reportes en los que participó (arts. 8 y 15)? | Define las excepciones al borrado inmediato. | Borrado del perfil; los reportes quedan sin autor. | RN-08, RN-37, RF-08 | Antes del lanzamiento | Pendiente | |
 | L-4 | ¿Cuál es el plazo recomendado para conservar registros de auditoría y reportes de fraude tras la baja de una institución? | El art. 15 vincula la conservación al plazo de prescripción de responsabilidades. | Parámetro configurable de 2 años. | RN-37, RNF-07 | Antes del lanzamiento | Pendiente | |
 | L-11 | ¿Cuál es un plazo aceptable de rotación para que los datos de una cuenta eliminada desaparezcan de las copias de respaldo? | Define la cláusula de respaldos de la política. | Rotación periódica documentada en la política. | RN-43, RNF-08 | Antes del lanzamiento | Pendiente | |
-| L-24 | Ante una brecha de seguridad (acceso no autorizado a datos), ¿existe obligación de avisar a los usuarios o a una autoridad? ¿En qué plazo y con qué contenido? ¿Aplica la Ley 53-07 sobre Crímenes y Delitos de Alta Tecnología para denunciar? | El equipo necesita un plan de respuesta a incidentes. | Sin plan definido. | Modelo de amenazas | Antes del lanzamiento | Pendiente | |
+| L-24 | Ante una brecha de seguridad (acceso no autorizado a datos), ¿existe obligación de avisar a los usuarios o a una autoridad? ¿En qué plazo y con qué contenido? ¿Aplica la Ley 53-07 sobre Crímenes y Delitos de Alta Tecnología para denunciar? | El equipo necesita un plan de respuesta a incidentes. | Política de reporte de vulnerabilidades en #76. Falta el plan de respuesta a incidentes (contener, evaluar y avisar). | Modelo de amenazas | Antes del lanzamiento | Pendiente | |
 
 ### 2.5 Contenido publicado y responsabilidad
 
