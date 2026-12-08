@@ -1,4 +1,13 @@
 -- ============================================================================
+-- HISTÓRICO (desde el PR #94, actualizado en #47): este script ya no se ejecuta
+-- contra el esquema vigente. Los datos de prueba están en supabase/seed.sql y
+-- las pruebas automáticas en supabase/tests/database/rls_politicas.test.sql
+-- (se ejecutan con `supabase test db`). Desde #47, becas no tiene las columnas
+-- pais ni area_estudio: los países y carreras van en beca_paises y
+-- beca_carreras.
+-- ============================================================================
+
+-- ============================================================================
 -- PRUEBAS ALINEADAS A REGLAS DE NEGOCIO (RN-01 a RN-43)
 -- ============================================================================
 

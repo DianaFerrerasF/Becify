@@ -42,10 +42,22 @@ INSERT INTO preferencias_notificacion (perfil_id, notificar_7_dias, notificar_24
 -- 6. BECAS con tipo_oportunidad y todas_las_carreras (RN-14, RN-15, RN-16)
 -- Fechas relativas a hoy: con fechas fijas, las becas de ejemplo desaparecen
 -- del feed local al vencer (RN-16).
-INSERT INTO becas (id, institucion_id, titulo, descripcion, nivel_academico, area_estudio, todas_las_carreras, pais, modalidad, tipo_oportunidad, fecha_limite, enlace_oficial, estado) VALUES
-('b0000000-0000-0000-0000-000000000001', 'c0000000-0000-0000-0000-000000000001', 'Programa PIES - Beca de Excelencia Academica', 'Beca total para bachilleres sobresalientes.', 'grado', 'Ingenieria y Tecnologia', FALSE, 'Republica Dominicana', 'presencial', 'beca_completa', CURRENT_DATE + 7, 'https://www.intec.edu.do/admisiones/becas-pies', 'activa'),
-('b0000000-0000-0000-0000-000000000002', 'c0000000-0000-0000-0000-000000000001', 'Intercambio Academico INTEC-MIT', 'Intercambio de un semestre para posgrado.', 'posgrado', 'Ciberseguridad y Redes', FALSE, 'Estados Unidos', 'presencial', 'intercambio', CURRENT_DATE + 22, 'https://www.intec.edu.do/posgrado/intercambios', 'activa'),
-('b0000000-0000-0000-0000-000000000003', 'c0000000-0000-0000-0000-000000000001', 'Beca de Secundaria - Programa Futuro', 'Beca parcial para secundaria.', 'secundaria', 'General', TRUE, 'Republica Dominicana', 'presencial', 'beca_parcial', CURRENT_DATE + 38, 'https://www.intec.edu.do/secundaria/futuro', 'activa');
+INSERT INTO becas (id, institucion_id, titulo, descripcion, nivel_academico, todas_las_carreras, modalidad, tipo_oportunidad, fecha_limite, enlace_oficial, estado) VALUES
+('b0000000-0000-0000-0000-000000000001', 'c0000000-0000-0000-0000-000000000001', 'Programa PIES - Beca de Excelencia Academica', 'Beca total para bachilleres sobresalientes.', 'grado', FALSE, 'presencial', 'beca_completa', CURRENT_DATE + 7, 'https://www.intec.edu.do/admisiones/becas-pies', 'activa'),
+('b0000000-0000-0000-0000-000000000002', 'c0000000-0000-0000-0000-000000000001', 'Intercambio Academico INTEC-MIT', 'Intercambio de un semestre para posgrado.', 'posgrado', FALSE, 'presencial', 'intercambio', CURRENT_DATE + 22, 'https://www.intec.edu.do/posgrado/intercambios', 'activa'),
+('b0000000-0000-0000-0000-000000000003', 'c0000000-0000-0000-0000-000000000001', 'Beca de Secundaria - Programa Futuro', 'Beca parcial para secundaria.', 'secundaria', TRUE, 'presencial', 'beca_parcial', CURRENT_DATE + 38, 'https://www.intec.edu.do/secundaria/futuro', 'activa');
+
+-- 6b. PAISES Y CARRERAS de cada beca (RN-14). La de secundaria es para
+-- "Todas las carreras" (RN-15), así que no lleva carreras específicas.
+INSERT INTO beca_paises (beca_id, pais_codigo) VALUES
+('b0000000-0000-0000-0000-000000000001', 'DO'),
+('b0000000-0000-0000-0000-000000000002', 'US'),
+('b0000000-0000-0000-0000-000000000003', 'DO');
+
+INSERT INTO beca_carreras (beca_id, carrera_codigo) VALUES
+('b0000000-0000-0000-0000-000000000001', '071'),
+('b0000000-0000-0000-0000-000000000001', '061'),
+('b0000000-0000-0000-0000-000000000002', '061');
 
 -- 7. BECA GUARDADA con marca "Ya aplique" (RN-21, RN-22)
 INSERT INTO becas_guardadas (perfil_id, beca_id, ya_aplique, aplicada_en) VALUES
