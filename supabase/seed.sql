@@ -40,10 +40,12 @@ INSERT INTO preferencias_notificacion (perfil_id, notificar_7_dias, notificar_24
 ('a0000000-0000-0000-0000-000000000003', TRUE, TRUE, TRUE);
 
 -- 6. BECAS con tipo_oportunidad y todas_las_carreras (RN-14, RN-15, RN-16)
+-- Fechas relativas a hoy: con fechas fijas, las becas de ejemplo desaparecen
+-- del feed local al vencer (RN-16).
 INSERT INTO becas (id, institucion_id, titulo, descripcion, nivel_academico, area_estudio, todas_las_carreras, pais, modalidad, tipo_oportunidad, fecha_limite, enlace_oficial, estado) VALUES
-('b0000000-0000-0000-0000-000000000001', 'c0000000-0000-0000-0000-000000000001', 'Programa PIES - Beca de Excelencia Academica', 'Beca total para bachilleres sobresalientes.', 'grado', 'Ingenieria y Tecnologia', FALSE, 'Republica Dominicana', 'presencial', 'beca_completa', '2026-12-15', 'https://www.intec.edu.do/admisiones/becas-pies', 'activa'),
-('b0000000-0000-0000-0000-000000000002', 'c0000000-0000-0000-0000-000000000001', 'Intercambio Academico INTEC-MIT', 'Intercambio de un semestre para posgrado.', 'posgrado', 'Ciberseguridad y Redes', FALSE, 'Estados Unidos', 'presencial', 'intercambio', '2026-12-30', 'https://www.intec.edu.do/posgrado/intercambios', 'activa'),
-('b0000000-0000-0000-0000-000000000003', 'c0000000-0000-0000-0000-000000000001', 'Beca de Secundaria - Programa Futuro', 'Beca parcial para secundaria.', 'secundaria', 'General', TRUE, 'Republica Dominicana', 'presencial', 'beca_parcial', '2027-01-15', 'https://www.intec.edu.do/secundaria/futuro', 'activa');
+('b0000000-0000-0000-0000-000000000001', 'c0000000-0000-0000-0000-000000000001', 'Programa PIES - Beca de Excelencia Academica', 'Beca total para bachilleres sobresalientes.', 'grado', 'Ingenieria y Tecnologia', FALSE, 'Republica Dominicana', 'presencial', 'beca_completa', CURRENT_DATE + 7, 'https://www.intec.edu.do/admisiones/becas-pies', 'activa'),
+('b0000000-0000-0000-0000-000000000002', 'c0000000-0000-0000-0000-000000000001', 'Intercambio Academico INTEC-MIT', 'Intercambio de un semestre para posgrado.', 'posgrado', 'Ciberseguridad y Redes', FALSE, 'Estados Unidos', 'presencial', 'intercambio', CURRENT_DATE + 22, 'https://www.intec.edu.do/posgrado/intercambios', 'activa'),
+('b0000000-0000-0000-0000-000000000003', 'c0000000-0000-0000-0000-000000000001', 'Beca de Secundaria - Programa Futuro', 'Beca parcial para secundaria.', 'secundaria', 'General', TRUE, 'Republica Dominicana', 'presencial', 'beca_parcial', CURRENT_DATE + 38, 'https://www.intec.edu.do/secundaria/futuro', 'activa');
 
 -- 7. BECA GUARDADA con marca "Ya aplique" (RN-21, RN-22)
 INSERT INTO becas_guardadas (perfil_id, beca_id, ya_aplique, aplicada_en) VALUES
