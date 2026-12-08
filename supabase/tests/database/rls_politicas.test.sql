@@ -5,7 +5,7 @@
 -- ============================================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(55);
+SELECT plan(75);
 
 -- ----------------------------------------------------------------------------
 -- Datos de prueba (se insertan como postgres, que no pasa por RLS)
@@ -38,16 +38,40 @@ INSERT INTO public.instituciones (id, perfil_id, nombre, pais, estado) VALUES
   ('aaaaaaaa-0000-0000-0000-000000000002', '44444444-4444-4444-4444-444444444444', 'Institucion Pendiente de Prueba', 'Republica Dominicana', 'pendiente'),
   ('aaaaaaaa-0000-0000-0000-000000000003', '88888888-8888-8888-8888-888888888888', 'Institucion Suspendida de Prueba', 'Republica Dominicana', 'suspendida');
 
-INSERT INTO public.becas (id, institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado) VALUES
-  ('bbbbbbbb-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca activa de prueba', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/beca-1', 'activa'),
-  ('bbbbbbbb-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca borrador de prueba', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/beca-2', 'borrador'),
-  ('bbbbbbbb-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000002', 'Beca de institucion pendiente', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/beca-3', 'activa'),
-  ('bbbbbbbb-0000-0000-0000-000000000006', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca vencida de prueba', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE - 5, 'https://example.com/beca-6', 'activa'),
-  ('bbbbbbbb-0000-0000-0000-000000000007', 'aaaaaaaa-0000-0000-0000-000000000003', 'Beca de institucion suspendida', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/beca-7', 'activa');
+INSERT INTO public.becas (id, institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado) VALUES
+  ('bbbbbbbb-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca activa de prueba', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://example.com/beca-1', 'activa'),
+  ('bbbbbbbb-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca borrador de prueba', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://example.com/beca-2', 'borrador'),
+  ('bbbbbbbb-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000002', 'Beca de institucion pendiente', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://example.com/beca-3', 'activa'),
+  ('bbbbbbbb-0000-0000-0000-000000000006', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca vencida de prueba', 'Descripcion', 'grado', CURRENT_DATE - 5, 'https://example.com/beca-6', 'activa'),
+  ('bbbbbbbb-0000-0000-0000-000000000007', 'aaaaaaaa-0000-0000-0000-000000000003', 'Beca de institucion suspendida', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://example.com/beca-7', 'activa');
 
-INSERT INTO public.becas (id, institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado, motivo_cierre, motivo_retiro, retirada_en) VALUES
-  ('bbbbbbbb-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca retirada de prueba', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/beca-4', 'retirada', NULL, 'Retirada por un reporte de prueba', NOW()),
-  ('bbbbbbbb-0000-0000-0000-000000000005', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca cerrada de prueba', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/beca-5', 'cerrada', 'cierre_manual', NULL, NULL);
+INSERT INTO public.becas (id, institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado, motivo_cierre, motivo_retiro, retirada_en) VALUES
+  ('bbbbbbbb-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca retirada de prueba', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://example.com/beca-4', 'retirada', NULL, 'Retirada por un reporte de prueba', NOW()),
+  ('bbbbbbbb-0000-0000-0000-000000000005', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca cerrada de prueba', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://example.com/beca-5', 'cerrada', 'cierre_manual', NULL, NULL);
+
+-- 8: borrador sin países ni carreras. 9: secundaria para "Todas las carreras" (RN-15).
+INSERT INTO public.becas (id, institucion_id, titulo, descripcion, nivel_academico, todas_las_carreras, fecha_limite, enlace_oficial, estado) VALUES
+  ('bbbbbbbb-0000-0000-0000-000000000008', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca borrador sin paises', 'Descripcion', 'grado', FALSE, CURRENT_DATE + 30, 'https://example.com/beca-8', 'borrador'),
+  ('bbbbbbbb-0000-0000-0000-000000000009', 'aaaaaaaa-0000-0000-0000-000000000001', 'Beca de secundaria de prueba', 'Descripcion', 'secundaria', TRUE, CURRENT_DATE + 30, 'https://example.com/beca-9', 'borrador');
+
+-- Países y carreras de las oportunidades (RN-14)
+INSERT INTO public.beca_paises (beca_id, pais_codigo) VALUES
+  ('bbbbbbbb-0000-0000-0000-000000000001', 'DO'),
+  ('bbbbbbbb-0000-0000-0000-000000000002', 'DO'),
+  ('bbbbbbbb-0000-0000-0000-000000000003', 'DO'),
+  ('bbbbbbbb-0000-0000-0000-000000000004', 'DO'),
+  ('bbbbbbbb-0000-0000-0000-000000000005', 'DO'),
+  ('bbbbbbbb-0000-0000-0000-000000000006', 'DO'),
+  ('bbbbbbbb-0000-0000-0000-000000000007', 'DO');
+
+INSERT INTO public.beca_carreras (beca_id, carrera_codigo) VALUES
+  ('bbbbbbbb-0000-0000-0000-000000000001', '071'),
+  ('bbbbbbbb-0000-0000-0000-000000000002', '071'),
+  ('bbbbbbbb-0000-0000-0000-000000000003', '071'),
+  ('bbbbbbbb-0000-0000-0000-000000000004', '071'),
+  ('bbbbbbbb-0000-0000-0000-000000000005', '071'),
+  ('bbbbbbbb-0000-0000-0000-000000000006', '071'),
+  ('bbbbbbbb-0000-0000-0000-000000000007', '071');
 
 INSERT INTO public.becas_guardadas (perfil_id, beca_id, ya_aplique, aplicada_en) VALUES
   ('11111111-1111-1111-1111-111111111111', 'bbbbbbbb-0000-0000-0000-000000000001', FALSE, NULL),
@@ -71,6 +95,22 @@ SELECT is((SELECT count(*) FROM public.becas WHERE id = 'bbbbbbbb-0000-0000-0000
 
 SELECT throws_ok($$ SELECT id FROM public.perfiles $$, '42501', NULL,
   'anon: no puede leer perfiles (RNF-03)');
+
+-- Catálogos de países y carreras (RN-14, RF-18)
+SELECT is((SELECT count(*) FROM public.paises)::int, 249,
+  'anon: lee el catalogo de paises ISO 3166-1 (RN-14)');
+
+SELECT is((SELECT count(*) FROM public.carreras)::int, 26,
+  'anon: lee el catalogo de carreras CINE-F 2013 (RF-18)');
+
+SELECT throws_ok($$ INSERT INTO public.paises (codigo, nombre) VALUES ('XX', 'Pais falso') $$, '42501', NULL,
+  'anon: no modifica los catalogos');
+
+SELECT is((SELECT count(*) FROM public.beca_paises WHERE beca_id = 'bbbbbbbb-0000-0000-0000-000000000001')::int, 1,
+  'anon: ve los paises de una oportunidad publica (RN-14)');
+
+SELECT is((SELECT count(*) FROM public.beca_paises WHERE beca_id = 'bbbbbbbb-0000-0000-0000-000000000002')::int, 0,
+  'anon: no ve los paises de un borrador');
 
 SELECT throws_ok($$ SELECT perfil_id FROM public.instituciones $$, '42501', NULL,
   'anon: no ve las columnas internas de instituciones');
@@ -121,6 +161,9 @@ SELECT throws_ok($$ INSERT INTO public.becas_guardadas (perfil_id, beca_id) VALU
 SELECT throws_ok($$ UPDATE public.becas_guardadas SET ya_aplique = TRUE WHERE beca_id = 'bbbbbbbb-0000-0000-0000-000000000007' $$, '42501', NULL,
   'A no marca "ya apliqué" en una beca de institucion suspendida (RN-12, RN-22)');
 
+SELECT throws_ok($$ INSERT INTO public.beca_paises (beca_id, pais_codigo) VALUES ('bbbbbbbb-0000-0000-0000-000000000001', 'US') $$, '42501', NULL,
+  'un estudiante no cambia los paises de una oportunidad (RN-11)');
+
 -- ----------------------------------------------------------------------------
 -- Estudiante B
 -- ----------------------------------------------------------------------------
@@ -163,10 +206,10 @@ SELECT throws_ok($$ INSERT INTO public.preferencias_notificacion (perfil_id) VAL
 -- ----------------------------------------------------------------------------
 SELECT set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', true);
 
-SELECT lives_ok($$ INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Nueva beca de prueba', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/nueva', 'borrador') $$,
+SELECT lives_ok($$ INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Nueva beca de prueba', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://example.com/nueva', 'borrador') $$,
   'institucion aprobada publica sus oportunidades (RN-09)');
 
-SELECT throws_ok($$ INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000002', 'Beca ajena de prueba', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/ajena', 'activa') $$, '42501', NULL,
+SELECT throws_ok($$ INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000002', 'Beca ajena de prueba', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://example.com/ajena', 'borrador') $$, '42501', NULL,
   'institucion no publica a nombre de otra (RN-11)');
 
 SELECT throws_ok($$ UPDATE public.becas SET estado = 'retirada' WHERE id = 'bbbbbbbb-0000-0000-0000-000000000001' $$, '42501', NULL,
@@ -192,19 +235,19 @@ SELECT throws_ok($$ INSERT INTO public.reportes (beca_id, reportado_por, motivo)
   'una institucion no puede reportar oportunidades (RN-40)');
 
 -- Validaciones de contenido (RN-16, RNF-04, abuso de almacenamiento)
-SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', '2000-01-01', 'https://example.com/nueva-2', 'activa')$$, '23514', NULL,
+SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', 'Descripcion', 'grado', '2000-01-01', 'https://example.com/nueva-2', 'activa')$$, '23514', NULL,
   'no se publica una oportunidad con fecha limite en el pasado (RN-16)');
 
-SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'http://sitio-falso.example.com/pago', 'activa')$$, '23514', NULL,
+SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', 'Descripcion', 'grado', CURRENT_DATE + 30, 'http://sitio-falso.example.com/pago', 'borrador')$$, '23514', NULL,
   'el enlace oficial debe usar https (RNF-04)');
 
-SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://', 'activa')$$, '23514', NULL,
+SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://', 'borrador')$$, '23514', NULL,
   'el enlace oficial debe tener un dominio (RNF-04)');
 
-SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', repeat('x', 10001), 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/nueva-2', 'activa')$$, '23514', NULL,
+SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', repeat('x', 10001), 'grado', CURRENT_DATE + 30, 'https://example.com/nueva-2', 'borrador')$$, '23514', NULL,
   'la descripcion no puede pasar de 10000 caracteres');
 
-SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', '   ', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/nueva-2', 'activa')$$, '23514', NULL,
+SELECT throws_ok($$INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'Beca de prueba nueva', '   ', 'grado', CURRENT_DATE + 30, 'https://example.com/nueva-2', 'borrador')$$, '23514', NULL,
   'la descripcion no puede estar vacia (RN-14)');
 
 SELECT throws_ok($$ UPDATE public.becas SET fecha_limite = '2000-01-01' WHERE id = 'bbbbbbbb-0000-0000-0000-000000000001' $$, '23514', NULL,
@@ -225,12 +268,40 @@ SELECT ok((SELECT actualizado_en IS NOT NULL FROM public.becas WHERE id = 'bbbbb
 SELECT throws_ok($$ UPDATE public.instituciones SET url_logo = 'https://otra-universidad.example.com/logo.png' WHERE id = 'aaaaaaaa-0000-0000-0000-000000000001' $$, '42501', NULL,
   'una institucion aprobada no cambia su logo (suplantacion, RN-10)');
 
+-- Países y carreras al publicar (RN-14, RN-15)
+SELECT throws_ok($$ UPDATE public.becas SET estado = 'activa' WHERE id = 'bbbbbbbb-0000-0000-0000-000000000008' $$, '23514', NULL,
+  'no se publica una oportunidad sin pais (RN-14)');
+
+SELECT lives_ok($$ INSERT INTO public.beca_paises (beca_id, pais_codigo) VALUES ('bbbbbbbb-0000-0000-0000-000000000008', 'DO') $$,
+  'la institucion agrega un pais a su borrador (RN-14)');
+
+SELECT throws_ok($$ UPDATE public.becas SET estado = 'activa' WHERE id = 'bbbbbbbb-0000-0000-0000-000000000008' $$, '23514', NULL,
+  'no se publica sin carreras ni "Todas las carreras" (RN-14)');
+
+SELECT lives_ok($$ INSERT INTO public.beca_carreras (beca_id, carrera_codigo) VALUES ('bbbbbbbb-0000-0000-0000-000000000008', '061') $$,
+  'la institucion agrega una carrera a su borrador (RN-14)');
+
+SELECT lives_ok($$ UPDATE public.becas SET estado = 'activa' WHERE id = 'bbbbbbbb-0000-0000-0000-000000000008' $$,
+  'con pais y carrera, la oportunidad se publica (RN-14)');
+
+SELECT throws_ok($$ DELETE FROM public.beca_paises WHERE beca_id = 'bbbbbbbb-0000-0000-0000-000000000008' $$, '23514', NULL,
+  'una oportunidad activa no se queda sin pais (RN-14)');
+
+SELECT throws_ok($$ INSERT INTO public.beca_carreras (beca_id, carrera_codigo) VALUES ('bbbbbbbb-0000-0000-0000-000000000009', '061') $$, '23514', NULL,
+  'una oportunidad para "Todas las carreras" no lleva carreras especificas (RN-15)');
+
+SELECT throws_ok($$ INSERT INTO public.beca_paises (beca_id, pais_codigo) VALUES ('bbbbbbbb-0000-0000-0000-000000000003', 'US') $$, '42501', NULL,
+  'una institucion no cambia los paises de otra (RN-11)');
+
+SELECT throws_ok($$ INSERT INTO public.beca_paises (beca_id, pais_codigo) VALUES ('bbbbbbbb-0000-0000-0000-000000000004', 'US') $$, '42501', NULL,
+  'no se cambian los paises de una oportunidad retirada (RN-17)');
+
 -- ----------------------------------------------------------------------------
 -- Institución pendiente P
 -- ----------------------------------------------------------------------------
 SELECT set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated"}', true);
 
-SELECT throws_ok($$ INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, area_estudio, pais, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000002', 'Beca sin aprobacion', 'Descripcion', 'grado', 'Ingenieria', 'Republica Dominicana', CURRENT_DATE + 30, 'https://example.com/pendiente', 'activa') $$, '42501', NULL,
+SELECT throws_ok($$ INSERT INTO public.becas (institucion_id, titulo, descripcion, nivel_academico, fecha_limite, enlace_oficial, estado) VALUES ('aaaaaaaa-0000-0000-0000-000000000002', 'Beca sin aprobacion', 'Descripcion', 'grado', CURRENT_DATE + 30, 'https://example.com/pendiente', 'borrador') $$, '42501', NULL,
   'institucion pendiente no puede publicar (RN-09)');
 
 SELECT throws_ok($$ UPDATE public.instituciones SET estado = 'aprobada' WHERE id = 'aaaaaaaa-0000-0000-0000-000000000002' $$, '42501', NULL,
@@ -278,6 +349,31 @@ SELECT is((SELECT estado::text FROM public.instituciones WHERE id = 'aaaaaaaa-00
 
 SELECT is((SELECT count(*) FROM public.becas WHERE institucion_id = 'aaaaaaaa-0000-0000-0000-000000000001' AND estado IN ('borrador', 'activa'))::int, 0,
   'al borrar la cuenta, sus oportunidades quedan cerradas (RN-08)');
+
+-- ----------------------------------------------------------------------------
+-- Edad y tutor (RN-38, RN-25). Como postgres: valida el esquema, igual que lo
+-- hará el trigger de registro (#39).
+-- ----------------------------------------------------------------------------
+INSERT INTO auth.users (id, email) VALUES
+  ('99999999-9999-9999-9999-999999999991', 'adulto.nuevo@example.com'),
+  ('99999999-9999-9999-9999-999999999992', 'menor13@example.com'),
+  ('99999999-9999-9999-9999-999999999993', 'menor.sin.resolucion@example.com'),
+  ('99999999-9999-9999-9999-999999999994', 'adulto.con.tutor@example.com');
+
+SELECT lives_ok($$ INSERT INTO public.perfiles (id, correo, nombre_completo) VALUES ('99999999-9999-9999-9999-999999999991', 'adulto.nuevo@example.com', 'Adulto Nuevo') $$,
+  'se registra un adulto sin datos de tutor');
+
+SELECT is((SELECT tutor_resolucion::text FROM public.perfiles WHERE id = '99999999-9999-9999-9999-999999999991'), NULL,
+  'un adulto queda con tutor_resolucion NULL (RN-38)');
+
+SELECT throws_ok($$ INSERT INTO public.perfiles (id, correo, nombre_completo, tramo_edad) VALUES ('99999999-9999-9999-9999-999999999992', 'menor13@example.com', 'Menor de trece', 'menor_13') $$, '23514', NULL,
+  'no se registra un perfil con tramo menor_13 (RN-38)');
+
+SELECT throws_ok($$ INSERT INTO public.perfiles (id, correo, nombre_completo, tramo_edad, tutor_nombre, tutor_correo) VALUES ('99999999-9999-9999-9999-999999999993', 'menor.sin.resolucion@example.com', 'Menor sin resolucion', 'entre_13_y_17', 'Tutor', 'tutor3@example.com') $$, '23514', NULL,
+  'un menor siempre tiene estado de validacion del tutor (RN-38)');
+
+SELECT throws_ok($$ INSERT INTO public.perfiles (id, correo, nombre_completo, tutor_correo) VALUES ('99999999-9999-9999-9999-999999999994', 'adulto.con.tutor@example.com', 'Adulto con tutor', 'tutor4@example.com') $$, '23514', NULL,
+  'un adulto no guarda datos de tutor (RN-25, RN-38)');
 
 SELECT * FROM finish();
 ROLLBACK;

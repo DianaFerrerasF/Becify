@@ -1,7 +1,8 @@
 # Diccionario de Datos — Becify
 **Proyecto:** **Becify** — Plataforma Móvil Centralizada de Becas  
 **Documento:** `DB-DIC-01` — Diccionario de Datos Relacional  
-**Versión:** `1.1.0` (Alineada con Reglas de Negocio `RN-01` a `RN-43`)  
+**Versión:** `1.2.0` (Alineada con Reglas de Negocio `RN-01` a `RN-43`; países, carreras y tutor según #47)  
+**Fuente vigente del esquema:** `supabase/migrations/` (este documento la describe; `database/01_esquema_inicial.sql` queda como referencia histórica)  
 **Autor:** Deurys Mercedes Batista (Líder de Base de Datos y Ciberseguridad)  
 **Metodología:** Carlos Coronel & Steven Morris (*Bases de datos: Diseño, implementación y administración*)  
 **Motor:** PostgreSQL 15+ / Supabase BaaS  
@@ -18,6 +19,11 @@
 | **`becas_guardadas`** | Asociativa (M:N) | N:1 con `perfiles`, N:1 con `becas` | Seguimiento personal, favoritos y marca *"Ya apliqué"* (`RN-21` a `RN-24`). |
 | **`preferencias_notificacion`** | Débil (Especialización) | 1:1 con `perfiles` | Consentimiento granular de alertas de vencimiento y cambios (`RN-30`). |
 | **`reportes`** | Dependiente (N:1) | N:1 con `becas`, N:1 con `perfiles` | Moderación posterior: reportes de oportunidades sospechosas (`RN-40`). |
+| **`paises`** | Catálogo | 1:N con `beca_paises` | Países ISO 3166-1 alfa-2 con nombre en español (`RN-14`). |
+| **`areas_estudio`** | Catálogo | 1:N con `carreras` | Campos amplios de la CINE-F 2013 de la UNESCO; filtro por área (`RF-18`). |
+| **`carreras`** | Catálogo | N:1 con `areas_estudio`, 1:N con `beca_carreras` | Campos específicos de la CINE-F 2013; filtro por carrera (`RN-14`, `RF-18`). |
+| **`beca_paises`** | Asociativa (M:N) | N:1 con `becas`, N:1 con `paises` | País o países donde se cursa la oportunidad (`RN-14`). |
+| **`beca_carreras`** | Asociativa (M:N) | N:1 con `becas`, N:1 con `carreras` | Carreras cubiertas; vacía si es para *"Todas las carreras"* (`RN-14`, `RN-15`). |
 
 ---
 
@@ -29,7 +35,7 @@
 * **`tipo_oportunidad_enum`:** `'beca_completa'`, `'beca_parcial'`, `'intercambio'`, `'pasantia'` (`RN-14`)
 * **`estado_beca_enum`:** `'borrador'`, `'activa'`, `'cerrada'`, `'retirada'` (`RN-17`)
 * **`estado_institucion_enum`:** `'pendiente'`, `'aprobada'`, `'rechazada'`, `'suspendida'`, `'dada_de_baja'` (`RN-09`)
-* **`tramo_edad_enum`:** `'menor_13'`, `'entre_13_y_17'`, `'18_o_mas'` (`RN-38`)
+* **`tramo_edad_enum`:** `'menor_13'`, `'entre_13_y_17'`, `'18_o_mas'` (`RN-38`). `'menor_13'` existe en el tipo pero un `CHECK` impide guardarlo: nadie menor de 13 años se registra en el MVP.
 * **`tutor_resolucion_enum`:** `'pendiente'`, `'validada'`, `'no_autorizada'`, `'vencida'` (`RN-38`)
 
 ---
@@ -50,7 +56,7 @@
 | `tutor_nombre` | `VARCHAR(150)` | --- | SÍ | `NULL` | Nombre del tutor legal. Obligatorio si `tramo_edad = 'entre_13_y_17'` (`RN-38`). |
 | `tutor_correo` | `VARCHAR(255)` | --- | SÍ | `NULL` | Correo del tutor legal. Obligatorio si `tramo_edad = 'entre_13_y_17'` (`RN-38`). |
 | `tutor_aviso_enviado_en` | `TIMESTAMPTZ` | --- | SÍ | `NULL` | Fecha de envío del correo de confirmación al tutor (`RN-38`). |
-| `tutor_resolucion` | `tutor_resolucion_enum` | --- | SÍ | `'pendiente'` | Estado de autorización del tutor: `'pendiente'`, `'validada'`, `'no_autorizada'`, `'vencida'`. |
+| `tutor_resolucion` | `tutor_resolucion_enum` | --- | SÍ | `NULL` | Estado de autorización del tutor: `'pendiente'`, `'validada'`, `'no_autorizada'`, `'vencida'`. Obligatorio si `tramo_edad = 'entre_13_y_17'`; un adulto no guarda ningún dato de tutor (`RN-25`, `RN-38`). |
 | `tutor_resuelto_en` | `TIMESTAMPTZ` | --- | SÍ | `NULL` | Fecha en que el tutor respondió o venció el plazo (`RN-38`). |
 | `creado_en` | `TIMESTAMPTZ` | --- | NO | `NOW()` | Fecha y hora de creación de la cuenta. |
 
@@ -63,8 +69,8 @@
 | `perfil_id` | `UUID` | **FK, UK** | SÍ | `NULL` | Cuenta de acceso en `perfiles(id)` con `ON DELETE SET NULL` (si se da de baja la cuenta, el historial de la institución no se borra, `RN-08`). |
 | `nombre` | `VARCHAR(200)` | --- | NO | Ninguno | Nombre oficial o razón social de la entidad (mínimo 3 caracteres). |
 | `pais` | `VARCHAR(100)` | --- | NO | Ninguno | País de origen o sede principal. |
-| `sitio_web` | `VARCHAR(300)` | --- | SÍ | `NULL` | Portal web oficial verificable (`^https?://`, `RN-10`). |
-| `url_logo` | `VARCHAR(500)` | --- | SÍ | `NULL` | URL del logotipo en Supabase Storage. |
+| `sitio_web` | `VARCHAR(300)` | --- | SÍ | `NULL` | Portal web oficial verificable: solo `https://` con dominio válido (`RN-10`, `RNF-04`). Un dominio no se repite entre instituciones vigentes. |
+| `url_logo` | `VARCHAR(500)` | --- | SÍ | `NULL` | URL del logotipo (solo `https://`). Solo se cambia mientras la institución está pendiente (`RN-10`). |
 | `descripcion` | `TEXT` | --- | SÍ | `NULL` | Reseña institucional y acreditaciones. |
 | `estado` | `estado_institucion_enum` | --- | NO | `'pendiente'` | Estado del ciclo de verificación: `'pendiente'`, `'aprobada'`, `'rechazada'`, `'suspendida'`, `'dada_de_baja'` (`RN-09`). |
 | `asignado_a` | `UUID` | **FK** | SÍ | `NULL` | Administrador asignado para revisar la solicitud (`RN-09`). |
@@ -82,13 +88,11 @@
 | `titulo` | `VARCHAR(250)` | --- | NO | Ninguno | Título descriptivo de la oportunidad (mínimo 5 caracteres). |
 | `descripcion` | `TEXT` | --- | NO | Ninguno | Bases completas, beneficios y requisitos del programa. |
 | `nivel_academico` | `nivel_academico_enum` | --- | NO | Ninguno | `'secundaria'`, `'grado'`, `'posgrado'`, `'maestria'`, `'doctorado'` (`RN-15`). |
-| `area_estudio` | `VARCHAR(120)` | --- | NO | Ninguno | Campo disciplinar o carrera cubierta (`RN-14`). |
-| `todas_las_carreras` | `BOOLEAN` | --- | NO | `FALSE` | Bandera para *"Todas las carreras"*. Obligatoria `TRUE` si nivel es `'secundaria'` (`RN-15`). |
-| `pais` | `VARCHAR(100)` | --- | NO | Ninguno | País donde se cursa el estudio (o sede si es virtual, `RN-14`). |
+| `todas_las_carreras` | `BOOLEAN` | --- | NO | `FALSE` | Bandera para *"Todas las carreras"*. Obligatoria `TRUE` si nivel es `'secundaria'` (`RN-15`). Si es `FALSE`, las carreras van en `beca_carreras`. |
 | `modalidad` | `modalidad_enum` | --- | NO | `'presencial'` | `'presencial'`, `'virtual'`, `'hibrida'` (`RN-14`). |
 | `tipo_oportunidad` | `tipo_oportunidad_enum` | --- | NO | `'beca_completa'` | `'beca_completa'`, `'beca_parcial'`, `'intercambio'`, `'pasantia'` (`RN-14`). |
 | `fecha_limite` | `DATE` | --- | NO | Ninguno | Fecha de cierre siempre obligatoria (`RN-16`). |
-| `enlace_oficial` | `VARCHAR(500)` | --- | NO | Ninguno | URL oficial externa para postularse (`^https?://`, `RN-18`). |
+| `enlace_oficial` | `VARCHAR(500)` | --- | NO | Ninguno | URL oficial externa para postularse: solo `https://` con dominio válido (`RN-18`, `RNF-04`). |
 | `estado` | `estado_beca_enum` | --- | NO | `'borrador'` | `'borrador'`, `'activa'`, `'cerrada'`, `'retirada'` (`RN-17`). |
 | `motivo_cierre` | `TEXT` | --- | SÍ | `NULL` | Motivo de cierre (`vencimiento`, `manual`, `baja_institucion`, `RN-17`). |
 | `retirada_por` | `UUID` | **FK** | SÍ | `NULL` | Admin que retiró por moderación con `ON DELETE SET NULL` (`RN-17`, `RN-40`). |
@@ -132,3 +136,52 @@
 | `resuelto_por` | `UUID` | **FK** | SÍ | `NULL` | Administrador resolutor con `ON DELETE SET NULL` (`RN-36`, `RN-37`). |
 | `resolucion` | `TEXT` | --- | SÍ | `NULL` | Decisión tomada tras la revisión administrativa (`RN-40`). |
 | `resuelto_en` | `TIMESTAMPTZ` | --- | SÍ | `NULL` | Marca temporal de la resolución (`RN-40`). |
+
+---
+
+### Tabla 7: `paises`
+| Campo / Atributo | Tipo de Dato | Pk / Fk / Uk | Nulo | Valor por Defecto | Descripción y Regla de Integridad |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `codigo` | `CHAR(2)` | **PK** | NO | Ninguno | Código ISO 3166-1 alfa-2 (ej. `DO`, `US`). Evita variantes como "RD" o "República Dominicana". |
+| `nombre` | `VARCHAR(100)` | **UK** | NO | Ninguno | Nombre oficial en español (249 países, cargados en la migración). |
+
+Lectura pública; nadie lo modifica desde la API (se cambia con una migración).
+
+---
+
+### Tabla 8: `areas_estudio`
+| Campo / Atributo | Tipo de Dato | Pk / Fk / Uk | Nulo | Valor por Defecto | Descripción y Regla de Integridad |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `codigo` | `CHAR(2)` | **PK** | NO | Ninguno | Campo amplio de la CINE-F 2013 (ej. `06` TIC, `09` Salud y bienestar). |
+| `nombre` | `VARCHAR(120)` | **UK** | NO | Ninguno | Nombre del área (10 áreas). |
+
+---
+
+### Tabla 9: `carreras`
+| Campo / Atributo | Tipo de Dato | Pk / Fk / Uk | Nulo | Valor por Defecto | Descripción y Regla de Integridad |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `codigo` | `VARCHAR(4)` | **PK** | NO | Ninguno | Campo específico de la CINE-F 2013 (3 dígitos, ej. `061`). Admite 4 dígitos para agregar campos detallados (ej. `0912` Medicina) sin cambiar el esquema. |
+| `area_codigo` | `CHAR(2)` | **FK** | NO | Ninguno | Área a la que pertenece (`areas_estudio`). Debe coincidir con los 2 primeros dígitos del código. |
+| `nombre` | `VARCHAR(120)` | **UK** | NO | Ninguno | Nombre de la carrera o campo (26 cargados en la migración). |
+
+---
+
+### Tabla 10: `beca_paises`
+| Campo / Atributo | Tipo de Dato | Pk / Fk / Uk | Nulo | Valor por Defecto | Descripción y Regla de Integridad |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `beca_id` | `UUID` | **PK, FK** | NO | Ninguno | Oportunidad (`becas(id)`). |
+| `pais_codigo` | `CHAR(2)` | **PK, FK** | NO | Ninguno | País donde se cursa; en modalidad virtual, el país sede (`RN-14`). |
+
+Una oportunidad activa siempre tiene al menos un país: no se publica sin país y no se puede quitar el último (`RN-14`). Solo la institución dueña y aprobada lo cambia, mientras la oportunidad esté en borrador o activa (`RN-11`, `RN-17`).
+
+---
+
+### Tabla 11: `beca_carreras`
+| Campo / Atributo | Tipo de Dato | Pk / Fk / Uk | Nulo | Valor por Defecto | Descripción y Regla de Integridad |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `beca_id` | `UUID` | **PK, FK** | NO | Ninguno | Oportunidad (`becas(id)`). |
+| `carrera_codigo` | `VARCHAR(4)` | **PK, FK** | NO | Ninguno | Carrera cubierta (`carreras(codigo)`). |
+
+Si la oportunidad es para *"Todas las carreras"* no lleva filas aquí (`RN-15`); si no, una oportunidad activa tiene al menos una carrera (`RN-14`). Mismos permisos que `beca_paises`.
+
+**Flujo para publicar:** la app crea la oportunidad en `borrador`, agrega países y carreras, y después cambia el estado a `activa`.
