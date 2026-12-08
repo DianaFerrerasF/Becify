@@ -5,7 +5,7 @@
 -- ============================================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(94);
+SELECT plan(96);
 
 -- ----------------------------------------------------------------------------
 -- Datos de prueba (se insertan como postgres, que no pasa por RLS)
@@ -329,8 +329,11 @@ SELECT is((SELECT count(*) FROM public.beca_carreras WHERE beca_id = 'bbbbbbbb-0
 SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000008', TRUE, ARRAY['061']) $$, '22023', NULL,
   'con "Todas las carreras" no se envian carreras especificas (RN-15)');
 
-SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000008', FALSE, ARRAY['999']) $$, '23503', NULL,
-  'solo se aceptan carreras del catalogo');
+SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000008', FALSE, ARRAY['999']) $$, '23503', 'Carrera no válida: 999',
+  'solo se aceptan carreras del catalogo, con el error en espanol');
+
+SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000008', FALSE, ARRAY['061', '']) $$, '23503', 'Carrera no válida: (vacío)',
+  'un codigo de carrera vacio se rechaza en espanol');
 
 SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000009', FALSE, ARRAY['061']) $$, '23514', NULL,
   'una oportunidad de secundaria sigue siendo para todas las carreras (RN-15)');
@@ -350,8 +353,11 @@ SELECT is((SELECT string_agg(pais_codigo, ',' ORDER BY pais_codigo) FROM public.
 SELECT throws_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000008', '{}') $$, '23514', NULL,
   'guardar_paises_beca no deja una oportunidad activa sin pais (RN-14)');
 
-SELECT throws_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000008', ARRAY['XX']) $$, '23503', NULL,
-  'solo se aceptan paises del catalogo');
+SELECT throws_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000008', ARRAY['XX']) $$, '23503', 'País no válido: XX',
+  'solo se aceptan paises del catalogo, con el error en espanol');
+
+SELECT throws_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000008', ARRAY['DO', NULL]) $$, '23503', 'País no válido: (vacío)',
+  'un codigo de pais nulo se rechaza en espanol');
 
 SELECT throws_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000003', ARRAY['DO']) $$, '42501', NULL,
   'una institucion no cambia los paises de otra con la funcion (RN-11)');

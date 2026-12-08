@@ -348,7 +348,7 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('TZ', 'Tanzania'),
   ('UA', 'Ucrania'),
   ('UG', 'Uganda'),
-  ('UM', 'Islas Ultramarinas de EE.UU.'),
+  ('UM', 'Islas Ultramarinas de EE. UU.'),
   ('US', 'Estados Unidos'),
   ('UY', 'Uruguay'),
   ('UZ', 'Uzbekistán'),
@@ -558,6 +558,8 @@ SET search_path = ''
 AS $$
 DECLARE
   v_editable BOOLEAN;
+  v_paises TEXT[];
+  v_invalidos TEXT;
 BEGIN
   -- Comprobar el permiso con las mismas reglas de RLS que el resto de la API.
   SELECT EXISTS (
@@ -575,18 +577,34 @@ BEGIN
     RAISE EXCEPTION 'Demasiados países (máximo 50)' USING ERRCODE = 'invalid_parameter_value';
   END IF;
 
+  -- Normalizar una sola vez (mayúsculas, sin espacios, sin repetidos) y
+  -- rechazar con un mensaje en español los códigos que no están en el catálogo.
+  v_paises := ARRAY(
+    SELECT DISTINCT coalesce(upper(trim(x)), '')
+      FROM unnest(coalesce(p_paises, '{}')) AS x);
+
+  SELECT string_agg(CASE WHEN c = '' THEN '(vacío)' ELSE left(c, 10) END, ', ' ORDER BY c)
+    INTO v_invalidos
+    FROM unnest(v_paises) AS c
+   WHERE NOT EXISTS (SELECT 1 FROM public.paises p WHERE p.codigo = c);
+  IF v_invalidos IS NOT NULL THEN
+    RAISE EXCEPTION 'País no válido: %', v_invalidos
+      USING ERRCODE = 'foreign_key_violation',
+            HINT = 'Usa el código ISO de dos letras del catálogo de países.';
+  END IF;
+
   SET CONSTRAINTS public.trg_beca_paises_coherencia DEFERRED;
 
   DELETE FROM public.beca_paises
    WHERE beca_id = p_beca_id
-     AND NOT (pais_codigo = ANY (coalesce(p_paises, '{}')));
+     AND NOT (pais_codigo = ANY (v_paises));
 
   INSERT INTO public.beca_paises (beca_id, pais_codigo)
-  SELECT DISTINCT p_beca_id, upper(trim(x))
-    FROM unnest(coalesce(p_paises, '{}')) AS x
+  SELECT p_beca_id, c
+    FROM unnest(v_paises) AS c
    WHERE NOT EXISTS (
      SELECT 1 FROM public.beca_paises bp
-      WHERE bp.beca_id = p_beca_id AND bp.pais_codigo = upper(trim(x)));
+      WHERE bp.beca_id = p_beca_id AND bp.pais_codigo = c);
 
   SET CONSTRAINTS public.trg_beca_paises_coherencia IMMEDIATE;
 END;
@@ -604,6 +622,8 @@ SET search_path = ''
 AS $$
 DECLARE
   v_filas INTEGER;
+  v_carreras TEXT[];
+  v_invalidos TEXT;
 BEGIN
   IF p_todas_las_carreras IS NULL THEN
     RAISE EXCEPTION 'Indica si la oportunidad es para todas las carreras'
@@ -615,6 +635,22 @@ BEGIN
   END IF;
   IF cardinality(coalesce(p_carreras, '{}')) > 100 THEN
     RAISE EXCEPTION 'Demasiadas carreras (máximo 100)' USING ERRCODE = 'invalid_parameter_value';
+  END IF;
+
+  -- Normalizar una sola vez (sin espacios, sin repetidos) y rechazar con un
+  -- mensaje en español los códigos que no están en el catálogo.
+  v_carreras := ARRAY(
+    SELECT DISTINCT coalesce(trim(x), '')
+      FROM unnest(coalesce(p_carreras, '{}')) AS x);
+
+  SELECT string_agg(CASE WHEN c = '' THEN '(vacío)' ELSE left(c, 10) END, ', ' ORDER BY c)
+    INTO v_invalidos
+    FROM unnest(v_carreras) AS c
+   WHERE NOT EXISTS (SELECT 1 FROM public.carreras ca WHERE ca.codigo = c);
+  IF v_invalidos IS NOT NULL THEN
+    RAISE EXCEPTION 'Carrera no válida: %', v_invalidos
+      USING ERRCODE = 'foreign_key_violation',
+            HINT = 'Usa el código del catálogo de carreras.';
   END IF;
 
   SET CONSTRAINTS public.trg_becas_coherencia, public.trg_beca_carreras_coherencia DEFERRED;
@@ -632,14 +668,14 @@ BEGIN
 
   DELETE FROM public.beca_carreras
    WHERE beca_id = p_beca_id
-     AND NOT (carrera_codigo = ANY (coalesce(p_carreras, '{}')));
+     AND NOT (carrera_codigo = ANY (v_carreras));
 
   INSERT INTO public.beca_carreras (beca_id, carrera_codigo)
-  SELECT DISTINCT p_beca_id, trim(x)
-    FROM unnest(coalesce(p_carreras, '{}')) AS x
+  SELECT p_beca_id, c
+    FROM unnest(v_carreras) AS c
    WHERE NOT EXISTS (
      SELECT 1 FROM public.beca_carreras bc
-      WHERE bc.beca_id = p_beca_id AND bc.carrera_codigo = trim(x));
+      WHERE bc.beca_id = p_beca_id AND bc.carrera_codigo = c);
 
   SET CONSTRAINTS public.trg_becas_coherencia, public.trg_beca_carreras_coherencia IMMEDIATE;
 END;
