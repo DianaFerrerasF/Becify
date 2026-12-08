@@ -7,14 +7,14 @@
 
 -- 1. IDENTIDADES AUTH
 INSERT INTO auth.users (id, email) VALUES
-('a0000000-0000-0000-0000-000000000001', 'admin@becify.app'),
+('a0000000-0000-0000-0000-000000000001', 'admin@example.com'),
 ('a0000000-0000-0000-0000-000000000002', 'becas@intec.example.com'),
 ('a0000000-0000-0000-0000-000000000003', 'carlos@example.com'),
 ('a0000000-0000-0000-0000-000000000004', 'menor@example.com');
 
 -- 2. PERFILES (RN-01, RN-07, RN-38)
 INSERT INTO perfiles (id, correo, nombre_completo, rol, tramo_edad, version_terminos, consentimiento_datos_en) VALUES
-('a0000000-0000-0000-0000-000000000001', 'admin@becify.app', 'Deurys Batista (Admin)', 'admin', '18_o_mas', '1.0', NOW()),
+('a0000000-0000-0000-0000-000000000001', 'admin@example.com', 'Deurys Batista (Admin)', 'admin', '18_o_mas', '1.0', NOW()),
 ('a0000000-0000-0000-0000-000000000002', 'becas@intec.example.com', 'Instituto Tecnologico de Santo Domingo', 'institucion', '18_o_mas', '1.0', NOW()),
 ('a0000000-0000-0000-0000-000000000003', 'carlos@example.com', 'Carlos Santana Mendez', 'estudiante', '18_o_mas', '1.0', NOW());
 
