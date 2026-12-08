@@ -196,7 +196,7 @@ Ejemplos de cómo las reglas de negocio se traducen directamente en restriccione
    verificado_por UUID REFERENCES perfiles(id) ON DELETE SET NULL
    ```
 
-3. **RN-14 y RN-15 (Países y carreras de la oportunidad):** una oportunidad puede tener uno o varios países y una o varias carreras mediante las tablas `beca_paises` y `beca_carreras`, que usan los catálogos `paises` (ISO 3166-1) y `carreras` (CINE-F 2013). Al publicar, un trigger exige al menos un país y, salvo *"Todas las carreras"*, al menos una carrera (`supabase/migrations/20261208080000_paises_carreras_tutor.sql`).
+3. **RN-14 y RN-15 (Países y carreras de la oportunidad):** una oportunidad puede tener uno o varios países y una o varias carreras mediante las tablas `beca_paises` y `beca_carreras`, que usan los catálogos `paises` (ISO 3166-1) y `carreras` (CINE-F 2013). Una oportunidad activa siempre tiene al menos un país y, salvo *"Todas las carreras"*, al menos una carrera; con *"Todas las carreras"* no lleva carreras específicas. Lo revisan constraint triggers diferibles, y las funciones `guardar_paises_beca` y `guardar_carreras_beca` permiten cambiarlo todo en una sola operación (`supabase/migrations/20261208080000_paises_carreras_tutor.sql`).
 
 4. **RN-38 y RN-25 (Edad mínima y datos del tutor):** `CHECK` que impiden guardar el tramo `'menor_13'`, exigen el estado de validación del tutor a los menores y prohíben guardar datos de tutor a los adultos:
    ```sql

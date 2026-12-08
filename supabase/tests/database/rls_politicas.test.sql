@@ -5,7 +5,7 @@
 -- ============================================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(75);
+SELECT plan(94);
 
 -- ----------------------------------------------------------------------------
 -- Datos de prueba (se insertan como postgres, que no pasa por RLS)
@@ -112,6 +112,9 @@ SELECT is((SELECT count(*) FROM public.beca_paises WHERE beca_id = 'bbbbbbbb-000
 SELECT is((SELECT count(*) FROM public.beca_paises WHERE beca_id = 'bbbbbbbb-0000-0000-0000-000000000002')::int, 0,
   'anon: no ve los paises de un borrador');
 
+SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000001', TRUE, '{}') $$, '42501', NULL,
+  'anon: no puede llamar las funciones para guardar carreras');
+
 SELECT throws_ok($$ SELECT perfil_id FROM public.instituciones $$, '42501', NULL,
   'anon: no ve las columnas internas de instituciones');
 
@@ -163,6 +166,9 @@ SELECT throws_ok($$ UPDATE public.becas_guardadas SET ya_aplique = TRUE WHERE be
 
 SELECT throws_ok($$ INSERT INTO public.beca_paises (beca_id, pais_codigo) VALUES ('bbbbbbbb-0000-0000-0000-000000000001', 'US') $$, '42501', NULL,
   'un estudiante no cambia los paises de una oportunidad (RN-11)');
+
+SELECT throws_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000001', ARRAY['US']) $$, '42501', NULL,
+  'un estudiante no usa guardar_paises_beca en una oportunidad ajena (RN-11)');
 
 -- ----------------------------------------------------------------------------
 -- Estudiante B
@@ -295,6 +301,60 @@ SELECT throws_ok($$ INSERT INTO public.beca_paises (beca_id, pais_codigo) VALUES
 
 SELECT throws_ok($$ INSERT INTO public.beca_paises (beca_id, pais_codigo) VALUES ('bbbbbbbb-0000-0000-0000-000000000004', 'US') $$, '42501', NULL,
   'no se cambian los paises de una oportunidad retirada (RN-17)');
+
+-- Cambiar entre "Todas las carreras" y carreras específicas en una oportunidad
+-- activa (revisión del PR #100): en pasos sueltos no se puede; con la función, sí.
+SELECT throws_ok($$ UPDATE public.becas SET todas_las_carreras = TRUE WHERE id = 'bbbbbbbb-0000-0000-0000-000000000008' $$, '23514', NULL,
+  'sin la funcion, marcar "Todas las carreras" con carreras especificas falla (RN-15)');
+
+SELECT lives_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000008', TRUE, '{}') $$,
+  'una oportunidad activa pasa a "Todas las carreras" con guardar_carreras_beca');
+
+SELECT ok((SELECT todas_las_carreras FROM public.becas WHERE id = 'bbbbbbbb-0000-0000-0000-000000000008')
+          AND NOT EXISTS (SELECT 1 FROM public.beca_carreras WHERE beca_id = 'bbbbbbbb-0000-0000-0000-000000000008'),
+  'queda con "Todas las carreras" y sin carreras especificas (RN-15)');
+
+SELECT lives_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000008', FALSE, ARRAY['061', '071', '061']) $$,
+  'y vuelve a carreras especificas en una sola operacion');
+
+SELECT is((SELECT count(*) FROM public.beca_carreras WHERE beca_id = 'bbbbbbbb-0000-0000-0000-000000000008')::int, 2,
+  'las carreras repetidas se guardan una sola vez');
+
+SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000008', FALSE, '{}') $$, '23514', NULL,
+  'la funcion no deja una oportunidad activa sin carreras (RN-14)');
+
+SELECT is((SELECT count(*) FROM public.beca_carreras WHERE beca_id = 'bbbbbbbb-0000-0000-0000-000000000008')::int, 2,
+  'si la funcion falla no se guarda ningun cambio');
+
+SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000008', TRUE, ARRAY['061']) $$, '22023', NULL,
+  'con "Todas las carreras" no se envian carreras especificas (RN-15)');
+
+SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000008', FALSE, ARRAY['999']) $$, '23503', NULL,
+  'solo se aceptan carreras del catalogo');
+
+SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000009', FALSE, ARRAY['061']) $$, '23514', NULL,
+  'una oportunidad de secundaria sigue siendo para todas las carreras (RN-15)');
+
+SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000003', TRUE, '{}') $$, '42501', NULL,
+  'una institucion no usa la funcion en oportunidades de otra (RN-11)');
+
+SELECT throws_ok($$ SELECT public.guardar_carreras_beca('bbbbbbbb-0000-0000-0000-000000000004', TRUE, '{}') $$, '42501', NULL,
+  'la funcion no edita oportunidades retiradas (RN-17)');
+
+SELECT lives_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000008', ARRAY['us', 'ES']) $$,
+  'guardar_paises_beca reemplaza los paises de una oportunidad activa');
+
+SELECT is((SELECT string_agg(pais_codigo, ',' ORDER BY pais_codigo) FROM public.beca_paises WHERE beca_id = 'bbbbbbbb-0000-0000-0000-000000000008'), 'ES,US',
+  'quedan exactamente los paises enviados, con el codigo normalizado');
+
+SELECT throws_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000008', '{}') $$, '23514', NULL,
+  'guardar_paises_beca no deja una oportunidad activa sin pais (RN-14)');
+
+SELECT throws_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000008', ARRAY['XX']) $$, '23503', NULL,
+  'solo se aceptan paises del catalogo');
+
+SELECT throws_ok($$ SELECT public.guardar_paises_beca('bbbbbbbb-0000-0000-0000-000000000003', ARRAY['DO']) $$, '42501', NULL,
+  'una institucion no cambia los paises de otra con la funcion (RN-11)');
 
 -- ----------------------------------------------------------------------------
 -- Institución pendiente P

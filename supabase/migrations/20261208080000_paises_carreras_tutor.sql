@@ -5,8 +5,10 @@
 -- tutor). Requerimiento: RF-18 (filtrar por país y por carrera o área). D-5.
 --
 -- Decisiones (responsable de BD):
--- 1. Países: catálogo con el código ISO 3166-1 alfa-2 y el nombre oficial en
---    español. El código evita variantes como "RD" o "República Dominicana".
+-- 1. Países: catálogo con el código ISO 3166-1 alfa-2 y el nombre común en
+--    español de Latinoamérica según CLDR (Unicode, es_419; el mismo estándar que
+--    usan Android e iOS), por ejemplo "Corea del Sur" y no "Corea, República de".
+--    El código evita variantes como "RD" o "República Dominicana".
 -- 2. Carreras: catálogo de dos niveles basado en la clasificación CINE-F 2013
 --    de la UNESCO (campos de educación). RF-18 filtra por "carrera o área":
 --      - areas_estudio: los 10 campos amplios (ej. 06 TIC, 09 Salud).
@@ -15,10 +17,16 @@
 --        Medicina) sin cambiar el esquema.
 -- 3. becas.pais y becas.area_estudio se eliminan: una sola fuente de verdad
 --    (beca_paises y beca_carreras). La base en la nube no tiene datos.
--- 4. Una oportunidad publicada (activa) debe tener al menos un país y, si no es
---    para "Todas las carreras", al menos una carrera. Se valida al publicar,
---    así que la app crea la oportunidad en borrador, agrega países y carreras,
---    y después la publica.
+-- 4. Coherencia de la oportunidad (RN-14, RN-15): si está activa, tiene al menos
+--    un país y, salvo "Todas las carreras", al menos una carrera; con "Todas las
+--    carreras" no lleva carreras específicas. Se valida con constraint triggers
+--    DEFERRABLE INITIALLY IMMEDIATE: en una consulta normal se revisa al final
+--    de cada sentencia, y las funciones guardar_paises_beca y
+--    guardar_carreras_beca los difieren para cambiar todo en una sola operación
+--    (por ejemplo, pasar de "Todas las carreras" a carreras específicas en una
+--    oportunidad activa, que en pasos sueltos sería imposible).
+--    Flujo de la app: crear en borrador, guardar países y carreras con esas
+--    funciones y después publicar.
 -- 5. RN-38: tutor_resolucion sin valor por defecto. Un adulto no guarda ningún
 --    dato de tutor (RN-25); un menor siempre tiene resolución. 'menor_13' queda
 --    bloqueado con un CHECK (PostgreSQL no permite quitar valores de un enum).
@@ -51,7 +59,7 @@ CREATE TABLE public.paises (
   codigo CHAR(2) PRIMARY KEY CHECK (codigo ~ '^[A-Z]{2}$'),
   nombre VARCHAR(100) NOT NULL UNIQUE
 );
-COMMENT ON TABLE public.paises IS 'Catálogo de países ISO 3166-1 alfa-2 con nombre en español (RN-14).';
+COMMENT ON TABLE public.paises IS 'Catálogo de países ISO 3166-1 alfa-2 con nombre común en español (CLDR es_419) (RN-14).';
 
 CREATE TABLE public.areas_estudio (
   codigo CHAR(2) PRIMARY KEY CHECK (codigo ~ '^[0-9]{2}$'),
@@ -119,26 +127,26 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('AO', 'Angola'),
   ('AQ', 'Antártida'),
   ('AR', 'Argentina'),
-  ('AS', 'Samoa Estadounidense'),
+  ('AS', 'Samoa Americana'),
   ('AT', 'Austria'),
   ('AU', 'Australia'),
   ('AW', 'Aruba'),
-  ('AX', 'Islas Äland'),
+  ('AX', 'Islas Åland'),
   ('AZ', 'Azerbaiyán'),
-  ('BA', 'Bosnia y Herzegovina'),
+  ('BA', 'Bosnia-Herzegovina'),
   ('BB', 'Barbados'),
   ('BD', 'Bangladés'),
   ('BE', 'Bélgica'),
-  ('BF', 'Burquina Faso'),
+  ('BF', 'Burkina Faso'),
   ('BG', 'Bulgaria'),
   ('BH', 'Baréin'),
   ('BI', 'Burundi'),
   ('BJ', 'Benín'),
   ('BL', 'San Bartolomé'),
-  ('BM', 'Islas Bermudas'),
-  ('BN', 'Brunei Darussalam'),
-  ('BO', 'Bolivia, Estado plurinacional de'),
-  ('BQ', 'Islas BES (Caribe Neerlandés)'),
+  ('BM', 'Bermudas'),
+  ('BN', 'Brunéi'),
+  ('BO', 'Bolivia'),
+  ('BQ', 'Caribe neerlandés'),
   ('BR', 'Brasil'),
   ('BS', 'Bahamas'),
   ('BT', 'Bután'),
@@ -147,10 +155,10 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('BY', 'Bielorrusia'),
   ('BZ', 'Belice'),
   ('CA', 'Canadá'),
-  ('CC', 'Islas Cocos (Keeling)'),
-  ('CD', 'Congo, República Democrática del'),
+  ('CC', 'Islas Cocos'),
+  ('CD', 'República Democrática del Congo'),
   ('CF', 'República Centroafricana'),
-  ('CG', 'Congo'),
+  ('CG', 'República del Congo'),
   ('CH', 'Suiza'),
   ('CI', 'Costa de Marfil'),
   ('CK', 'Islas Cook'),
@@ -170,18 +178,18 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('DK', 'Dinamarca'),
   ('DM', 'Dominica'),
   ('DO', 'República Dominicana'),
-  ('DZ', 'Algeria'),
+  ('DZ', 'Argelia'),
   ('EC', 'Ecuador'),
   ('EE', 'Estonia'),
   ('EG', 'Egipto'),
-  ('EH', 'Sahara Occidental'),
+  ('EH', 'Sáhara Occidental'),
   ('ER', 'Eritrea'),
   ('ES', 'España'),
   ('ET', 'Etiopía'),
   ('FI', 'Finlandia'),
   ('FJ', 'Fiyi'),
-  ('FK', 'Islas Falkland (Malvinas)'),
-  ('FM', 'Micronesia, Estados Federados de'),
+  ('FK', 'Islas Malvinas'),
+  ('FM', 'Micronesia'),
   ('FO', 'Islas Feroe'),
   ('FR', 'Francia'),
   ('GA', 'Gabón'),
@@ -189,7 +197,7 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('GD', 'Granada'),
   ('GE', 'Georgia'),
   ('GF', 'Guayana Francesa'),
-  ('GG', 'Guernsey'),
+  ('GG', 'Guernesey'),
   ('GH', 'Ghana'),
   ('GI', 'Gibraltar'),
   ('GL', 'Groenlandia'),
@@ -198,13 +206,13 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('GP', 'Guadalupe'),
   ('GQ', 'Guinea Ecuatorial'),
   ('GR', 'Grecia'),
-  ('GS', 'Islas Georgias del Sur y Sándwich del Sur'),
+  ('GS', 'Islas Georgia del Sur y Sándwich del Sur'),
   ('GT', 'Guatemala'),
   ('GU', 'Guam'),
   ('GW', 'Guinea-Bisáu'),
   ('GY', 'Guyana'),
-  ('HK', 'Hong Kong'),
-  ('HM', 'Isla Heard e Islas McDonald'),
+  ('HK', 'RAE de Hong Kong (China)'),
+  ('HM', 'Islas Heard y McDonald'),
   ('HN', 'Honduras'),
   ('HR', 'Croacia'),
   ('HT', 'Haití'),
@@ -216,7 +224,7 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('IN', 'India'),
   ('IO', 'Territorio Británico del Océano Índico'),
   ('IQ', 'Irak'),
-  ('IR', 'Irán, República islámica de'),
+  ('IR', 'Irán'),
   ('IS', 'Islandia'),
   ('IT', 'Italia'),
   ('JE', 'Jersey'),
@@ -227,14 +235,14 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('KG', 'Kirguistán'),
   ('KH', 'Camboya'),
   ('KI', 'Kiribati'),
-  ('KM', 'Comores, Islas'),
+  ('KM', 'Comoras'),
   ('KN', 'San Cristóbal y Nieves'),
-  ('KP', 'Corea, República Democrática Popular de'),
-  ('KR', 'Corea, República de'),
+  ('KP', 'Corea del Norte'),
+  ('KR', 'Corea del Sur'),
   ('KW', 'Kuwait'),
   ('KY', 'Islas Caimán'),
   ('KZ', 'Kazajistán'),
-  ('LA', 'República Democrática Popular de Lao'),
+  ('LA', 'Laos'),
   ('LB', 'Líbano'),
   ('LC', 'Santa Lucía'),
   ('LI', 'Liechtenstein'),
@@ -247,30 +255,30 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('LY', 'Libia'),
   ('MA', 'Marruecos'),
   ('MC', 'Mónaco'),
-  ('MD', 'Moldavia, República de'),
+  ('MD', 'Moldavia'),
   ('ME', 'Montenegro'),
-  ('MF', 'San Martín (zona francesa)'),
+  ('MF', 'San Martín'),
   ('MG', 'Madagascar'),
   ('MH', 'Islas Marshall'),
   ('MK', 'Macedonia del Norte'),
-  ('ML', 'Malí'),
-  ('MM', 'Birmania'),
+  ('ML', 'Mali'),
+  ('MM', 'Myanmar (Birmania)'),
   ('MN', 'Mongolia'),
-  ('MO', 'Macao'),
+  ('MO', 'RAE de Macao (China)'),
   ('MP', 'Islas Marianas del Norte'),
   ('MQ', 'Martinica'),
   ('MR', 'Mauritania'),
   ('MS', 'Montserrat'),
   ('MT', 'Malta'),
   ('MU', 'Mauricio'),
-  ('MV', 'Islas Maldivas'),
+  ('MV', 'Maldivas'),
   ('MW', 'Malaui'),
   ('MX', 'México'),
   ('MY', 'Malasia'),
   ('MZ', 'Mozambique'),
   ('NA', 'Namibia'),
   ('NC', 'Nueva Caledonia'),
-  ('NE', 'Niger'),
+  ('NE', 'Níger'),
   ('NF', 'Isla Norfolk'),
   ('NG', 'Nigeria'),
   ('NI', 'Nicaragua'),
@@ -288,26 +296,26 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('PH', 'Filipinas'),
   ('PK', 'Pakistán'),
   ('PL', 'Polonia'),
-  ('PM', 'San Pedro y Miquelon'),
-  ('PN', 'Pitcairn'),
+  ('PM', 'San Pedro y Miquelón'),
+  ('PN', 'Islas Pitcairn'),
   ('PR', 'Puerto Rico'),
-  ('PS', 'Palestina, Estado de'),
+  ('PS', 'Territorios Palestinos'),
   ('PT', 'Portugal'),
   ('PW', 'Palaos'),
   ('PY', 'Paraguay'),
   ('QA', 'Catar'),
   ('RE', 'Reunión'),
-  ('RO', 'Rumanía'),
+  ('RO', 'Rumania'),
   ('RS', 'Serbia'),
-  ('RU', 'Federación Rusa'),
+  ('RU', 'Rusia'),
   ('RW', 'Ruanda'),
-  ('SA', 'Arabia Saudí'),
+  ('SA', 'Arabia Saudita'),
   ('SB', 'Islas Salomón'),
   ('SC', 'Seychelles'),
   ('SD', 'Sudán'),
   ('SE', 'Suecia'),
   ('SG', 'Singapur'),
-  ('SH', 'Santa Elena, Ascensión y Tristán de Acuña'),
+  ('SH', 'Santa Elena'),
   ('SI', 'Eslovenia'),
   ('SJ', 'Svalbard y Jan Mayen'),
   ('SK', 'Eslovaquia'),
@@ -315,40 +323,40 @@ INSERT INTO public.paises (codigo, nombre) VALUES
   ('SM', 'San Marino'),
   ('SN', 'Senegal'),
   ('SO', 'Somalia'),
-  ('SR', 'Surinám'),
+  ('SR', 'Surinam'),
   ('SS', 'Sudán del Sur'),
   ('ST', 'Santo Tomé y Príncipe'),
   ('SV', 'El Salvador'),
-  ('SX', 'Isla de San Martín (zona holandesa)'),
-  ('SY', 'República árabe de Siria'),
+  ('SX', 'Sint Maarten'),
+  ('SY', 'Siria'),
   ('SZ', 'Esuatini'),
   ('TC', 'Islas Turcas y Caicos'),
   ('TD', 'Chad'),
-  ('TF', 'Territorios Franceses del Sur'),
+  ('TF', 'Territorios Australes Franceses'),
   ('TG', 'Togo'),
   ('TH', 'Tailandia'),
   ('TJ', 'Tayikistán'),
   ('TK', 'Tokelau'),
   ('TL', 'Timor Oriental'),
   ('TM', 'Turkmenistán'),
-  ('TN', 'Tunez'),
+  ('TN', 'Túnez'),
   ('TO', 'Tonga'),
   ('TR', 'Turquía'),
   ('TT', 'Trinidad y Tobago'),
   ('TV', 'Tuvalu'),
-  ('TW', 'Taiwán, Provincia de China'),
-  ('TZ', 'Tanzania, República unida de'),
+  ('TW', 'Taiwán'),
+  ('TZ', 'Tanzania'),
   ('UA', 'Ucrania'),
   ('UG', 'Uganda'),
-  ('UM', 'Islas Ultramarinas Menores de Estados Unidos'),
+  ('UM', 'Islas Ultramarinas de EE.UU.'),
   ('US', 'Estados Unidos'),
   ('UY', 'Uruguay'),
   ('UZ', 'Uzbekistán'),
-  ('VA', 'Santa Sede (Ciudad Estado del Vaticano)'),
+  ('VA', 'Ciudad del Vaticano'),
   ('VC', 'San Vicente y las Granadinas'),
-  ('VE', 'Venezuela, República Bolivariana de'),
-  ('VG', 'Islas Vírgenes, Británicas'),
-  ('VI', 'Islas Vírgenes, de EEUU.'),
+  ('VE', 'Venezuela'),
+  ('VG', 'Islas Vírgenes Británicas'),
+  ('VI', 'Islas Vírgenes de EE. UU.'),
   ('VN', 'Vietnam'),
   ('VU', 'Vanuatu'),
   ('WF', 'Wallis y Futuna'),
@@ -458,118 +466,54 @@ CREATE POLICY beca_carreras_delete ON public.beca_carreras
   ));
 
 -- ----------------------------------------------------------------------------
--- 5. Reglas de publicación (RN-14, RN-15)
--- Se agrega al trigger de becas: al publicar (o al quitar "Todas las carreras"
--- de una oportunidad activa) debe haber al menos un país y, si no es para
--- todas las carreras, al menos una carrera. El resto de la función no cambia.
+-- 5. Coherencia de países y carreras (RN-14, RN-15)
 -- ----------------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION privado.validar_beca()
+-- La función mira el estado completo de la oportunidad (no solo la fila que
+-- cambió), así sirve igual para becas, beca_paises y beca_carreras.
+-- Solo aplica a los roles de la API: los procesos internos (semillas, funciones
+-- del administrador, baja de institución) no pasan por aquí.
+CREATE OR REPLACE FUNCTION privado.verificar_coherencia_beca()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SET search_path = ''
 AS $$
 DECLARE
-  hoy DATE := (now() AT TIME ZONE 'America/Santo_Domingo')::date;
-  publica BOOLEAN;
-BEGIN
-  -- RN-19: toda edición deja la fecha de la última modificación.
-  IF TG_OP = 'UPDATE' THEN
-    NEW.actualizado_en := now();
-  END IF;
-
-  IF current_user NOT IN ('anon', 'authenticated') THEN
-    RETURN NEW;
-  END IF;
-
-  -- RN-17: borrador -> activa -> cerrada. Pasar a 'retirada' lo decide RLS
-  -- (solo el admin), por eso aquí no se evalúa.
-  IF TG_OP = 'UPDATE'
-     AND NEW.estado IS DISTINCT FROM OLD.estado
-     AND NEW.estado <> 'retirada'
-     AND (OLD.estado, NEW.estado) NOT IN (
-       ('borrador'::public.estado_beca_enum, 'activa'::public.estado_beca_enum),
-       ('borrador'::public.estado_beca_enum, 'cerrada'::public.estado_beca_enum),
-       ('activa'::public.estado_beca_enum,   'cerrada'::public.estado_beca_enum)
-     ) THEN
-    RAISE EXCEPTION 'Transición de estado no permitida: % -> % (RN-17)', OLD.estado, NEW.estado
-      USING ERRCODE = 'check_violation';
-  END IF;
-
-  -- RN-16: no se publica, ni se deja publicada, una oportunidad con la fecha
-  -- límite en el pasado.
-  IF NEW.estado = 'activa'
-     AND NEW.fecha_limite < hoy
-     AND (TG_OP = 'INSERT'
-          OR OLD.estado <> 'activa'
-          OR NEW.fecha_limite IS DISTINCT FROM OLD.fecha_limite) THEN
-    RAISE EXCEPTION 'La fecha límite no puede estar en el pasado (RN-16)'
-      USING ERRCODE = 'check_violation';
-  END IF;
-
-  -- RN-14: al publicar, al menos un país y, salvo "Todas las carreras", al
-  -- menos una carrera.
-  publica := NEW.estado = 'activa' AND (TG_OP = 'INSERT' OR OLD.estado <> 'activa');
-
-  IF publica AND NOT EXISTS (
-       SELECT 1 FROM public.beca_paises p WHERE p.beca_id = NEW.id) THEN
-    RAISE EXCEPTION 'Una oportunidad publicada necesita al menos un país (RN-14)'
-      USING ERRCODE = 'check_violation';
-  END IF;
-
-  IF NEW.estado = 'activa' AND NOT NEW.todas_las_carreras
-     AND (publica OR OLD.todas_las_carreras)
-     AND NOT EXISTS (SELECT 1 FROM public.beca_carreras c WHERE c.beca_id = NEW.id) THEN
-    RAISE EXCEPTION 'Una oportunidad publicada necesita al menos una carrera o "Todas las carreras" (RN-14)'
-      USING ERRCODE = 'check_violation';
-  END IF;
-
-  -- RN-15: con "Todas las carreras" no se listan carreras específicas.
-  IF NEW.todas_las_carreras
-     AND (TG_OP = 'INSERT' OR NOT OLD.todas_las_carreras)
-     AND EXISTS (SELECT 1 FROM public.beca_carreras c WHERE c.beca_id = NEW.id) THEN
-    RAISE EXCEPTION 'Quita las carreras específicas antes de marcar "Todas las carreras" (RN-15)'
-      USING ERRCODE = 'check_violation';
-  END IF;
-
-  RETURN NEW;
-END;
-$$;
-
--- Países y carreras de una oportunidad: no se agregan carreras si es para
--- todas las carreras, y una oportunidad activa no se queda sin país ni sin
--- carreras (RN-14, RN-15).
-CREATE OR REPLACE FUNCTION privado.validar_paises_carreras()
-RETURNS TRIGGER
-LANGUAGE plpgsql
-SET search_path = ''
-AS $$
-DECLARE
-  b public.becas%ROWTYPE;
-  beca UUID := CASE WHEN TG_OP = 'DELETE' THEN OLD.beca_id ELSE NEW.beca_id END;
+  v_beca UUID;
+  v_estado public.estado_beca_enum;
+  v_todas BOOLEAN;
 BEGIN
   IF current_user NOT IN ('anon', 'authenticated') THEN
     RETURN NULL;
   END IF;
 
-  SELECT * INTO b FROM public.becas WHERE id = beca;
+  IF TG_TABLE_NAME = 'becas' THEN
+    v_beca := NEW.id;
+  ELSIF TG_OP = 'DELETE' THEN
+    v_beca := OLD.beca_id;
+  ELSE
+    v_beca := NEW.beca_id;
+  END IF;
+
+  SELECT b.estado, b.todas_las_carreras INTO v_estado, v_todas
+    FROM public.becas b WHERE b.id = v_beca;
   IF NOT FOUND THEN
     RETURN NULL;
   END IF;
 
-  IF TG_OP = 'INSERT' AND TG_TABLE_NAME = 'beca_carreras' AND b.todas_las_carreras THEN
-    RAISE EXCEPTION 'La oportunidad es para "Todas las carreras"; no lleva carreras específicas (RN-15)'
+  -- RN-15: "Todas las carreras" y carreras específicas se excluyen.
+  IF v_todas AND EXISTS (SELECT 1 FROM public.beca_carreras c WHERE c.beca_id = v_beca) THEN
+    RAISE EXCEPTION 'Una oportunidad para "Todas las carreras" no lleva carreras específicas (RN-15)'
       USING ERRCODE = 'check_violation';
   END IF;
 
-  IF TG_OP = 'DELETE' AND b.estado = 'activa' THEN
-    IF TG_TABLE_NAME = 'beca_paises'
-       AND NOT EXISTS (SELECT 1 FROM public.beca_paises p WHERE p.beca_id = beca) THEN
+  -- RN-14: una oportunidad activa tiene país y carreras (o "Todas las carreras").
+  IF v_estado = 'activa' THEN
+    IF NOT EXISTS (SELECT 1 FROM public.beca_paises p WHERE p.beca_id = v_beca) THEN
       RAISE EXCEPTION 'Una oportunidad activa necesita al menos un país (RN-14)'
         USING ERRCODE = 'check_violation';
     END IF;
-    IF TG_TABLE_NAME = 'beca_carreras' AND NOT b.todas_las_carreras
-       AND NOT EXISTS (SELECT 1 FROM public.beca_carreras c WHERE c.beca_id = beca) THEN
-      RAISE EXCEPTION 'Una oportunidad activa necesita al menos una carrera (RN-14)'
+    IF NOT v_todas AND NOT EXISTS (SELECT 1 FROM public.beca_carreras c WHERE c.beca_id = v_beca) THEN
+      RAISE EXCEPTION 'Una oportunidad activa necesita al menos una carrera o "Todas las carreras" (RN-14)'
         USING ERRCODE = 'check_violation';
     END IF;
   END IF;
@@ -578,12 +522,131 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION privado.validar_paises_carreras() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION privado.verificar_coherencia_beca() FROM PUBLIC, anon, authenticated;
 
-CREATE TRIGGER trg_beca_paises_validar
+CREATE CONSTRAINT TRIGGER trg_becas_coherencia
+  AFTER INSERT OR UPDATE OF estado, todas_las_carreras ON public.becas
+  DEFERRABLE INITIALLY IMMEDIATE
+  FOR EACH ROW EXECUTE FUNCTION privado.verificar_coherencia_beca();
+
+CREATE CONSTRAINT TRIGGER trg_beca_paises_coherencia
   AFTER INSERT OR DELETE ON public.beca_paises
-  FOR EACH ROW EXECUTE FUNCTION privado.validar_paises_carreras();
+  DEFERRABLE INITIALLY IMMEDIATE
+  FOR EACH ROW EXECUTE FUNCTION privado.verificar_coherencia_beca();
 
-CREATE TRIGGER trg_beca_carreras_validar
+CREATE CONSTRAINT TRIGGER trg_beca_carreras_coherencia
   AFTER INSERT OR DELETE ON public.beca_carreras
-  FOR EACH ROW EXECUTE FUNCTION privado.validar_paises_carreras();
+  DEFERRABLE INITIALLY IMMEDIATE
+  FOR EACH ROW EXECUTE FUNCTION privado.verificar_coherencia_beca();
+
+-- ----------------------------------------------------------------------------
+-- 6. Funciones para que la app guarde países y carreras en una sola operación
+-- Se llaman por la API (supabase.rpc). Son SECURITY INVOKER: corren con los
+-- permisos de quien llama, así que RLS decide si puede editar esa oportunidad
+-- (solo la institución dueña y aprobada, en borrador o activa). Difieren la
+-- revisión de coherencia hasta el final y la ejecutan antes de terminar: si el
+-- resultado no cumple RN-14 o RN-15, no se guarda nada.
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.guardar_paises_beca(
+  p_beca_id UUID,
+  p_paises TEXT[]
+)
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = ''
+AS $$
+DECLARE
+  v_editable BOOLEAN;
+BEGIN
+  -- Comprobar el permiso con las mismas reglas de RLS que el resto de la API.
+  SELECT EXISTS (
+    SELECT 1 FROM public.becas b
+    WHERE b.id = p_beca_id
+      AND b.estado IN ('borrador', 'activa')
+      AND b.institucion_id IN (SELECT privado.mis_institucion_ids(TRUE))
+  ) INTO v_editable;
+  IF NOT v_editable THEN
+    RAISE EXCEPTION 'No puedes editar los países de esta oportunidad'
+      USING ERRCODE = 'insufficient_privilege';
+  END IF;
+
+  IF cardinality(coalesce(p_paises, '{}')) > 50 THEN
+    RAISE EXCEPTION 'Demasiados países (máximo 50)' USING ERRCODE = 'invalid_parameter_value';
+  END IF;
+
+  SET CONSTRAINTS public.trg_beca_paises_coherencia DEFERRED;
+
+  DELETE FROM public.beca_paises
+   WHERE beca_id = p_beca_id
+     AND NOT (pais_codigo = ANY (coalesce(p_paises, '{}')));
+
+  INSERT INTO public.beca_paises (beca_id, pais_codigo)
+  SELECT DISTINCT p_beca_id, upper(trim(x))
+    FROM unnest(coalesce(p_paises, '{}')) AS x
+   WHERE NOT EXISTS (
+     SELECT 1 FROM public.beca_paises bp
+      WHERE bp.beca_id = p_beca_id AND bp.pais_codigo = upper(trim(x)));
+
+  SET CONSTRAINTS public.trg_beca_paises_coherencia IMMEDIATE;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.guardar_carreras_beca(
+  p_beca_id UUID,
+  p_todas_las_carreras BOOLEAN,
+  p_carreras TEXT[] DEFAULT '{}'
+)
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = ''
+AS $$
+DECLARE
+  v_filas INTEGER;
+BEGIN
+  IF p_todas_las_carreras IS NULL THEN
+    RAISE EXCEPTION 'Indica si la oportunidad es para todas las carreras'
+      USING ERRCODE = 'null_value_not_allowed';
+  END IF;
+  IF p_todas_las_carreras AND cardinality(coalesce(p_carreras, '{}')) > 0 THEN
+    RAISE EXCEPTION 'Con "Todas las carreras" no se envían carreras específicas (RN-15)'
+      USING ERRCODE = 'invalid_parameter_value';
+  END IF;
+  IF cardinality(coalesce(p_carreras, '{}')) > 100 THEN
+    RAISE EXCEPTION 'Demasiadas carreras (máximo 100)' USING ERRCODE = 'invalid_parameter_value';
+  END IF;
+
+  SET CONSTRAINTS public.trg_becas_coherencia, public.trg_beca_carreras_coherencia DEFERRED;
+
+  -- El UPDATE pasa por RLS: si no es la institución dueña y aprobada, o la
+  -- oportunidad está cerrada o retirada, no actualiza ninguna fila.
+  UPDATE public.becas
+     SET todas_las_carreras = p_todas_las_carreras
+   WHERE id = p_beca_id;
+  GET DIAGNOSTICS v_filas = ROW_COUNT;
+  IF v_filas = 0 THEN
+    RAISE EXCEPTION 'No puedes editar las carreras de esta oportunidad'
+      USING ERRCODE = 'insufficient_privilege';
+  END IF;
+
+  DELETE FROM public.beca_carreras
+   WHERE beca_id = p_beca_id
+     AND NOT (carrera_codigo = ANY (coalesce(p_carreras, '{}')));
+
+  INSERT INTO public.beca_carreras (beca_id, carrera_codigo)
+  SELECT DISTINCT p_beca_id, trim(x)
+    FROM unnest(coalesce(p_carreras, '{}')) AS x
+   WHERE NOT EXISTS (
+     SELECT 1 FROM public.beca_carreras bc
+      WHERE bc.beca_id = p_beca_id AND bc.carrera_codigo = trim(x));
+
+  SET CONSTRAINTS public.trg_becas_coherencia, public.trg_beca_carreras_coherencia IMMEDIATE;
+END;
+$$;
+
+-- Supabase da EXECUTE a anon por defecto en public: se quita.
+REVOKE ALL ON FUNCTION public.guardar_paises_beca(UUID, TEXT[]) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.guardar_carreras_beca(UUID, BOOLEAN, TEXT[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.guardar_paises_beca(UUID, TEXT[]) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.guardar_carreras_beca(UUID, BOOLEAN, TEXT[]) TO authenticated;

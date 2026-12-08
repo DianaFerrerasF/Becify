@@ -143,7 +143,7 @@
 | Campo / Atributo | Tipo de Dato | Pk / Fk / Uk | Nulo | Valor por Defecto | Descripción y Regla de Integridad |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | `codigo` | `CHAR(2)` | **PK** | NO | Ninguno | Código ISO 3166-1 alfa-2 (ej. `DO`, `US`). Evita variantes como "RD" o "República Dominicana". |
-| `nombre` | `VARCHAR(100)` | **UK** | NO | Ninguno | Nombre oficial en español (249 países, cargados en la migración). |
+| `nombre` | `VARCHAR(100)` | **UK** | NO | Ninguno | Nombre común en español de Latinoamérica según CLDR `es_419` (el estándar de Unicode que usan Android e iOS), por ejemplo "Corea del Sur". 249 países, cargados en la migración. |
 
 Lectura pública; nadie lo modifica desde la API (se cambia con una migración).
 
@@ -172,7 +172,7 @@ Lectura pública; nadie lo modifica desde la API (se cambia con una migración).
 | `beca_id` | `UUID` | **PK, FK** | NO | Ninguno | Oportunidad (`becas(id)`). |
 | `pais_codigo` | `CHAR(2)` | **PK, FK** | NO | Ninguno | País donde se cursa; en modalidad virtual, el país sede (`RN-14`). |
 
-Una oportunidad activa siempre tiene al menos un país: no se publica sin país y no se puede quitar el último (`RN-14`). Solo la institución dueña y aprobada lo cambia, mientras la oportunidad esté en borrador o activa (`RN-11`, `RN-17`).
+Una oportunidad activa siempre tiene al menos un país (`RN-14`). Solo la institución dueña y aprobada lo cambia, mientras la oportunidad esté en borrador o activa (`RN-11`, `RN-17`).
 
 ---
 
@@ -184,4 +184,17 @@ Una oportunidad activa siempre tiene al menos un país: no se publica sin país 
 
 Si la oportunidad es para *"Todas las carreras"* no lleva filas aquí (`RN-15`); si no, una oportunidad activa tiene al menos una carrera (`RN-14`). Mismos permisos que `beca_paises`.
 
-**Flujo para publicar:** la app crea la oportunidad en `borrador`, agrega países y carreras, y después cambia el estado a `activa`.
+**Coherencia (`RN-14`, `RN-15`):** la revisan constraint triggers `DEFERRABLE INITIALLY IMMEDIATE` sobre `becas`, `beca_paises` y `beca_carreras`. En una consulta normal se revisa al final de cada sentencia; dentro de las funciones de abajo, al final de la operación completa.
+
+---
+
+## 4. Funciones de la API
+
+Se llaman con `supabase.rpc(...)`. Son `SECURITY INVOKER` (RLS decide si quien llama puede editar la oportunidad) y solo las puede ejecutar `authenticated`. Reemplazan la lista completa en una sola operación: si el resultado no cumple `RN-14` o `RN-15`, no se guarda nada.
+
+| Función | Parámetros | Qué hace |
+| :--- | :--- | :--- |
+| `guardar_paises_beca` | `p_beca_id UUID`, `p_paises TEXT[]` | Deja exactamente esos países (códigos ISO; máximo 50). |
+| `guardar_carreras_beca` | `p_beca_id UUID`, `p_todas_las_carreras BOOLEAN`, `p_carreras TEXT[]` | Marca o desmarca *"Todas las carreras"* y deja exactamente esas carreras (máximo 100). Es la única forma de cambiar entre *"Todas las carreras"* y carreras específicas en una oportunidad activa. |
+
+**Flujo para publicar:** la app crea la oportunidad en `borrador`, llama `guardar_paises_beca` y `guardar_carreras_beca`, y después cambia el estado a `activa`.
