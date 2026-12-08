@@ -249,8 +249,9 @@ CREATE POLICY becas_insert_propia ON public.becas
 -- Solo se editan becas en borrador o activa: cerrada y retirada son estados
 -- finales (RN-17). Sin esto, una institución podría reactivar una beca que el
 -- admin retiró y deshacer la moderación (RN-40).
--- Pendiente (D-12): impedir activa -> borrador y registrar actualizado_en con
--- un trigger de transiciones; una política no ve el valor anterior de la fila.
+-- Una política no ve el valor anterior de la fila: las transiciones (RN-17) y
+-- actualizado_en (RN-19) las controla el trigger trg_becas_validar (migración 3).
+-- El autor del cambio y el aviso a quienes la guardaron (RN-19) quedan para D-12.
 CREATE POLICY becas_update_propia ON public.becas
   FOR UPDATE TO authenticated
   USING (
