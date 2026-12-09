@@ -145,8 +145,9 @@ lib/core/theme/
   app_semantics.dart
 
 assets/branding/
-  becify_app_icon.png
   becify_icon_1x.png
   becify_logo_horizontal.png
   becify_logo_dark.png
+  becify_logo_sin_eslogan.png
+  becify_logo_sin_eslogan_dark.png
 ```
