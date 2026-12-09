@@ -1,0 +1,20 @@
+# Saltos de línea: todos los archivos de texto se guardan con LF,
+# en el repositorio y en la copia local, sin importar la configuración de cada computadora.
+* text=auto eol=lf
+
+# Scripts de Windows: necesitan CRLF para ejecutarse.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binarios: Git nunca debe modificar sus bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.jar binary
