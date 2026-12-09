@@ -3,9 +3,11 @@
 | Metadato | Detalle |
 | :--- | :--- |
 | **Dirección visual** | Premium Academic Tech |
-| **Versión** | `1.3` (el PDF sigue en `1.1`: pendiente de regenerar con estos cambios) |
+| **Versión** | `1.3` (guía y PDF) |
 | **Eslogan oficial** | *Tu talento. Más oportunidades.* |
 | **Lema de marca** | *Becify: porque el talento merece oportunidades.* |
+| **Propósito** | Centralizar becas y oportunidades académicas verificadas, facilitando que los estudiantes descubran, guarden y den seguimiento a oportunidades con confianza. |
+| **Valores** | Mérito · Seguridad · Progreso · Oportunidad |
 | **Issue vinculado** | [#12](https://github.com/DianaFerrerasF/Becify/issues/12) (`Definir identidad visual: logo y colores`) |
 | **Autora** | **Diana Estephan Ferreras Feliz** (Líder de Frontend Móvil Flutter & Diseño UI/UX) |
 
@@ -59,7 +61,7 @@ Buscábamos un nombre corto, moderno, fácil de recordar y con personalidad tecn
 | :--- | :--- |
 | Logos en **SVG** (vector) | ✅ Isotipo y logo sin eslogan (v1.3). Pendiente: logo **con eslogan** en SVG (redibujo o texto real). |
 | Logo horizontal **sin eslogan** (claro y oscuro) | ✅ Disponible en SVG y PNG (v1.3). |
-| Degradado dorado en los SVG | ⏳ Pendiente: los vectores automáticos lo aplanan. |
+| Degradado dorado en los SVG | ✅ Decidido: descartado, no es imprescindible. |
 | Isotipo **simplificado** | ⏳ En evaluación. Por ahora el favicon usa el App Icon actual. |
 | Logos actualizados en la app (`app/assets/branding/`) | ⏳ Pendiente de integrar tras el PR de la base Flutter. |
 
@@ -133,8 +135,12 @@ Los estados deben combinar siempre **color + icono + etiqueta de texto** (no dep
 - **Marca y encabezados:** `Manrope` (`Bold 700` / `SemiBold 600`).
 - **Lectura y contenido:** `Inter` (`Regular 400` / `Medium 500`). En la web también se usa `SemiBold 600` para etiquetas y enlaces.
 - **Carga de fuentes:** incluir los archivos en el proyecto (app: `assets/google_fonts/`; web: `web/fonts/`) en lugar de descargarlas de Google en cada uso, por privacidad y uso sin conexión.
-- **Navegación inferior (pendiente de decisión):** la guía PDF v1.1 nombra una pestaña *Postulaciones*, pero en el MVP no se postula dentro de la app: cada oportunidad enlaza a su sitio oficial (RN-18) y el estudiante solo marca *Ya apliqué*. Alternativas a evaluar en Figma: *Seguimiento* o *Mis becas*.
-- **Organización recomendada en el proyecto Flutter (`app/`):**
+- **Componentes (referencia):** las descripciones siguientes guían la experiencia Becify; la estructura final se define y ajusta en Figma.
+- **Scholarship Card:** imagen institucional, badge de institución verificada, título, universidad, chips de nivel/área/país, cobertura, fecha límite y CTA "Ver detalles". Mantener la misma jerarquía en ambos temas.
+- **Filtros:** chips tipo pill; activo en borgoña con texto blanco; inactivo con superficie y borde del tema.
+- **Navegación inferior (pendiente de decisión):** la guía v1.1 nombraba una pestaña *Postulaciones*, pero en el MVP no se postula dentro de la app: cada oportunidad enlaza a su sitio oficial (RN-18) y el estudiante solo marca *Ya apliqué*. Alternativas a evaluar en Figma: *Seguimiento* o *Mis becas*.
+- **Checklist de entrega:** icono independiente y logo horizontal independiente; Light Mode preservado; Dark Mode Carbón neutro aplicado; paletas centralizadas; tipografía Manrope + Inter; estados accesibles; pruebas en iOS y Android.
+- **Organización recomendada en el proyecto Flutter (`app/`):** centralizar los colores y estilos en `ThemeData` y tokens compartidos; evitar valores HEX repetidos dentro de widgets.
 
 ```text
 lib/core/theme/
