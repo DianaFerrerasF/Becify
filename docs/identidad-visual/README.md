@@ -28,6 +28,8 @@ Buscábamos un nombre corto, moderno, fácil de recordar y con personalidad tecn
 
 ## 2. Activos oficiales de marca (`docs/identidad-visual/`)
 
+> **Fuentes originales:** los maestros a resolución completa y la copia del archivo de Figma están en la [carpeta de fuentes en Drive](https://drive.google.com/drive/folders/1PkXlmCIq_W3AMCrUA4pa63dTTgLey-1U?usp=drive_link) (acceso restringido al equipo). Para generar un activo en otro tamaño, partir siempre de esas fuentes, nunca de los PNG optimizados de este repositorio.
+
 | Archivo | Descripción | Uso principal |
 | :--- | :--- | :--- |
 | [Guia_Identidad_Visual_Becify.pdf](./Guia_Identidad_Visual_Becify.pdf) | Guía oficial de identidad visual, verbal y sistema de temas | Documento maestro de referencia visual y tokens |
