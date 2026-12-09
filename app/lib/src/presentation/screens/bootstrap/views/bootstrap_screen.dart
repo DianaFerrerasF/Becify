@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:becify/core/config/env_config.dart';
 import 'package:becify/core/theme/app_semantics.dart';
+import 'package:becify/src/presentation/widgets/becify_logo.dart';
 
 /// Pantalla inicial base para validar la configuración de tema y activos
 /// de marca en la etapa de inicialización del proyecto (#38).
@@ -20,13 +21,10 @@ class BootstrapScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final semantics = context.semantics;
     final isDark = theme.brightness == Brightness.dark;
-    final logoAsset = isDark
-        ? 'assets/branding/becify_logo_dark.png'
-        : 'assets/branding/becify_logo_horizontal.png';
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Becify · Base técnica'),
+        title: const BecifyLogo(width: 120),
         actions: [
           IconButton(
             key: const Key('theme-toggle-button'),
@@ -48,14 +46,7 @@ class BootstrapScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Center(
-                        child: Image.asset(
-                          logoAsset,
-                          height: 64,
-                          fit: BoxFit.contain,
-                          semanticLabel: 'Logotipo oficial de Becify',
-                        ),
-                      ),
+                      const Center(child: BecifyLogo(width: 220)),
                       const SizedBox(height: 16),
                       Text(
                         'Tu talento. Más oportunidades.',
@@ -63,7 +54,7 @@ class BootstrapScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Proyecto Flutter inicializado con la Guía de Identidad Visual v1.2 y manejo seguro de entorno.',
+                        'Proyecto Flutter inicializado con la Guía de Identidad Visual v1.3 y manejo seguro de entorno.',
                         style: theme.textTheme.bodyMedium,
                       ),
                       const SizedBox(height: 16),
