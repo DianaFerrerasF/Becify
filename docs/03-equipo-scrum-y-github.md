@@ -141,6 +141,12 @@ Al finalizar cada Sprint y fusionar el PR de `develop` hacia `main`, se genera u
 - **Plantilla de Issues:** todo Issue nuevo, creado a mano o con un asistente de IA, sigue las reglas de [`04-plantilla-issues.md`](./04-plantilla-issues.md) y la plantilla de su tipo en `.github/ISSUE_TEMPLATE/`: tipo (`Feature`, `Task` o `Bug`), estructura según el tipo y los campos Type, Assignees, Labels, Milestone y Projects siempre asignados. Un Issue cerrado no se reabre: los cambios posteriores van en un Issue nuevo que cita el Issue y el PR anteriores.
 - **Seguridad Automatizada en GitHub:** Activación obligatoria de **Dependabot** (alertas de dependencias vulnerables en Flutter/terceros) y **Secret Scanning** (bloqueo de llaves o tokens expuestos accidentalmente).
 
+### 4.5 Saltos de línea (`.gitattributes`)
+- Windows usa dos caracteres para terminar cada línea (**CRLF**) y Linux/macOS uno solo (**LF**). Si una herramienta guarda un archivo con el formato distinto, Git lo ve como modificado completo aunque el texto sea igual.
+- El archivo `.gitattributes` de la raíz obliga a guardar todos los archivos de texto con **LF**, sin depender de la configuración de cada computadora (`core.autocrlf`) ni del editor. Los scripts `.bat` y `.cmd` usan CRLF, y los binarios (imágenes, PDF, fuentes, `.jar`) nunca se modifican.
+- Si `git status` muestra un archivo modificado que no editaste (por ejemplo, `app/pubspec.lock` después de `flutter pub get`), revisa con `git diff`. Si no hay cambios reales, descártalo con `git restore <archivo>`. ⚠️ Ese comando borra los cambios del archivo: úsalo solo con archivos que no editaste a propósito.
+- Para un tipo de archivo binario nuevo (por ejemplo, `.mp4`), añade su línea `*.mp4 binary` al `.gitattributes`.
+
 ---
 
 ## 5. Definition of Ready (DoR) y Definition of Done (DoD)

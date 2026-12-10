@@ -2,6 +2,7 @@ import 'package:becify/core/theme/app_colors.dart';
 import 'package:becify/core/theme/app_semantics.dart';
 import 'package:becify/core/theme/app_theme.dart';
 import 'package:becify/main.dart';
+import 'package:becify/src/presentation/widgets/becify_logo.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,6 +26,25 @@ void main() {
     expect(dark.colorScheme.surface, AppColors.darkSurface);
     expect(dark.colorScheme.primary, AppColors.burgundy);
     expect(dark.extension<AppSemantics>()?.applied, AppColors.applied);
+  });
+
+  test('BecifyLogo elige variante sin eslogan por debajo de 200 px', () {
+    expect(
+      BecifyLogo.resolveAsset(width: 120, isDark: false),
+      'assets/branding/becify_logo_sin_eslogan.png',
+    );
+    expect(
+      BecifyLogo.resolveAsset(width: 120, isDark: true),
+      'assets/branding/becify_logo_sin_eslogan_dark.png',
+    );
+    expect(
+      BecifyLogo.resolveAsset(width: 200, isDark: false),
+      'assets/branding/becify_logo_horizontal.png',
+    );
+    expect(
+      BecifyLogo.resolveAsset(width: 220, isDark: true),
+      'assets/branding/becify_logo_dark.png',
+    );
   });
 
   testWidgets('BecifyApp renderiza la base técnica y alterna Light/Dark Mode', (
