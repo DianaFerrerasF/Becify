@@ -41,6 +41,7 @@ Buscábamos un nombre corto, moderno, fácil de recordar y con personalidad tecn
 | [becify_logo_sin_eslogan_dark.svg](./becify_logo_sin_eslogan_dark.svg) · [PNG](./becify_logo_sin_eslogan_dark.png) | **Logotipo horizontal sin eslogan, negativo** (Blanco cálido `#FFFCFA`) | Encabezados y tamaños pequeños en Dark Mode |
 | [becify_isotipo.svg](./becify_isotipo.svg) · [PNG](./becify_isotipo.png) | **Isotipo en vector** (fondo transparente) | Usos sin texto a cualquier tamaño (≥ 24 px) |
 | [becify_isotipo_dark.svg](./becify_isotipo_dark.svg) | **Isotipo negativo en vector** | Usos sin texto sobre fondos oscuros |
+| [becify_notificacion_512.png](./becify_notificacion_512.png) | **Ícono de notificación** (silueta blanca sobre fondo transparente: birrete, figura con brazo y estrella) | Solo ícono pequeño de notificaciones de Android (`ic_stat_becify`) |
 
 > **Origen de los vectores (v1.3):** los SVG se generaron por **vectorización automática** de los PNG oficiales, reduciendo la imagen a los colores de marca. Limitaciones conocidas: el degradado dorado del arco y la estrella queda como un tono plano y, en ampliaciones muy grandes, los bordes muestran leves irregularidades heredadas del original. El logotipo **con eslogan** se mantiene en PNG porque la vectorización automática pierde detalles del texto (tildes y puntos).
 
@@ -48,6 +49,7 @@ Buscábamos un nombre corto, moderno, fácil de recordar y con personalidad tecn
 - No confundir el **App Icon** con el **logo horizontal** ni añadir el wordmark dentro del icono cuadrado.
 - No estirar, inclinar, recolorear ni aplicar sombras pesadas sobre los logotipos.
 - Para fondos oscuros, utilizar siempre la variante negativa aprobada ([becify_logo_dark.png](./becify_logo_dark.png)) en lugar de aplicar filtros de inversión automática (`invert()`), preservando intactos el Dorado (`#D4A23A`) y el Carmesí (`#E63946`).
+- El **ícono de notificación** (`ic_stat_becify`) solo se usa en la barra de estado de Android; nunca como logo, favicon ni ícono de la app.
 
 ### Tamaños mínimos y área de protección *(propuesta v1.3, por validar)*
 - **Logo horizontal con eslogan:** usar solo con **200 px de ancho o más** en pantalla. Por debajo, el eslogan deja de leerse.
