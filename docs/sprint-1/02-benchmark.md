@@ -79,6 +79,8 @@ La evidencia y el valor/costo de cada brecha están en el PDF (sección 8.2).
 
 ## 5. Decisiones
 
+> **Registro vigente:** desde el 17/12/2026, estas decisiones se registran en [`docs/decisiones.md`](../decisiones.md). Esta tabla se conserva como antecedente.
+
 Las decisiones de **Diana y Deurys** solo se marcan como aprobadas cuando ambos están de acuerdo. La fase indica dónde se implementará; si la decisión está pendiente, se muestra la fase propuesta.
 
 | ID | Decisión | Brechas | Estado | Fase | Justificación |
