@@ -152,7 +152,7 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 | RF-27 | Recordatorio de fecha límite | Como estudiante, quiero recibir recordatorios 7 días y 24 horas antes de la fecha límite de las oportunidades que guardé. | Crítico | RN-16, RN-29, Encuesta | P6: 85 % le dio 5. P7: 73 % quiere este aviso. | Aprobado | — |
 | RF-28 | Aviso de cambios | Como estudiante, quiero recibir un aviso cuando cambie información que afecte la postulación de una oportunidad que guardé. | Importante | RN-19, RN-29 | — | Aprobado | — |
 | RF-29 | Resumen de nuevas oportunidades | Como estudiante, quiero recibir un resumen diario o semanal, según elija, de nuevas oportunidades que coinciden con mis intereses, si lo activo en mis preferencias. | Importante | RN-29, RN-30, Encuesta | P7: 80 % quiere este aviso (IC 66–90 %). | Aprobado* | — |
-| RF-30 | Bandeja de avisos | Como estudiante, quiero ver mis avisos en una bandeja dentro de la app aunque no haya permitido las notificaciones push. | Importante | RN-32 | — | Aprobado | — |
+| RF-30 | Bandeja de avisos | Como estudiante, quiero ver mis avisos en una bandeja dentro de la app aunque no haya permitido las notificaciones push. | Crítico | RN-32, Equipo | Sin la bandeja, quien niega las notificaciones push no recibe los recordatorios (DEC-47). | Aprobado | — |
 
 **Criterios de aceptación de RF-26:**
 - El permiso se pide en contexto (al guardar la primera oportunidad o al activar un aviso), nunca al abrir la app por primera vez.
