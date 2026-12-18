@@ -5,7 +5,7 @@
 | Metadato | Detalle |
 | :--- | :--- |
 | **Código de Documento** | `DOC-S1-02-BENCHMARK` |
-| **Versión** | 1.0 |
+| **Versión** | 1.1 |
 | **Issue** | #24 Revisar plataformas de becas existentes (benchmark) |
 | **Fecha de revisión** | 5 y 6 de diciembre de 2026 |
 | **Responsable** | Diana Estephan Ferreras Feliz |
@@ -79,19 +79,7 @@ La evidencia y el valor/costo de cada brecha están en el PDF (sección 8.2).
 
 ## 5. Decisiones
 
-Las decisiones de **Diana y Deurys** solo se marcan como aprobadas cuando ambos están de acuerdo. La fase indica dónde se implementará; si la decisión está pendiente, se muestra la fase propuesta.
-
-| ID | Decisión | Brechas | Estado | Fase | Justificación |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| DB-1 | ¿Condición del postulante, búsqueda por texto y cupos entran al MVP? | B-1, B-3, B-4 | B-3: **Aprobada** (Diana y Deurys). B-1 y B-4: Pendiente | B-3: MVP. B-1: propuesta MVP. B-4: por decidir | B-3: la búsqueda por texto entra al MVP como Importante (C-6 / RF-47 en `docs/requerimientos.md`). B-1 y B-4: se completa al decidir. |
-| DB-2 | Si entra la condición del postulante, ¿es obligatoria con "Cualquier condición" por defecto o es opcional? | B-1 | Pendiente | Propuesta: obligatoria | Se completa al decidir. |
-| DB-3 | Orden por defecto del listado | B-5 | **Aprobada** (Diana y Deurys) | MVP | Si el estudiante explora, debe ver primero lo que está por vencer para no perder una oportunidad escondida entre otras. Si busca algo específico, usa filtros y búsqueda (esta última depende de DB-1). |
-| DB-4 | ¿Cómo se publica una oportunidad cuyo único canal es el correo? | B-7 | Pendiente | Por decidir | Se completa al decidir. Choca con RNF-04. |
-| DB-5 | ¿Un programa con varias universidades se publica como varias oportunidades o como una con varias sedes y fechas? | B-9 | Pendiente | Por decidir | Se completa al decidir. Afecta el esquema (#47). |
-| DB-6 | ¿Entran la fecha de última verificación y "Cómo verificamos" al MVP? | B-11 | Pendiente | Propuesta: MVP | Se completa al decidir. |
-| DB-7 | ¿Entran la cobertura y la separación entre quién otorga y quién imparte al MVP? | B-12, B-13 | Pendiente | Por decidir | Se completa al decidir. |
-
-**Siguiente paso:** cuando una decisión se apruebe, actualizar esta tabla y llevar el cambio a `docs/requerimientos.md` en un Issue y PR aparte.
+Las decisiones que salieron de este benchmark se registran en [`docs/decisiones.md`](../decisiones.md), con su estado, justificación y responsables: DEC-14, DEC-23, DEC-25 a DEC-31, DEC-33 a DEC-35 y DEC-38. Cada una conserva su ID anterior (DB-x o B-x). La tabla original está en la versión 1.0 de este documento, en el historial de Git.
 
 ---
 

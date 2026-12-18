@@ -121,6 +121,8 @@
 
 ## 3. Resumen de decisiones de diseño
 
+> **Registro vigente:** desde el 17/12/2026, estas decisiones se registran en [`docs/decisiones.md`](../decisiones.md). Esta tabla se conserva como antecedente.
+
 | # | Tema | Decisión adoptada | Estado | Reglas asociadas |
 | :---: | :--- | :--- | :---: | :--- |
 | 1 | Menores de edad | Edad mínima 13 años. Entre 13 y 17 años: nombre y correo del tutor y casilla de compromiso obligatorios; correo de confirmación para que el tutor valide o no autorice; cuenta en estado pendiente hasta que valide. Sin documento de identidad en el MVP. Cuenta de tutor en Fase 2. | **Provisional** ⚖ | RN-38, RN-39 |
