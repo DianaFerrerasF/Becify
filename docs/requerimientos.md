@@ -2,9 +2,9 @@
 
 | Dato | Valor |
 |---|---|
-| Versión del documento | 1.1 |
-| Última actualización | 7 de diciembre de 2026 |
-| Relacionado con | [Reglas de negocio](sprint-0/01-reglas-de-negocio.md) · [Visión y alcance](01-vision-y-alcance.md) |
+| Versión del documento | 1.2 |
+| Última actualización | 17 de diciembre de 2026 |
+| Relacionado con | [Reglas de negocio](sprint-0/01-reglas-de-negocio.md) · [Visión y alcance](01-vision-y-alcance.md) · [Benchmark](sprint-1/02-benchmark.md) · [Decisiones](decisiones.md) |
 
 ## Cómo usar este documento
 
@@ -13,6 +13,7 @@
 - **Organización.** Fase → módulo → rol. La fase indica cuándo se construye: 1.0 (MVP), Próxima (1.x), 2.0 o Ideas sin fase. El número exacto de versión se asigna al planificarla. Los módulos coinciden con los del backlog en GitHub.
 - **Numeración.** Los RF (requerimientos funcionales) y los RNF (no funcionales) se numeran de forma secuencial en todo el documento. Un número no se reutiliza, aunque el requerimiento se descarte.
 - **Nada se borra.** Lo que se descarta pasa a la sección 5 con el motivo, para no repetir la misma discusión.
+- **Solo requerimientos.** Las decisiones se registran en [`decisiones.md`](decisiones.md) y se citan por su ID (DEC-xx). Las tareas pendientes van a Issues.
 
 ### Prioridad
 
@@ -29,13 +30,15 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 ### Estado
 
 `Propuesto` → `Aprobado` → `En desarrollo` → `Hecho`, o `Descartado`.
-`Aprobado*` significa que fue aprobado, pero requiere un cambio en las reglas de negocio o en el esquema que debe revisar Deurys (sección 6.1).
+`Aprobado*` significa que fue aprobado, pero requiere un cambio en las reglas de negocio o en el esquema, a cargo de Deurys.
 
 ### Origen y evidencia
 
-- **Origen:** `RN-xx` (regla de negocio), `Encuesta` (encuesta v1.1) o `Equipo` (decisión del equipo).
+- **Origen:** `RN-xx` (regla de negocio), `Encuesta` (encuesta v1.1), `B-xx` (brecha del benchmark) o `Equipo` (decisión del equipo).
 - **Evidencia de la encuesta:** encuesta v1.1 a estudiantes: 44 respuestas recibidas, 3 eliminadas por duplicadas y 41 válidas (N = 41), muestra por conveniencia (contactos, Instagram, INTEC). Los intervalos de confianza (IC 95 %) solo miden el error por tamaño de muestra, no corrigen el sesgo de la muestra. Por eso la encuesta **refuerza** requerimientos, pero no los **valida**.
 - El análisis completo está en un Excel privado del equipo. No se sube al repositorio porque contiene respuestas individuales. La correspondencia con sus IDs está en el anexo A.
+- **Instituciones:** solo 1 respuesta institucional. Los requerimientos del lado de la institución tienen evidencia insuficiente y se validarán con entrevistas.
+- **Benchmark:** revisión cualitativa de 11 fuentes (5 y 6 de diciembre de 2026). Cada brecha y dónde quedó está en el anexo B.
 
 ---
 
@@ -69,6 +72,7 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 | ID | Título | Requerimiento | Prioridad | Origen | Evidencia | Estado | Issue |
 |---|---|---|---|---|---|---|---|
 | RF-12 | Solicitar registro institucional | Como institución, quiero solicitar mi registro y aportar datos de validación para poder publicar. | Crítico | RN-09, RN-10 | Encuesta: 1 respuesta institucional (insuficiente). | Aprobado | — |
+| RF-55 | Logo de la institución | Como institución, quiero agregar el logo de mi institución, para que los estudiantes la reconozcan en sus oportunidades. | Importante | Equipo | Sin datos de la encuesta; se valida en las entrevistas con instituciones. Hoy las instituciones publican con su identidad visual en Instagram. Antes en IDEA-02 (DEC-50). | Aprobado* | — |
 
 ### Módulo 2. Oportunidades
 
@@ -77,12 +81,14 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 | ID | Título | Requerimiento | Prioridad | Origen | Evidencia | Estado | Issue |
 |---|---|---|---|---|---|---|---|
 | RF-13 | Explorar sin iniciar sesión | Como visitante, quiero ver el listado y el detalle de las oportunidades publicadas sin iniciar sesión. | Crítico | RN-02 | — | Aprobado | — |
-| RF-14 | Instituciones verificadas | Como estudiante, quiero ver qué instituciones están verificadas para saber que la oportunidad es real. | Crítico | RN-09, RN-10, Encuesta | P5: 90 % lo elige para confiar (IC 77–96 %). Posible sugestión: la introducción mencionaba oportunidades "verificadas". | Aprobado | — |
-| RF-15 | Enlace oficial para postular | Como estudiante, quiero que cada oportunidad tenga el enlace oficial de la institución para postular en la fuente original. | Crítico | RN-18, Encuesta | P5: 56 % lo elige para confiar. | Aprobado | — |
-| RF-16 | Ocultar oportunidades vencidas | Como estudiante, quiero que las oportunidades vencidas no aparezcan como vigentes. | Crítico | RN-16, RN-17, Encuesta | P4: 29 % sufre información desactualizada. Respuestas abiertas: becas vencidas en Instagram. | Aprobado | — |
+| RF-14 | Instituciones verificadas | Como estudiante, quiero ver qué instituciones están verificadas y desde cuándo, para saber que la oportunidad es real. | Crítico | RN-09, RN-10, Encuesta, B-11 | P5: 90 % lo elige para confiar (IC 77–96 %). Posible sugestión: la introducción mencionaba oportunidades "verificadas". Benchmark: ninguna de las 11 fuentes muestra quién verificó ni cuándo. | Aprobado* | — |
+| RF-15 | Enlace oficial para postular | Como estudiante, quiero que cada oportunidad tenga el enlace oficial de la institución y, si se postula por correo, ese correo, para postular en la fuente original. | Crítico | RN-18, Encuesta, B-7 | P5: 56 % lo elige para confiar. Benchmark: hay convocatorias cuyo único canal es el correo. | Aprobado* | — |
+| RF-16 | Ocultar oportunidades vencidas | Como estudiante, quiero que las oportunidades vencidas no aparezcan como vigentes. | Crítico | RN-16, RN-17, Encuesta | P4: 29 % sufre información desactualizada. Respuestas abiertas: becas vencidas en Instagram. Benchmark: 4 de 11 fuentes muestran vencidas como vigentes. | Aprobado | — |
 | RF-17 | Detalle por secciones | Como estudiante, quiero que cada oportunidad muestre su información en secciones uniformes (descripción, beneficios, requisitos, documentos, pasos para postular y fechas) para entenderla sin saturarme. | Importante | RN-14, Encuesta, Equipo | P4: 32 % requisitos poco claros y 34 % trámites complicados. Tema repetido en respuestas abiertas. | Aprobado* | — |
-| RF-18 | Filtrar oportunidades | Como estudiante, quiero filtrar por nivel, carrera o área, país, modalidad y tipo para encontrar las que me aplican. | Importante | RN-14, RN-15, Encuesta | P6: 71 % le dio 5. P4: 27 % dice que están dispersas. | Aprobado | #47 |
-| RF-47 | Buscar por texto | Como estudiante, quiero buscar oportunidades escribiendo palabras clave (título, institución o área) para encontrarlas rápido. | Importante | Equipo | Incluida en Visión y alcance (RF-04). | Aprobado* | — |
+| RF-18 | Filtrar oportunidades | Como estudiante, quiero filtrar por nivel, carrera o área, país, modalidad, tipo y condición del postulante para encontrar las que me aplican. | Importante | RN-14, RN-15, Encuesta, B-1 | P6: 71 % le dio 5. P4: 27 % dice que están dispersas. Benchmark: el nivel no basta; muchas becas exigen una condición. | Aprobado* | #47 |
+| RF-47 | Buscar por texto | Como estudiante, quiero buscar oportunidades escribiendo palabras clave (título, institución o área) para encontrarlas rápido. | Importante | Equipo, B-3 | Incluida en Visión y alcance (RF-04). | Aprobado* | — |
+| RF-48 | Cómo verificamos | Como visitante o estudiante, quiero leer de forma breve cómo Becify revisa instituciones y oportunidades, para decidir si confío. | Importante | B-11, Encuesta | P5: la confianza es lo más valorado. | Aprobado* | — |
+| RF-51 | Filtrar por institución | Como estudiante, quiero filtrar las oportunidades de una institución. | Opcional | B-8 | — | Aprobado | — |
 | RF-19 | Fecha de publicación | Como estudiante, quiero ver la fecha de publicación de cada oportunidad. | Opcional | Encuesta | P5: 39 % pide fecha de publicación. | Aprobado | — |
 | RF-20 | Reportar oportunidad | Como estudiante, quiero reportar una oportunidad sospechosa, falsa o vencida. | Crítico | RN-40 | — | Aprobado | — |
 
@@ -90,20 +96,44 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 
 | ID | Título | Requerimiento | Prioridad | Origen | Evidencia | Estado | Issue |
 |---|---|---|---|---|---|---|---|
-| RF-21 | Gestionar oportunidades | Como institución aprobada, quiero crear, editar, cerrar y republicar mis oportunidades. | Crítico | RN-11, RN-14, RN-16, RN-17, RN-20, RN-40 | — | Aprobado | — |
-| RF-22 | Duplicar oportunidad | Como institución, quiero crear una oportunidad nueva a partir de una existente para no repetir requisitos, documentos y pasos. | Opcional | Equipo | — | Propuesto | — |
-| RF-23 | Reclamar publicaciones | Como institución que se registra después, quiero reclamar las oportunidades que Becify publicó en mi nombre para administrarlas yo. | — | Equipo | Parte de la opción híbrida (C-2). | Propuesto | — |
+| RF-21 | Gestionar oportunidades | Como institución aprobada, quiero crear, editar, cerrar y republicar mis oportunidades. Republicar es duplicar una existente para no repetir requisitos, documentos y pasos. | Crítico | RN-11, RN-14, RN-16, RN-17, RN-20, RN-40, Equipo | Antes RF-22 (sección 5). | Aprobado* | — |
+| RF-23 | Reclamar publicaciones | Como institución que se registra después, quiero reclamar las oportunidades que Becify publicó en mi nombre para administrarlas yo. | — | Equipo | Depende de DEC-13. | Propuesto | — |
 
 #### Administrador
 
 | ID | Título | Requerimiento | Prioridad | Origen | Evidencia | Estado | Issue |
 |---|---|---|---|---|---|---|---|
-| RF-24 | Publicación asistida | Como administrador, quiero publicar convocatorias públicas de instituciones aún no registradas, marcadas como "Revisada por Becify" y con enlace a la fuente oficial. | — | Equipo | Riesgo: pocas instituciones registradas al lanzar (R-01 en Visión y alcance). | Propuesto | — |
+| RF-24 | Publicación asistida | Como administrador, quiero publicar convocatorias públicas de instituciones aún no registradas, marcadas como "Revisada por Becify" y con enlace a la fuente oficial. | — | Equipo | Riesgo: pocas instituciones registradas al lanzar (R-01 en Visión y alcance). Depende de DEC-13. | Propuesto | — |
+
+**Criterios de aceptación de RF-13:**
+- El listado se ordena por defecto por fecha límite más cercana (DEC-34).
+
+**Criterios de aceptación de RF-21 (republicar):**
+- El duplicado se crea como borrador; la oportunidad original no cambia.
+- La fecha límite y las fechas opcionales quedan vacías y se deben completar antes de publicar.
+- Al publicar, el duplicado cuenta como oportunidad nueva para el resumen (RF-29).
+
+**Criterios de aceptación de RF-14:**
+- La fecha de verificación solo se muestra si la institución está aprobada.
+
+**Criterios de aceptación de RF-18:**
+- La condición del postulante (por ingresar, en curso, egresado) es obligatoria al publicar y vale "Cualquier condición" por defecto.
+
+**Criterios de aceptación de RF-15:**
+- El enlace oficial es obligatorio; el correo de postulación es opcional y se puede copiar.
+- El texto del botón indica si se postula en el sitio o si el enlace solo lleva a la convocatoria.
+
+**Criterios de aceptación de RF-48:**
+- Se lee en menos de 1 minuto y usa lenguaje claro (RNF-10).
+- Explica solo lo que Becify hace de verdad: verificación de instituciones (RN-10), enlaces seguros (RNF-04), ocultar vencidas (RF-16) y reportar (RF-20).
+- Dice qué no garantiza Becify (la adjudicación ni lo que ocurre en el sitio externo) y no promete seguridad total.
 
 **Criterios de aceptación de RF-17:**
 - Son obligatorias: descripción, requisitos, pasos para postular y documentos.
 - "Documentos" solo puede quedar vacío si quien publica marca "La convocatoria no indica documentos por ahora". En ese caso, el estudiante ve: "La institución no ha indicado documentos para postular por ahora. Te avisaremos si los agrega".
 - Beneficios también es obligatoria. Si no hay beneficio económico, se indica de forma explícita en el texto (por ejemplo, "No remunerada; ofrece experiencia y certificado").
+- Si la beca es parcial, Beneficios indica el porcentaje o remite a la convocatoria oficial (DEC-27).
+- Si la oportunidad se imparte en un idioma distinto del español, Requisitos lo indica (DEC-30). El formulario de publicación lo recuerda; la base no puede comprobarlo.
 
 ### Módulo 3. Seguimiento
 
@@ -123,7 +153,7 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 | RF-27 | Recordatorio de fecha límite | Como estudiante, quiero recibir recordatorios 7 días y 24 horas antes de la fecha límite de las oportunidades que guardé. | Crítico | RN-16, RN-29, Encuesta | P6: 85 % le dio 5. P7: 73 % quiere este aviso. | Aprobado | — |
 | RF-28 | Aviso de cambios | Como estudiante, quiero recibir un aviso cuando cambie información que afecte la postulación de una oportunidad que guardé. | Importante | RN-19, RN-29 | — | Aprobado | — |
 | RF-29 | Resumen de nuevas oportunidades | Como estudiante, quiero recibir un resumen diario o semanal, según elija, de nuevas oportunidades que coinciden con mis intereses, si lo activo en mis preferencias. | Importante | RN-29, RN-30, Encuesta | P7: 80 % quiere este aviso (IC 66–90 %). | Aprobado* | — |
-| RF-30 | Bandeja de avisos | Como estudiante, quiero ver mis avisos en una bandeja dentro de la app aunque no haya permitido las notificaciones push. | Importante | RN-32 | — | Aprobado | — |
+| RF-30 | Bandeja de avisos | Como estudiante, quiero ver mis avisos en una bandeja dentro de la app aunque no haya permitido las notificaciones push. | Crítico | RN-32, Equipo | Sin la bandeja, quien niega las notificaciones push no recibe los recordatorios (DEC-47). | Aprobado | — |
 
 **Criterios de aceptación de RF-26:**
 - El permiso se pide en contexto (al guardar la primera oportunidad o al activar un aviso), nunca al abrir la app por primera vez.
@@ -168,7 +198,7 @@ Aplican a todos los módulos.
 | ID | Título | Requerimiento | Prioridad | Origen | Evidencia | Estado | Issue |
 |---|---|---|---|---|---|---|---|
 | RNF-01 | Compatibilidad con Android | La app debe funcionar en Android. | Crítico | Encuesta, Equipo | P8: Android 61 %. | Aprobado | — |
-| RNF-02 | Compatibilidad con iOS | La app debe funcionar en iPhone y cumplir los requisitos de la App Store, incluido iniciar sesión con Apple (RN-04). | — | Encuesta, Equipo | P8: iPhone 37 %. | Propuesto (pendiente de la evaluación de costos) | — |
+| RNF-02 | Compatibilidad con iOS | La app debe funcionar en iPhone y cumplir los requisitos de la App Store, incluido iniciar sesión con Apple (RN-04). | — | Encuesta, Equipo | P8: iPhone 37 %. | Propuesto (depende de DEC-10) | — |
 | RNF-03 | Aislamiento de datos | Cada usuario solo puede ver y modificar los datos que le pertenecen, controlado en la base de datos con RLS. | Crítico | RN-11, RN-27 | — | Aprobado | — |
 | RNF-04 | Enlaces seguros | Todo enlace oficial debe usar HTTPS, tener un formato válido y no apuntar a direcciones internas ni a acortadores de enlaces. Se valida en el servidor, no solo en el formulario. Antes de salir de la app, el estudiante ve el dominio de destino. | Crítico | RN-14, RN-18, Equipo | OWASP MASVS (comunicación segura). | Aprobado | — |
 | RNF-05 | Privacidad en notificaciones | Las notificaciones push no muestran datos personales sensibles en la pantalla de bloqueo. | Crítico | RN-33 | — | Aprobado | — |
@@ -187,6 +217,8 @@ Aplican a todos los módulos.
 - Se rechazan direcciones IP, `localhost`, redes internas y acortadores (por ejemplo, bit.ly), porque ocultan el destino real.
 - Si el dominio del enlace no coincide con el dominio verificado de la institución (RN-10), se muestra un aviso a quien publica y el administrador lo revisa.
 - El enlace se abre en el navegador del sistema, no dentro de la app.
+- Si hay correo de postulación (RF-15), la base valida su formato y largo máximo (DEC-23).
+- El correo va a revisión del administrador, sin bloquear la publicación, si su dominio no coincide con el verificado de la institución o si es de un proveedor genérico (Gmail, Outlook, Hotmail, Yahoo). Qué ve el estudiante durante esa revisión depende de DEC-24.
 
 ---
 
@@ -200,12 +232,16 @@ Se prioriza al planificar esa versión.
 | RF-35 | Plantillas de contenido | Oportunidades (institución) | Como institución, quiero guardar bloques reutilizables (requisitos, documentos, pasos) y elegirlos al publicar. | Equipo | Propuesto |
 | RF-36 | Detección de cambios en la fuente | Administración (administrador) | Como administrador, quiero que el sistema revise periódicamente el enlace oficial de las publicaciones asistidas y me avise si la página cambió, para revisarla y actualizarla. El sistema no publica cambios por sí solo. | Equipo | Propuesto |
 | RF-37 | Detección de enlaces rotos | Administración (administrador) | Como administrador, quiero que el sistema me avise cuando el enlace oficial de una oportunidad deje de funcionar. | Equipo | Propuesto |
+| RF-49 | Avisarme cuando abra | Notificaciones (estudiante) | Como estudiante, quiero pedir un aviso cuando vuelva a abrir un programa recurrente que ya cerró. | B-6 | Aprobado |
+| RF-52 | Ver cupos | Oportunidades (estudiante) | Como estudiante, quiero ver cuántos cupos ofrece una oportunidad, cuando la convocatoria lo indique. | B-4 | Aprobado |
+| RF-53 | Filtrar por idioma | Oportunidades (estudiante) | Como estudiante, quiero filtrar por el idioma en que se imparte la oportunidad. | B-2 | Aprobado |
+| RF-54 | Porcentaje de cobertura | Oportunidades (estudiante) | Como estudiante, quiero ver qué porcentaje cubre una beca parcial en un campo propio. | B-12 | Aprobado |
 
 ---
 
 ## 3. Versión 2.0
 
-Condicionada a que se cumplan las metas del MVP (por definir).
+Condicionada a que se cumplan las metas del MVP (DEC-42).
 
 | ID | Título | Módulo | Requerimiento | Origen | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -218,6 +254,7 @@ Condicionada a que se cumplan las metas del MVP (por definir).
 | RF-44 | Ver estudiantes interesados | Oportunidades (institución) | Como institución, quiero ver a los estudiantes interesados que hayan dado su consentimiento. | RN-24 | — | Propuesto |
 | RF-45 | Autocompletado inteligente | Oportunidades (institución) | Como institución, quiero que la información de la convocatoria se complete automáticamente a partir del enlace o del PDF, con revisión humana. | Equipo | — | Propuesto |
 | RF-46 | Recomendaciones por actividad | Notificaciones (estudiante) | Como estudiante, quiero recomendaciones basadas en mi actividad, no solo en mi perfil. | Encuesta | P6 recomendaciones: 66 % le dio 5. | Propuesto |
+| RF-50 | Requisitos de elegibilidad | Oportunidades (estudiante e institución) | Como estudiante, quiero saber si cumplo requisitos como edad, índice o nacionalidad. | B-10 | Requiere pedir datos personales al estudiante (junto con RF-41). | Aprobado |
 
 ---
 
@@ -228,82 +265,18 @@ Se evalúan según lo que pidan los usuarios del MVP.
 | ID | Título | Idea | Origen | Evidencia | Estado |
 |---|---|---|---|---|---|
 | IDEA-01 | Cursos | Incluir cursos como tipo de oportunidad. Requiere resolver los cursos sin fecha límite (RN-16) y agregar el tipo en RN-14. | Encuesta | 51 % busca cursos (IC 36–66 %). | Propuesto |
-| IDEA-02 | Foto o logo de perfil | Foto de perfil para estudiantes mayores de edad y logo para instituciones, con el selector de fotos del sistema (no requiere permiso de acceso a la galería). No aplica a menores (RN-25). | Equipo | — | Propuesto |
-| IDEA-03 | Admisión continua | Permitir oportunidades sin fecha límite, con la etiqueta "Admisión continua" y una fecha de revisión obligatoria. No entra al MVP porque contradice RN-16 y la decisión 8 de las reglas de negocio (C-7). Se reconsidera si las entrevistas con instituciones muestran que es un caso frecuente. | Equipo | — | Propuesto |
+| IDEA-02 | Foto de perfil del estudiante | Foto de perfil para estudiantes mayores de edad, con el selector de fotos del sistema (no requiere permiso de acceso a la galería). No aplica a menores (RN-25). El logo de las instituciones pasó a RF-55. | Equipo | En el MVP, el perfil del estudiante no lo ve nadie más. La encuesta valoró poco el perfil (P6). | Propuesto |
+| IDEA-03 | Admisión continua | Permitir oportunidades sin fecha límite, con la etiqueta "Admisión continua" y una fecha de revisión obligatoria. No entra al MVP porque contradice RN-16 (DEC-18 y DEC-19). Se reconsidera si las entrevistas con instituciones muestran que es un caso frecuente. | Equipo | — | Propuesto |
+| IDEA-04 | Resultados para instituciones | Mostrar a cada institución totales anónimos de sus oportunidades (vistas, guardados y clics al sitio oficial), sin saber quién (RN-24) y sin mostrar cifras tan bajas que permitan adivinar quién fue. | Equipo | Hoy las instituciones miden sus publicaciones en Instagram. Se valida en las entrevistas con instituciones. | Propuesto |
+| IDEA-05 | Enlace para compartir | Cada oportunidad tiene un enlace que funciona fuera de la app (una página web), para que la institución lo comparta en sus redes, por ejemplo en Instagram. | Equipo | Hoy las instituciones difunden sus oportunidades en Instagram. Se valida en las entrevistas con instituciones. | Propuesto |
 
 ---
 
 ## 5. Descartados
 
-Sin entradas por ahora.
-
----
-
-## 6. Pendientes
-
-### 6.1 Revisión de Deurys
-
-| # | Qué revisar | Por qué le toca | Impacto en el proyecto y en sus tareas |
+| ID | Título | Motivo | Fecha |
 |---|---|---|---|
-| D-1 | Validación de enlaces (RNF-04). | Es seguridad y base de datos. | Restricción en la tabla (CHECK) o función que valide HTTPS y bloquee IP, redes internas y acortadores; comparar el dominio con el verificado de la institución. Diana valida lo mismo en el formulario para dar el mensaje de error, pero la regla que manda es la del servidor. |
-| D-2 | Secciones de la oportunidad (RF-17): cambio en RN-14. | Es un cambio de esquema en la base de datos. | Nuevas columnas o tabla en la oportunidad, migración versionada y validación de qué secciones son obligatorias. Evaluar un catálogo de documentos frecuentes (selección en lugar de texto libre) para uniformidad y para RF-22. Diana necesita la estructura final para diseñar el formulario y la pantalla de detalle. |
-| D-3 | Resumen de nuevas oportunidades (RF-29): cambio en RN-29 y RN-31. | Es lógica de backend y notificaciones. | Tarea programada que compara oportunidades nuevas con los perfiles, nuevo tipo de aviso en `preferencias_notificacion`, envío sin duplicados y sin envío si no hay novedades. RN-31 también cambia: su clave `(perfil_id, tipo_evento, beca_id)` no sirve para un resumen que no pertenece a una sola oportunidad. Usar el perfil para avisos debe estar en la finalidad informada al usuario (RN-07). |
-| D-4 | Publicación asistida (RF-24) y reclamo de publicaciones (RF-23): requiere ADR. | Cambia roles, permisos (RLS) y la RN-09 y la RN-40. | Permitir que un administrador publique, distinguir "Verificada" de "Revisada por Becify" en los datos y definir cómo una institución reclama sus publicaciones. Diana prefiere la opción híbrida. Afecta la propuesta de valor de confianza (RF-14). El ADR debe separar el estado de la institución (`aprobada`) de su verificación, para que la insignia de RF-14 solo aparezca en instituciones verificadas con cuenta. |
-| D-5 | Países y carreras de la oportunidad (RF-18). | Ya es tarea suya (#47). | Sin `beca_paises` y `beca_carreras` no se pueden construir los filtros completos. |
-| D-6 | Configuración de Supabase Auth para RF-02, RF-05, RF-06 y RF-07. | Es configuración de autenticación y seguridad. | Plantillas de correo de verificación y recuperación, URL de retorno a la app (deep link), expiración de enlaces y límites de intentos. Diana necesita la URL de retorno para las pantallas de la app. |
-| D-7 | Canal de sugerencias (RF-33). | Recibe datos de usuarios. | Decidir si se guarda en una tabla propia (solo insertar, con límite de envíos y sin datos personales innecesarios) o con un formulario externo. |
-| D-8 | Iniciar sesión con Apple (RNF-02, RN-04). | Configuración de Supabase Auth. | Solo si se confirma iOS. Apple lo exige si la app ofrece iniciar sesión con Google. |
-| D-9 | Detección de cambios y enlaces rotos (RF-36, RF-37). | Es backend y seguridad: el servidor visita URLs externas. | Tarea programada que guarda una huella (hash) del contenido y avisa si cambia; lista de dominios permitidos y bloqueo de direcciones internas para evitar SSRF; límites de frecuencia. Depende de la decisión C-2. |
-| D-10 | Este documento. | Revisión cruzada del PR. | Confirmar que los requerimientos no contradicen las reglas de negocio ni el esquema. |
-| D-11 | Búsqueda por texto (RF-47). | Es consulta e índice en la base de datos. | Índice y consulta de texto en PostgreSQL (búsqueda de texto completo o similar), sin servicios externos, dentro del límite de RNF-13. |
-| D-12 | Detección de cambios para avisos (RF-28, C-8). | Es lógica de base de datos. | Triggers que detectan cambios en los campos de RF-28, también en las tablas de país y carreras (después de D-5), y generan un solo aviso por edición (RN-31). |
-
-### 6.1.1 Respuestas de Deurys (6 de diciembre de 2026)
-
-- **D-1 Enlaces seguros:** sí. CHECK `^https://` y función en el servidor que rechaza IP, `localhost`, redes internas y acortadores; si el dominio no coincide, avisa sin bloquear.
-- **D-2 Secciones:** sí, con columnas fijas (beneficios, requisitos, documentos, pasos para postular). Catálogo de documentos: no en el MVP; propuesto para 1.x junto con RF-35.
-- **D-3 Resumen:** sí. Columna `frecuencia_resumen` (desactivado, diaria o semanal; empieza desactivado) y tabla `avisos_enviados`, que evita duplicados y sirve de bandeja (RF-30).
-- **D-4 Publicación asistida:** sí a la opción híbrida, con ADR. Falta la consulta legal (6.3).
-- **D-5 Países y carreras:** sí; es lo primero que hace (#47).
-- **D-6 Supabase Auth:** sí (deep link, PKCE, enlaces que caducan en 1 hora o menos, límites de intentos). Con usuarios reales se necesita SMTP propio (#52).
-- **D-7 Sugerencias:** sí, en una tabla propia (solo insertar, largo máximo, límite de envíos).
-- **D-8 Iniciar sesión con Apple:** no por ahora; depende de C-1.
-- **D-9 Detección de cambios:** no en el MVP (es de 1.x).
-- **Orden de trabajo:** D-5 → D-6 → D-1 → D-2.
-
-### 6.2 Pendientes de Diana
-
-- Evaluar costos: Apple Developer Program, Google Play y disponibilidad de la Mac (RNF-02).
-- Contactar entre 3 y 5 instituciones para conocer su interés y lo que esperarían de Becify (informa la decisión de D-4).
-- Redactar con Deurys el ADR de publicación asistida (D-4).
-- Mostrar el dominio de destino antes de abrir el enlace oficial y validar HTTPS en el formulario de publicación (RNF-04).
-- Diseñar en Figma la pantalla que explica el permiso de notificaciones antes del aviso del sistema (RF-26).
-- Diseñar en Figma las pantallas de cuenta y acceso (RF-01 a RF-09), las secciones de la oportunidad (RF-17) y la preferencia del resumen (RF-29), una vez cerradas D-2, D-3 y D-6.
-- Reemplazar la sección 6.1 de `01-vision-y-alcance.md` por un enlace a este documento (PR aparte).
-- Crear los Issues de los requerimientos nuevos (con tipo, etiquetas, milestone y responsable).
-
-### 6.3 Pendientes legales
-
-Ninguno de estos puntos es una opinión legal; deben confirmarse con asesoría.
-
-- **Publicación asistida (RF-24):** si se puede resumir y enlazar convocatorias de terceros, y quién responde por errores en la información publicada.
-- **Resumen de nuevas oportunidades (RF-29):** confirmar que usar las preferencias del perfil para enviar avisos queda cubierto por la finalidad del consentimiento (RN-07, Ley 172-13).
-- **Consentimiento de menores (L-1, RN-38)** y plazo provisional de 7 días para la respuesta del tutor.
-- **Responsable del tratamiento (RN-42):** domicilio formal a informar.
-- **Derechos sobre los datos (RN-41):** protocolo para verificar la identidad de quien solicita.
-
-### 6.4 Decisiones por confirmar
-
-| # | Decisión | Depende de | Afecta |
-|---|---|---|---|
-| C-1 | ¿iOS forma parte del lanzamiento del MVP? | Evaluación de costos | RNF-02, D-8 |
-| C-2 | Publicación en el MVP. Preferencia de Diana: **híbrida** (el equipo publica al inicio y las instituciones reclaman sus publicaciones al registrarse). Falta la revisión de Deurys y el ADR. | Contacto con instituciones, ADR y D-4 | RF-23, RF-24 |
-| C-3 | Qué secciones de la oportunidad son obligatorias. **Decidido (7/12/2026):** descripción, requisitos, pasos para postular y documentos, con la opción "La convocatoria no indica documentos por ahora". En el esquema, `documentos` solo puede quedar vacío si esa opción está marcada (CHECK). Beneficios también es obligatoria (confirmado el 7/12/2026); si no hay beneficio económico, se indica en el texto. Cada sección obligatoria lleva `NOT NULL` y `CHECK (length(trim(columna)) > 0)` para rechazar textos vacíos (#89). | D-2 | RF-17, RF-28 |
-| C-4 | Frecuencia y hora del resumen. **Decidido (7/12/2026):** el estudiante elige diaria o semanal; empieza desactivado (`frecuencia_resumen`). Hora de envío por definir. | D-3 | RF-29 |
-| C-5 | Metas medibles (con números y plazo) para empezar la versión 2.0. | Equipo | Sección 3 |
-| C-6 | ¿La búsqueda por texto entra al MVP? **Decidido (7/12/2026):** sí, como Importante (RF-47). Búsqueda de texto completo de PostgreSQL con `unaccent` e índice GIN, después de D-5. | Equipo | RF-18, RF-47 |
-| C-7 | Admisión continua (RN-16). **No aprobada para el MVP (7/12/2026):** contradice RN-16 y la decisión 8 de las reglas de negocio, que ya cubre el caso (cierre del ciclo vigente y republicación). Pasa a IDEA-03 y se reconsidera con evidencia de instituciones. | Equipo | IDEA-03, RN-16 |
-| C-8 | Avisos de cambios (RN-19). **Decidido (7/12/2026):** avisar cuando cambie contenido que afecte la postulación (ver criterios de RF-28), con un solo aviso por edición e incluyendo carreras. El título y la descripción no generan aviso, pero toda edición muestra "Actualizada el …". | D-12 | RF-28, RN-19, RN-31 |
+| RF-22 | Duplicar oportunidad | Absorbido por RF-21: republicar se hace duplicando, porque una oportunidad cerrada no vuelve a activa (DEC-32). | 8/12/2026 |
 
 ---
 
@@ -326,3 +299,21 @@ Ninguno de estos puntos es una opinión legal; deben confirmarse con asesoría.
 | RNF-01 | RNF-01 y RNF-02 |
 | RNF-02 | RNF-09 |
 | RNF-03 | RNF-10 |
+
+## Anexo B. Brechas del benchmark
+
+| Brecha | Requerimiento | Decisión |
+|---|---|---|
+| B-1 Condición del postulante | RF-18 | DEC-28 |
+| B-2 Idioma | Criterios de RF-17, RF-53 (1.x) | DEC-30 |
+| B-3 Búsqueda por texto | RF-47 | DEC-33 |
+| B-4 Cupos | RF-52 (1.x) | DEC-29 |
+| B-5 Orden por fecha límite | Criterios de RF-13 | DEC-34 |
+| B-6 Programas recurrentes | RF-49 (1.x) | DEC-38 |
+| B-7 Solo correo | RF-15, RNF-04 | DEC-23, DEC-24 |
+| B-8 Filtro por institución | RF-51 | DEC-35 |
+| B-9 Varias sedes | — | DEC-25 (pendiente) |
+| B-10 Elegibilidad estructurada | RF-50 (2.0) | DEC-31 |
+| B-11 Verificación visible | RF-14, RF-48 | DEC-14 |
+| B-12 Cobertura | Criterios de RF-17, RF-54 (1.x) | DEC-27 |
+| B-13 Quién otorga y quién imparte | — | DEC-26 (pendiente) |
