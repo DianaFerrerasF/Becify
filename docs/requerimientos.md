@@ -72,6 +72,7 @@ Regla de control: si más de la mitad de las funciones de producto de una fase s
 | ID | Título | Requerimiento | Prioridad | Origen | Evidencia | Estado | Issue |
 |---|---|---|---|---|---|---|---|
 | RF-12 | Solicitar registro institucional | Como institución, quiero solicitar mi registro y aportar datos de validación para poder publicar. | Crítico | RN-09, RN-10 | Encuesta: 1 respuesta institucional (insuficiente). | Aprobado | — |
+| RF-55 | Logo de la institución | Como institución, quiero agregar el logo de mi institución, para que los estudiantes la reconozcan en sus oportunidades. | Importante | Equipo | Sin datos de la encuesta; se valida en las entrevistas con instituciones. Hoy las instituciones publican con su identidad visual en Instagram. Antes en IDEA-02 (DEC-50). | Aprobado* | — |
 
 ### Módulo 2. Oportunidades
 
@@ -264,8 +265,10 @@ Se evalúan según lo que pidan los usuarios del MVP.
 | ID | Título | Idea | Origen | Evidencia | Estado |
 |---|---|---|---|---|---|
 | IDEA-01 | Cursos | Incluir cursos como tipo de oportunidad. Requiere resolver los cursos sin fecha límite (RN-16) y agregar el tipo en RN-14. | Encuesta | 51 % busca cursos (IC 36–66 %). | Propuesto |
-| IDEA-02 | Foto o logo de perfil | Foto de perfil para estudiantes mayores de edad y logo para instituciones, con el selector de fotos del sistema (no requiere permiso de acceso a la galería). No aplica a menores (RN-25). | Equipo | — | Propuesto |
+| IDEA-02 | Foto de perfil del estudiante | Foto de perfil para estudiantes mayores de edad, con el selector de fotos del sistema (no requiere permiso de acceso a la galería). No aplica a menores (RN-25). El logo de las instituciones pasó a RF-55. | Equipo | En el MVP, el perfil del estudiante no lo ve nadie más. La encuesta valoró poco el perfil (P6). | Propuesto |
 | IDEA-03 | Admisión continua | Permitir oportunidades sin fecha límite, con la etiqueta "Admisión continua" y una fecha de revisión obligatoria. No entra al MVP porque contradice RN-16 (DEC-18 y DEC-19). Se reconsidera si las entrevistas con instituciones muestran que es un caso frecuente. | Equipo | — | Propuesto |
+| IDEA-04 | Resultados para instituciones | Mostrar a cada institución totales anónimos de sus oportunidades (vistas, guardados y clics al sitio oficial), sin saber quién (RN-24) y sin mostrar cifras tan bajas que permitan adivinar quién fue. | Equipo | Hoy las instituciones miden sus publicaciones en Instagram. Se valida en las entrevistas con instituciones. | Propuesto |
+| IDEA-05 | Enlace para compartir | Cada oportunidad tiene un enlace que funciona fuera de la app (una página web), para que la institución lo comparta en sus redes, por ejemplo en Instagram. | Equipo | Hoy las instituciones difunden sus oportunidades en Instagram. Se valida en las entrevistas con instituciones. | Propuesto |
 
 ---
 
