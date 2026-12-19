@@ -21,10 +21,10 @@ Página web estática (*mobile-first* y accesible, sin pedir datos que identifiq
 El correo de contacto se encuentra en **una sola constante** al inicio de `script.js` (línea 7) y no se repite en ningún archivo HTML:
 
 ```javascript
-const CORREO_CONTACTO = "becifyapp@gmail.com";
+const CORREO_CONTACTO = "contacto@becify.app";
 ```
 
-El script construye dinámicamente el enlace `mailto:becifyapp@gmail.com` tanto en la pregunta 10 de Instituciones como en `gracias.html` para reducir el spam. Si en el futuro necesitas cambiarlo, solo debes editar esa línea.
+El script construye dinámicamente el enlace `mailto:contacto@becify.app` tanto en la pregunta 10 de Instituciones como en `gracias.html` para reducir el spam. Si en el futuro necesitas cambiarlo, solo debes editar esa línea.
 
 ---
 
