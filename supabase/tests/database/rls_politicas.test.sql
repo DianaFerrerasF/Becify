@@ -5,7 +5,7 @@
 -- ============================================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(96);
+SELECT plan(105);
 
 -- ----------------------------------------------------------------------------
 -- Datos de prueba (se insertan como postgres, que no pasa por RLS)
@@ -440,6 +440,37 @@ SELECT throws_ok($$ INSERT INTO public.perfiles (id, correo, nombre_completo, tr
 
 SELECT throws_ok($$ INSERT INTO public.perfiles (id, correo, nombre_completo, tutor_correo) VALUES ('99999999-9999-9999-9999-999999999994', 'adulto.con.tutor@example.com', 'Adulto con tutor', 'tutor4@example.com') $$, '23514', NULL,
   'un adulto no guarda datos de tutor (RN-25, RN-38)');
+
+-- ----------------------------------------------------------------------------
+-- Institución propia y minimización del id del admin (migración 6)
+-- ----------------------------------------------------------------------------
+SET LOCAL ROLE anon;
+SELECT throws_ok($$ SELECT retirada_por FROM public.becas $$, '42501', NULL,
+  'un visitante no lee el id del admin que retiró una oportunidad');
+SELECT isnt_empty($$ SELECT id, titulo, estado FROM public.becas $$,
+  'un visitante sigue leyendo las oportunidades pidiendo las columnas por nombre');
+SELECT throws_ok($$ SELECT public.mi_institucion_id() $$, '42501', NULL,
+  'un visitante no puede llamar mi_institucion_id');
+
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+SELECT throws_ok($$ SELECT retirada_por FROM public.becas $$, '42501', NULL,
+  'un estudiante no lee el id del admin que retiró una oportunidad');
+SELECT throws_ok($$ SELECT resuelto_por FROM public.reportes $$, '42501', NULL,
+  'un estudiante no lee el id del admin que resolvió su reporte');
+SELECT lives_ok($$ SELECT id, motivo, resolucion, resuelto_en FROM public.reportes $$,
+  'un estudiante sigue leyendo sus reportes y su resolución');
+SELECT is(public.mi_institucion_id(), NULL,
+  'un estudiante no tiene institución propia');
+
+SELECT set_config('request.jwt.claims', '{"sub":"88888888-8888-8888-8888-888888888888","role":"authenticated"}', true);
+SELECT is(public.mi_institucion_id(), 'aaaaaaaa-0000-0000-0000-000000000003'::uuid,
+  'una institución suspendida obtiene su propio id (sin ver el de otras)');
+
+SELECT set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated"}', true);
+SELECT is(public.mi_institucion_id(), 'aaaaaaaa-0000-0000-0000-000000000002'::uuid,
+  'una institución pendiente también obtiene su propio id');
+RESET ROLE;
 
 SELECT * FROM finish();
 ROLLBACK;
