@@ -195,8 +195,8 @@ Se llaman con `supabase.rpc(...)`. Son `SECURITY INVOKER` (RLS decide si quien l
 | Función | Parámetros | Qué hace |
 | :--- | :--- | :--- |
 | `guardar_paises_beca` | `p_beca_id UUID`, `p_paises TEXT[]` | Deja exactamente esos países (códigos ISO; máximo 50). |
-| `guardar_carreras_beca` | `p_beca_id UUID`, `p_todas_las_carreras BOOLEAN`, `p_carreras TEXT[]` | Marca o desmarca *"Todas las carreras"* y deja exactamente esas carreras (máximo 100). Es la única 
-| `mi_institucion_id` | — | Devuelve el id de la institución de la cuenta actual (en cualquier estado) o `NULL`. Sirve porque `instituciones.perfil_id` no se expone a la app. |forma de cambiar entre *"Todas las carreras"* y carreras específicas en una oportunidad activa. |
+| `guardar_carreras_beca` | `p_beca_id UUID`, `p_todas_las_carreras BOOLEAN`, `p_carreras TEXT[]` | Marca o desmarca *"Todas las carreras"* y deja exactamente esas carreras (máximo 100). Es la única forma de cambiar entre *"Todas las carreras"* y carreras específicas en una oportunidad activa. |
+| `mi_institucion_id` | — | Devuelve el id de la institución de la cuenta actual (en cualquier estado) o `NULL`. Sirve porque `instituciones.perfil_id` no se expone a la app. |
 
 **Errores:** los mensajes están en español. Un permiso que falta da `42501`; un código que no está en el catálogo, `23503` (*"País no válido: XX"*, *"Carrera no válida: 999"*); un parámetro fuera de límite, `22023`; y una oportunidad que no cumple `RN-14` o `RN-15`, `23514`.
 
