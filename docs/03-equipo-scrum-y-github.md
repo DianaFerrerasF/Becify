@@ -5,7 +5,7 @@
 | :--- | :--- |
 | **Código de Documento** | `DOC-03-GOV-SCRUM` |
 | **Nombre del Producto** | **Becify** |
-| **Versión** | `1.2.1` |
+| **Versión** | `1.2.2` |
 | **Estado** | Aprobado — Baseline Sprint 0 |
 | **Autores** | **Diana Estephan Ferreras Feliz** (Scrum Master & Líder de Frontend Móvil / UI)<br>**Deurys Mercedes Batista** (Líder de Ciberseguridad, Base de Datos & Backend) |
 
@@ -139,6 +139,7 @@ Al finalizar cada Sprint y fusionar el PR de `develop` hacia `main`, se genera u
 - **Trazabilidad:** Cada **GitHub Issue** corresponde a una Historia de Usuario o tarea técnica, y cada **Milestone** corresponde a un Sprint (`Sprint 0`, `Sprint 1`, etc.).
 - **Etiquetas Oficiales (*Labels*):** `frontend`, `database`, `security`, `docs`, `bug`.
 - **Plantilla de Issues:** todo Issue nuevo, creado a mano o con un asistente de IA, sigue las reglas de [`04-plantilla-issues.md`](./04-plantilla-issues.md) y la plantilla de su tipo en `.github/ISSUE_TEMPLATE/`: tipo (`Feature`, `Task` o `Bug`), estructura según el tipo y los campos Type, Assignees, Labels, Milestone y Projects siempre asignados. Un Issue cerrado no se reabre: los cambios posteriores van en un Issue nuevo que cita el Issue y el PR anteriores.
+- **Correcciones pendientes de una revisión:** toda corrección detectada en una revisión que no entra en el PR actual se registra como Issue antes de cerrar la revisión, y el comentario de la revisión cita ese Issue con `#N`. Lo crea quien se compromete a hacer la corrección.
 - **Seguridad Automatizada en GitHub:** Activación obligatoria de **Dependabot** (alertas de dependencias vulnerables en Flutter/terceros) y **Secret Scanning** (bloqueo de llaves o tokens expuestos accidentalmente).
 
 ### 4.5 Saltos de línea (`.gitattributes`)
