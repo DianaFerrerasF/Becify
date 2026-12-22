@@ -5,7 +5,7 @@
 | :--- | :--- |
 | **Código de Documento** | `DOC-01-PRD` |
 | **Nombre del Producto** | **Becify** |
-| **Versión** | `1.1.0` |
+| **Versión** | `1.2.0` |
 | **Estado** | Aprobado — Baseline Sprint 0 |
 | **Autores** | **Diana Estephan Ferreras Feliz** (Ingeniería de Software — Scrum Master & Frontend/UI)<br>**Deurys Mercedes Batista** (Ciberseguridad — Seguridad, Base de Datos & Backend) |
 | **Product Ownership** | Gobernanza compartida (Decisiones consensuadas y trazadas en el Product Backlog) |
@@ -18,7 +18,7 @@
 3. [Identidad del Producto: Selección de Nombre (Becify)](#3-identidad-del-producto-selección-de-nombre-becify)
 4. [Perfiles de Usuario y Roles del Sistema](#4-perfiles-de-usuario-y-roles-del-sistema)
 5. [Arquitectura de Flujo de Usuario](#5-arquitectura-de-flujo-de-usuario)
-6. [Alcance Funcional: MVP vs. Fase 2](#6-alcance-funcional-mvp-vs-fase-2)
+6. [Alcance Funcional del MVP](#6-alcance-funcional-del-mvp)
 7. [Matriz de Riesgos de Producto y Mitigación](#7-matriz-de-riesgos-de-producto-y-mitigación)
 
 ---
@@ -34,7 +34,7 @@ Esta dispersión genera tres fricciones críticas:
 3. **Riesgo de desinformación y fraude:** Proliferación de enlaces no oficiales o convocatorias apócrifas que comprometen los datos personales de los postulantes.
 
 ### 1.2 Propuesta de Valor
-Desarrollar **Becify**, una **aplicación móvil multiplataforma (iOS y Android)** segura y centralizada que conecta a estudiantes de todos los niveles educativos con instituciones verificadas, permitiendo descubrir, filtrar, guardar y gestionar oportunidades académicas con recordatorios oportunos y controles estrictos de privacidad y autenticidad.
+Desarrollar **Becify**, una **aplicación móvil (Android; iOS en evaluación)** segura y centralizada que conecta a estudiantes de todos los niveles educativos con instituciones verificadas, permitiendo descubrir, filtrar, guardar y gestionar oportunidades académicas con recordatorios oportunos y controles estrictos de privacidad y autenticidad.
 
 ---
 
@@ -44,7 +44,7 @@ Desarrollar **Becify**, una **aplicación móvil multiplataforma (iOS y Android)
 Centralizar en **Becify** las oportunidades de estudio ofrecidas por instituciones educativas, fundaciones y organismos nacionales e internacionales para estudiantes de **secundaria, grado, posgrado, maestría y doctorado**, promoviendo y reconociendo el mérito y la trayectoria estudiantil.
 
 ### 2.2 Objetivos Específicos
-- **Descubrimiento estructurado:** Reducir el tiempo de búsqueda mediante un feed personalizado y filtros multicriterio (nivel académico, área de conocimiento, país/modalidad).
+- **Descubrimiento estructurado:** Reducir el tiempo de búsqueda mediante un listado de oportunidades y filtros multicriterio (nivel académico, área de conocimiento, país/modalidad).
 - **Veracidad y confianza:** Garantizar que toda institución que publique en la plataforma pase por un flujo de verificación previo para prevenir estafas.
 - **Retención y seguimiento:** Proveer herramientas de organización personal (guardado de becas, registro de estado *"Ya apliqué"* y alertas automáticas de vencimiento).
 - **Privacidad desde el diseño (*Privacy by Design*):** Recolectar únicamente los datos personales estrictamente necesarios para la operación del servicio.
@@ -80,66 +80,49 @@ El sistema implementa control de acceso basado en roles (**RBAC**) con separaci�
 
 | Rol | Identificador | Descripción | Responsabilidades y Capacidades Clave |
 | :--- | :--- | :--- | :--- |
-| **Estudiante** | `student` | Usuario final en búsqueda de oportunidades académicas (secundaria a doctorado). | - Crear cuenta y configurar perfil de intereses.<br>- Explorar el feed, buscar y filtrar convocatorias.<br>- Guardar becas en favoritos y marcar estado *"Ya apliqué"*.<br>- Recibir notificaciones push de vencimientos y novedades.<br>- *(Fase 2)* Comunicarse con instituciones y postular vía formularios integrados. |
-| **Institución** | `institution` | Universidad, ministerio, ONG o fundación que ofrece programas de becas. | - Solicitar registro institucional y aportar datos de validación.<br>- Crear, editar y gestionar el ciclo de vida de sus oportunidades (título, nivel, área, país, requisitos, fecha límite, enlace oficial).<br>- *(Fase 2)* Gestionar candidatos interesados y mensajería directa. |
+| **Estudiante** | `estudiante` | Usuario final en búsqueda de oportunidades académicas (secundaria a doctorado). | - Crear cuenta y configurar perfil de intereses.<br>- Explorar el feed, buscar y filtrar convocatorias.<br>- Guardar becas en favoritos y marcar estado *"Ya apliqué"*.<br>- Recibir notificaciones push de vencimientos y novedades. |
+| **Institución** | `institucion` | Universidad, ministerio, ONG o fundación que ofrece programas de becas. | - Solicitar registro institucional y aportar datos de validación.<br>- Crear, editar y gestionar el ciclo de vida de sus oportunidades (título, nivel, área, país, requisitos, fecha límite, enlace oficial). |
 | **Administrador** | `admin` | Equipo interno de gobernanza y seguridad de la plataforma. | - Revisar y aprobar manualmente cuentas institucionales antes de habilitar sus permisos de publicación.<br>- Auditar convocatorias reportadas o sospechosas. |
 
 ---
 
 ## 5. Arquitectura de Flujo de Usuario
 
-El siguiente diagrama modela la experiencia integral del usuario contemplando tanto el alcance del **MVP** como las capacidades proyectadas para la **Fase 2**:
+El siguiente diagrama modela la experiencia del usuario en el **MVP**:
 
 ```mermaid
 flowchart TD
     A["Inicio / Onboarding"] --> B["Registro con Aceptación de Términos y Política de Privacidad"]
+    A -->|Explorar sin cuenta| E["Feed Principal de Oportunidades"]
     B --> C{"Rol Seleccionado"}
     
     C -->|Estudiante| D["Inicio de Sesión / Configuración de Intereses"]
-    D --> E["Feed Principal de Oportunidades"]
+    D --> E
     E --> F["Buscador y Filtros (Nivel, Área, País)"]
     F --> G["Detalle de Oportunidad"]
     
-    G --> H["Guardar en Favoritos / Marcar 'Ya Apliqué' (MVP)"]
-    H --> I["Notificaciones Push de Fecha Límite (MVP)"]
-    
-    G -.->|Fase 2| J["Mensajería Estudiante - Institución"]
-    G -.->|Fase 2| K["Formulario de Aplicación con Autocompletado desde Perfil"]
+    G --> H["Guardar en Favoritos / Marcar 'Ya Apliqué'"]
+    H --> I["Notificaciones Push de Fecha Límite"]
     
     C -->|Institución| L["Solicitud de Cuenta Institucional"]
     L --> M{"Verificación Manual de Seguridad"}
-    M -->|Aprobada| N["Panel de Publicación de Oportunidades (MVP)"]
+    M -->|Aprobada| N["Panel de Publicación de Oportunidades"]
     N --> E
-    N -.->|Fase 2| O["Vista de Gestión y Selección de Postulantes"]
 ```
 
 ---
 
-## 6. Alcance Funcional: MVP vs. Fase 2
+## 6. Alcance Funcional del MVP
 
-Para garantizar entregas incrementales de alto valor y calidad técnica, el desarrollo se divide en un **Producto Mínimo Viable (MVP)** enfocado en descubrimiento seguro y seguimiento, y una **Fase 2** orientada a postulación nativa e interacción bilateral.
+El **Producto Mínimo Viable (MVP)** se enfoca en el descubrimiento seguro de oportunidades y en su seguimiento.
 
-### 6.1 Requerimientos Funcionales del MVP (Sprints 1 al 4)
+### 6.1 Requerimientos
 
-| ID | Módulo | Requerimiento Funcional | Prioridad (MoSCoW) | Sprint Objetivo |
-| :--- | :--- | :--- | :---: | :---: |
-| **RF-01** | Autenticación y Legal | Registro e inicio de sesión diferenciando los roles `student` e `institution`, con aceptación explícita de Términos de Uso y Política de Privacidad, y verificación de correo electrónico. | **Must Have** | Sprint 1 |
-| **RF-02** | Verificación Institucional | Estado de espera (`pending_verification`) para cuentas de tipo `institution` hasta su aprobación manual, impidiendo publicaciones no autorizadas. | **Must Have** | Sprint 1 - 2 |
-| **RF-03** | Gestión de Convocatorias | CRUD de oportunidades para instituciones verificadas, incluyendo: título, descripción, nivel educativo, área de estudio, país, requisitos, fecha límite y enlace oficial externo. | **Must Have** | Sprint 2 |
-| **RF-04** | Feed, Búsqueda y Filtros | Visualización paginada de oportunidades activas con búsqueda por texto y filtros combinables por **nivel académico** (secundaria, grado, posgrado, maestría, doctorado), **área** y **país**. | **Must Have** | Sprint 3 |
-| **RF-05** | Seguimiento Personal | Funcionalidad para que el estudiante guarde oportunidades en su lista de seguimiento y marque el estado *"Ya apliqué"*. | **Must Have** | Sprint 4 |
-| **RF-06** | Notificaciones Básicas | Envío de notificaciones push recordatorias antes del cierre de una convocatoria guardada (7 días y 1 día antes de la fecha límite). | **Should Have** | Sprint 4 |
+Los requerimientos del producto, con su fase, prioridad y criterios de aceptación, están en [`requerimientos.md`](./requerimientos.md), que es la única fuente de verdad. Este documento no los repite.
 
-### 6.2 Alcance de la Fase 2 (Evolución Post-MVP)
-1. **Mensajería Estudiante-Institución:** Canal de consultas directas dentro de la aplicación con alertas de mensajes no leídos.
-2. **Formularios de Aplicación Nativos:** Postulación directa sin salir de la app para instituciones que opten por gestionar el proceso internamente.
-3. **Perfil Académico Enriquecido y Autocompletado:** Registro de actividades extracurriculares, méritos e historial académico para autocompletar formularios de solicitud con un toque.
-4. **Panel de Selección para Instituciones:** Vista estructurada para filtrar, evaluar y actualizar el estado de las solicitudes de los candidatos.
-5. **Motor de Recomendaciones:** Sugerencias proactivas en el feed basadas en la afinidad entre el perfil del estudiante y los requisitos de las becas.
-
-### 6.3 Fuera de Alcance en el MVP (*Out of Scope*)
+### 6.2 Fuera de Alcance en el MVP (*Out of Scope*)
 - Procesamiento de pagos o cobro de comisiones dentro de la aplicación.
-- Verificación automatizada de documentos académicos oficiales (títulos, récords de notas) mediante integraciones gubernamentales.
+- Recepción o verificación de documentos académicos (títulos, récords de notas): la postulación se hace en el sitio oficial de la institución (RN-18).
 - Chat grupal o foros abiertos entre estudiantes.
 
 ---
