@@ -4,7 +4,7 @@
  */
 
 // ÚNICA CONSTANTE DE CORREO OFICIAL
-const CORREO_CONTACTO = "becifyapp@gmail.com";
+const CORREO_CONTACTO = "contacto@becify.app";
 const THEME_STORAGE_KEY = "becify_theme";
 
 const prefersReducedMotion =
