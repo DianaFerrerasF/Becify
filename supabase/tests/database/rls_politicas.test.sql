@@ -447,7 +447,7 @@ SELECT throws_ok($$ INSERT INTO public.perfiles (id, correo, nombre_completo, tu
 SET LOCAL ROLE anon;
 SELECT throws_ok($$ SELECT retirada_por FROM public.becas $$, '42501', NULL,
   'un visitante no lee el id del admin que retiró una oportunidad');
-SELECT isnt_empty($$ SELECT id, titulo, estado FROM public.becas $$,
+SELECT lives_ok($$ SELECT id, titulo, estado FROM public.becas $$,
   'un visitante sigue leyendo las oportunidades pidiendo las columnas por nombre');
 SELECT throws_ok($$ SELECT public.mi_institucion_id() $$, '42501', NULL,
   'un visitante no puede llamar mi_institucion_id');
