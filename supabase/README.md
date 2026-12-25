@@ -38,7 +38,7 @@ supabase stop         # apaga la base local
    ```bash
    supabase migration new descripcion_corta
    ```
-2. Escribir el cambio en SQL. Toda tabla nueva lleva `ENABLE ROW LEVEL SECURITY` y sus políticas **en la misma migración**, para que nunca exista sin RLS.
+2. Escribir el cambio en SQL. Toda tabla nueva lleva `ENABLE ROW LEVEL SECURITY`, sus políticas, `REVOKE ALL` y los `GRANT` mínimos que necesite **en la misma migración**, para que nunca exista sin RLS ni con más permisos de los necesarios.
 3. Agregar o ajustar pruebas en `tests/database/`.
 4. Probar en local con `supabase db reset` y `supabase test db`. Todas las pruebas deben pasar.
 5. Actualizar el diccionario de datos y abrir el PR. La migración se aplica en la nube **solo después de fusionar**.
@@ -79,13 +79,15 @@ RLS está activo en **todas** las tablas de `public`. Si una tabla no tiene pol�
 | Tabla | Leer | Crear | Editar | Borrar |
 | :--- | :--- | :--- | :--- | :--- |
 | `perfiles` | El propio perfil; admin todos | — (lo crea el registro, #39) | Solo el nombre (`nombre_completo`) del propio perfil | — |
-| `instituciones` | Visitante: aprobadas. Usuario: aprobadas, la propia y admin todas | Usuario con rol `institucion`, en estado `pendiente` | Solo logo y descripción de la propia, si está `pendiente` o `aprobada` | — (al borrar la cuenta, un trigger cierra sus oportunidades, RN-08) |
-| `becas` | Visitante: activas, vigentes y de institución aprobada. Usuario: además las de su institución, las que guardó y admin todas | Institución aprobada, en `borrador` o `activa` | Institución aprobada, sobre `borrador` o `activa` (puede pasarla a `cerrada`) | — (nunca se borran, RN-20) |
+| `instituciones` | Visitante: aprobadas. Usuario: aprobadas, la propia y admin todas | Usuario con rol `institucion`, en estado `pendiente` | Descripción de la propia, si está `pendiente` o `aprobada`; logo, solo si está `pendiente` (RN-10) | — (al borrar la cuenta, un trigger cierra sus oportunidades, RN-08) |
+| `becas` | Visitante: activas, vigentes y de institución aprobada. Usuario: además las de su institución, las que guardó y admin todas | Institución aprobada, en `borrador`; se publica después de guardar países y carreras (RN-14) | Institución aprobada, sobre `borrador` o `activa` (puede pasarla a `cerrada`) | — (nunca se borran, RN-20) |
 | `beca_paises`, `beca_carreras` | Si se puede ver la oportunidad | Institución aprobada dueña, en `borrador` o `activa` | — | Igual que crear |
 | `paises`, `areas_estudio`, `carreras` | Todos (catálogos) | — (solo por migración) | — | — |
 | `becas_guardadas` | Las propias | Estudiante adulto o con tutor validado, sobre una oportunidad visible | Las propias (no marcar "Ya apliqué" si la oportunidad ya no está activa) | Las propias |
 | `preferencias_notificacion` | Las propias | Adulto o con tutor validado | Las propias | — |
 | `reportes` | Los propios; admin todos | Estudiante, sobre una oportunidad visible | — | — |
+
+En `instituciones` la app debe pedir las columnas por nombre: `select('*')` da *permission denied*, porque algunas columnas no se exponen.
 
 **Funciones que usa la app (`supabase.rpc`)**, solo para `authenticated` y con los permisos de quien llama (RLS se aplica igual):
 
