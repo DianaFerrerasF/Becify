@@ -231,7 +231,7 @@ Los mensajes de las funciones y triggers vienen en español y se pueden mostrar 
 Estos puntos los valida la app y el servidor no los revisa, así que no son una barrera de seguridad:
 
 - **Aviso si el dominio del enlace oficial no coincide con el de la institución** (DEC-22). Es un aviso, no un bloqueo, y todavía no existe en el servidor.
-- **Que el correo del tutor sea distinto del correo del propio menor.** El servidor solo revisa el formato.
+- **Que el correo del tutor sea distinto del correo del propio menor.** Hoy el servidor solo revisa el formato; lo exigirá con #134.
 - **Confirmaciones antes de acciones que no se deshacen**, como cerrar una oportunidad.
 - **Ocultar el botón de reportar a un menor sin tutor validado**, hasta que el servidor lo exija (#134).
 
