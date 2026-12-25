@@ -36,7 +36,7 @@
 
 ## 3. Sprint Backlog
 
-**Pendiente: completar después del cierre del Sprint 3** (21 de diciembre), según lo que se fusione ese día.
+El Sprint 3 cerró sin PR fusionados. Todos sus Issues abiertos, salvo los de construcción, pasan a este sprint.
 
 ### 3.1 Trasladados del Sprint 3, solo revisión y fusión
 
@@ -95,6 +95,14 @@
 | `#122` | Alinear la Política de Privacidad con el esquema de datos | Deurys |
 | Nuevo | Redactar las historias de usuario HU-01 a HU-04 como Issues | Diana |
 
+### 3.6 Creados durante el sprint
+
+| Issue | Título | Responsable |
+| :--- | :--- | :--- |
+| `#131` | Documentar la planificación y el cierre del Sprint 4 | Diana |
+| `#134` | Exigir tutor validado para reportar y un correo de tutor distinto del propio | Deurys (se considera configuración del servidor) |
+| `#135` | Validar en el servidor los enlaces oficiales (DEC-22) | Deurys (se considera configuración del servidor) |
+
 ---
 
 ## 4. Riesgos y Dependencias
@@ -102,7 +110,7 @@
 | Riesgo | Impacto | Respuesta |
 | :--- | :---: | :--- |
 | **El sprint supera la capacidad.** Deurys tiene 16 Issues, entre corregir y por hacer, para unas 16 horas. | Alto | Revisar el avance el domingo 27 de diciembre. Lo que no quepa se planifica para el Sprint 5. Deurys confirma su carga. |
-| **La consulta legal depende del abogado** (`#42`). | Medio | Enviar el documento al inicio del sprint. Si no hay respuesta al cierre, pasa al Sprint 5. |
+| **La consulta legal depende del abogado** (`#42`). | Medio | Documento enviado el 21 de diciembre. Si no hay respuesta al cierre, pasa al Sprint 5. |
 | **Fiestas de fin de año.** | Medio | Avisar el mismo día si cambia la disponibilidad. |
 | **Revisiones cruzadas.** Cada PR lo revisa la otra persona. | Medio | Revisar primero los PR que bloquean a otros: `#108` y `#123`. |
 
