@@ -96,4 +96,6 @@ En `instituciones` la app debe pedir las columnas por nombre: `select('*')` da *
 
 Además de RLS, varias reglas se validan con restricciones (`CHECK`) y triggers: transiciones de estado (RN-17), fecha límite (RN-16), `actualizado_en` (RN-19), coherencia de países y carreras (RN-14, RN-15), edad y tutor (RN-38). El detalle está en el diccionario de datos y en los comentarios de cada migración.
 
+**Fuera de las migraciones:** `becify-dev` tiene la función `public.rls_auto_enable()` y el trigger de eventos `ensure_rls`, creados por Supabase, que activan RLS en toda tabla nueva de `public`. No sustituyen a las migraciones: cada tabla nueva igual debe activar RLS en su migración. Para comprobarlo en otro proyecto: `select evtname from pg_event_trigger where evtname = 'ensure_rls';`
+
 **Pendiente:** las acciones del administrador (aprobar instituciones, retirar oportunidades, resolver reportes) todavía no tienen políticas de escritura. Se definen junto con DEC-49 (dónde trabaja el administrador).
