@@ -147,31 +147,7 @@
 
 ## 4. Consultas para validación legal (reglas marcadas con ⚖)
 
-Las siguientes consultas agrupan los puntos jurídicos pendientes de confirmación con un abogado especialista en derecho digital y protección de datos en República Dominicana:
-
-| # | Consulta legal | Justificación e impacto | Valor provisional en diseño | Reglas |
-| :---: | :--- | :--- | :--- | :--- |
-| **L-1** | ¿La casilla de compromiso del menor de 13 a 17 años, junto con el correo de confirmación y validación enviada al tutor legal, basta como consentimiento para el tratamiento de sus datos, o se exige otro mecanismo? | La Ley 172-13 (Art. 79) remite a la Ley 136-03 para la protección de datos de menores. | Casilla con fecha y versión de los términos, más correo de confirmación al tutor. | RN-38 |
-| **L-2** | ¿Es jurídicamente válido establecer los 13 años como edad mínima de registro para un servicio digital educativo en RD? | La Ley 136-03 define la adolescencia a partir de los 13 años, sin especificar una edad digital de consentimiento. | Edad mínima: 13 años. | RN-38 |
-| **L-3** | ¿Qué requisitos de verificación de vínculo y consentimiento debe cumplir la cuenta de tutor para menores de 13 años? | Determina la arquitectura del flujo de tutores planeado para la Fase 2. | Diferido a Fase 2. | RN-39 |
-| **L-4** | ¿Cuál es el plazo legal recomendado para conservar registros de auditoría y reportes de fraude tras la baja de una institución? | El Art. 15 de la Ley 172-13 vincula la conservación al plazo de prescripción de responsabilidades legales. | Parámetro configurable de 2 años. | RN-37 |
-| **L-5** | Al eliminar una cuenta de estudiante, ¿existe obligación de conservar algún dato desvinculado por razones legales o reportes en los que participó (Art. 8 y 15)? | Define las excepciones técnicas al borrado físico inmediato. | Borrado del perfil y `ON DELETE SET NULL` en reportes. | RN-08, RN-37 |
-| **L-6** | Al operar como dos personas físicas sin sociedad comercial constituida, ¿cómo se declara la responsabilidad del tratamiento, qué domicilio se informa y aplica algún registro de banco de datos? | El Art. 5.3 exige informar identidad y domicilio del responsable del tratamiento. | Co-responsables del equipo; domicilio por definir. | RN-42 |
-| **L-7** | Para alojar la base de datos en servidores cloud fuera del país (Supabase / Firebase), ¿basta el consentimiento expreso e informado del usuario (Art. 80, numerales 1 y 6)? | Regula la transferencia internacional de datos hacia la infraestructura en la nube. | Consentimiento informado en casilla independiente (RN-07). | RN-07 |
-| **L-8** | Revisión formal de los textos de consentimiento, términos de servicio y política de privacidad (finalidad, destinatarios, derechos y casilla separada). | El Art. 5.3 y 5.4 exige información previa clara y consentimiento destacado. | Borradores redactados por el equipo. | RN-07, RN-28 |
-| **L-9** | ¿Resultan aplicables los plazos de 5 días hábiles (acceso) y 10 días hábiles (rectificación/supresión), y qué medio de acreditación de identidad es proporcional? | Define el manual interno de atención de derechos (Art. 13.5). | Plazos de referencia de la Ley 172-13. | RN-41 |
-| **L-10** | ¿Los datos de contacto corporativo de las instituciones (nombre, cargo, correo y teléfono institucional) quedan cubiertos por la excepción del Art. 4.4? | Determina el alcance de las obligaciones sobre cuentas institucionales. | Exigencia de correo con dominio institucional. | RN-10, RN-41 |
-| **L-11** | En relación con las copias de respaldo, ¿cuál es el plazo aceptable de rotación para que los datos de una cuenta eliminada desaparezcan de los respaldos? | Define la política de rotación de exportaciones y su cláusula en el aviso de privacidad. | Rotación periódica documentada en la política. | RN-43 |
-| **L-12** | ¿Qué cláusulas de exención de responsabilidad, normas de publicación y facultad de retiro deben incluirse en los términos aceptados por las instituciones? | Cubre la ventana entre la publicación directa y la moderación por reporte (RN-40). | Moderación posterior con facultad de retiro. | RN-40 |
-| **L-13** | ¿La encuesta anónima de levantamiento de requerimientos requiere algún aviso adicional si no recolecta datos identificables (Art. 5.3 y 72)? | Verifica el cumplimiento del instrumento de investigación del Sprint 0. | Encuesta anónima; CSV resguardados fuera del repositorio. | — |
-| **L-14** | ¿Existen reglamentos complementarios o modificaciones posteriores a la Ley 172-13 aplicables a plataformas móviles en República Dominicana? | Asegura que el marco normativo de referencia esté actualizado. | Ley 172-13 (texto de 2013) y Ley 136-03. | Todas ⚖ |
-| **L-15** | Datos del tutor legal (nombre y correo electrónico proporcionados por el menor): ¿qué base legal ampara su tratamiento? ¿Se requiere documento de identidad del tutor? ¿Qué contenido mínimo debe incluir el correo de confirmación y cuál es el plazo de conservación si el tutor no responde o no autoriza? | El dato del tutor pertenece a un tercero que no inició el registro y se recolecta para ejecutar la verificación de RN-38. | Sin documento de identidad; uso exclusivo para verificación, borrado inmediato ante rechazo/vencimiento o baja de cuenta, y límite de envíos. | RN-38, RN-08 |
-
-**Insumos para la sesión de consulta legal:**
-1. El presente documento (`01-reglas-de-negocio.md`).
-2. Inventario de datos recolectados en el MVP (`correo`, `nombre_completo`, `tramo_edad`, preferencias académicas, token de notificaciones, marcas de tiempo de aceptación y, para el tramo de 13 a 17 años, nombre y correo del tutor legal).
-3. Arquitectura de almacenamiento en Supabase y Firebase (`docs/02-stack-y-seguridad.md`).
-4. Flujos de registro, validación de tutor, eliminación de cuenta y reporte de oportunidades.
+Las consultas jurídicas pendientes de confirmar con un abogado, su estado y sus respuestas están en [`docs/legal/consultas-legales.md`](../legal/consultas-legales.md). Ese documento es la única fuente de las consultas: las reglas marcadas con ⚖ citan allí su código (por ejemplo, `L-1`).
 
 ---
 
