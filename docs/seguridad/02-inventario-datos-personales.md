@@ -28,6 +28,7 @@ Registro de **qué datos personales guarda Becify, para qué, quién los ve, cu�
 | Correo electrónico | Iniciar sesión y recuperar la cuenta | Consentimiento al registrarse (términos) | El propio usuario; el equipo solo en el panel de Supabase | Mientras exista la cuenta | Al borrar la cuenta | 🧒 |
 | Contraseña (solo el hash) | Autenticación | Ídem | Nadie (Supabase guarda solo el hash) | Ídem | Ídem | 🧒 |
 | Fechas de registro y último acceso, sesiones (IP y navegador) | Seguridad de la sesión | Interés legítimo de seguridad | Solo el equipo en el panel | Según los registros de Supabase | Automático por Supabase; las sesiones se borran con la cuenta | 🧒 |
+| Datos que envía Google al iniciar sesión (RN-04): nombre, enlace a la foto, correo e identificador de la cuenta, en los metadatos del usuario | Solo el correo y el identificador sirven para iniciar sesión | Consentimiento al elegir Google | Solo el equipo en el panel | **Decisión:** el nombre y la foto no se usan, y la foto se borra para todos los usuarios, no solo para menores (RN-25). Se implementa en #99 | Al borrar la cuenta | 🧒 |
 
 ### 2.2 `public.perfiles`
 
@@ -61,7 +62,7 @@ Registro de **qué datos personales guarda Becify, para qué, quién los ve, cu�
 | Dato | Finalidad | Base legal (propuesta) | Quién lo ve | Retención (propuesta) | Cómo se borra | Menor |
 | :--- | :--- | :--- | :--- | :--- | :--- | :-: |
 | `reportado_por` | Saber quién reportó y evitar reportes repetidos | Interés legítimo (moderación, RN-40) | El propio estudiante; admin | Mientras exista la cuenta | Al borrar la cuenta pasa a `NULL`: el reporte queda **anónimo** para no perder la moderación | 🧒 |
-| `motivo` | Revisar la irregularidad | Ídem | Ídem | Mientras exista la oportunidad (nunca se borran, RN-20) | No se borra; **no debe contener datos personales** (aviso en el formulario) | 🧒 |
+| `motivo` | Revisar la irregularidad | Ídem | Ídem | Mientras exista la oportunidad. Si la institución se da de baja, 2 años después de la baja (RN-37 y DEC-07, plazo provisional hasta #42) | Hoy no se borra: falta la purga a los 2 años (sección 3). **No debe contener datos personales** (aviso en el formulario) | 🧒 |
 
 ### 2.6 `public.instituciones` (datos de contacto)
 
@@ -93,6 +94,9 @@ Son datos **de una organización**, no de una persona, salvo el vínculo con la 
 - Que el **usuario** pueda borrar su cuenta desde la app (RF-08, historia HU-12 del Product Backlog). Borrar en `auth.users` requiere la clave `service_role`, así que debe hacerse con una **Edge Function** que verifique la sesión, borre la cuenta y no exponga la clave. Afecta la pantalla de perfil (Diana).
 - **Copias de seguridad:** un dato borrado puede seguir en una copia temporal hasta que esta caduque. Se documenta en #77.
 - **Menores:** borrar la cuenta y los datos del tutor si el tutor no autoriza o vence el plazo. Es parte de #41.
+- **Purga a los 2 años (RN-37):** tras la baja de una institución, borrar o disociar sus reportes y el historial de quién la aprobó cuando pase el plazo. Hoy no existe esa tarea.
+- **Traza del acceso del admin (RN-27):** el admin puede leer todos los perfiles, pero no queda registro de qué perfil consultó ni cuándo. Falta una bitácora de esos accesos.
+- **Foto de Google:** borrarla de los metadatos del usuario al iniciar sesión con Google. Es parte de #99.
 
 ---
 
@@ -104,9 +108,10 @@ Comparé la política con el esquema actual. Estas diferencias se corrigen en **
 | :--- | :--- | :--- | :--- |
 | 4.1 | Se guardan "preferencias académicas de filtrado (nivel, carreras o áreas de interés y país)" del estudiante | **No hay** tabla ni columnas para eso | Decidir si entra al MVP. Si no, quitarlo de la política. |
 | 4.2 | Se guarda el "token del dispositivo para alertas push" | **No hay** dónde guardarlo todavía | Se agregará con FCM; registrar aquí cuando exista (es un dato personal). |
-| 4.3 | No menciona cuánto tiempo se guardan los datos | Ninguna regla de retención | La consulta legal (#42) define los plazos; la columna "Retención" de este documento es la propuesta. |
+| 4.3 | No menciona cuánto tiempo se guardan los datos | Solo RN-37 (DEC-07) fija un plazo: 2 años tras la baja de una institución, provisional y sin purga automática todavía | Mencionar ese plazo en la política. La consulta legal (#42) confirma los plazos; la columna "Retención" de este documento es la propuesta. |
 | 4.4 | Al borrar la cuenta "se borran de inmediato" los datos del estudiante | Cierto para perfil, guardados y preferencias; los **reportes quedan anónimos** | Mencionar en la política que los reportes se conservan sin identificar a quien los hizo. |
 | 4.5 | Las instituciones dan un "correo electrónico corporativo de contacto" | Solo existe el correo de la **cuenta** (`perfiles.correo`) | Aclarar en la política que es el correo de la cuenta, o agregar el campo si se necesita uno distinto. |
+| 4.6 | En las cuentas de estudiantes no menciona el nombre | Se guarda `perfiles.nombre_completo` (RN-25: "nombre o alias de perfil") | Agregar el nombre o alias a la lista de datos de las cuentas de estudiantes. |
 
 > Cambiar la política es trabajo compartido: el texto lo publica el equipo y lo revisa el abogado (#42).
 
@@ -127,6 +132,7 @@ Detalles de minimización encontrados al hacer este inventario:
 | :--- | :--- | :--- |
 | Encuesta (Netlify Forms) | Respuestas sin nombre ni correo; Netlify registra IP y navegador | Las respuestas individuales **nunca** se suben al repositorio; solo resultados agregados. |
 | Firebase Cloud Messaging (futuro) | Token del dispositivo | Ver 4.2. |
+| Zoho Mail (`contacto@becify.app`, #52) | Nombre, correo y contenido de los mensajes que se envían al canal oficial, incluidas las solicitudes de derechos ARCO | **No se borran al borrar la cuenta.** Hay que definir cuánto se conservan y borrarlos a mano si el titular lo pide. |
 | Servidores de Supabase | Todo lo anterior | Pueden estar fuera de República Dominicana (la política ya lo informa). |
 
 ---
@@ -138,4 +144,5 @@ Detalles de minimización encontrados al hacer este inventario:
 
 | Fecha | Cambio |
 | :--- | :--- |
+| 2026-12-25 | Correcciones de la revisión: datos de Google, plazo de RN-37, nombre en la comparación con la política, Zoho Mail y traza del acceso del admin (RN-27). |
 | 2026-12-19 | Primera versión, según las migraciones 1 a 6 y la Política de Privacidad v0.1. |
