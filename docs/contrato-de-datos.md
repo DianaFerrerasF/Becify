@@ -58,7 +58,7 @@ Columnas marcadas con **L** se pueden leer, **C** enviar al crear y **E** enviar
 | `tipo_oportunidad` | enum | ✔ | ✔ | ✔ | Por defecto `beca_completa`. |
 | `fecha_limite` | date | ✔ | ✔ | ✔ | No puede ser pasada al publicar (RN-16). Se interpreta en hora de República Dominicana. |
 | `enlace_oficial` | varchar(500) | ✔ | ✔ | ✔ | Debe empezar con `https://` y tener un dominio válido (RN-18). |
-| `estado` | enum | ✔ | ✔ | ✔ | Solo `borrador` o `activa` al crear. Transiciones permitidas en la sección 5. |
+| `estado` | enum | ✔ | ✔ | ✔ | Al crear, solo `borrador`: crear en `activa` falla porque todavía no tiene países (RN-14). Se publica con el flujo de la sección 4. Transiciones permitidas en la sección 5. |
 | `motivo_cierre` | text | ✔ | | ✔ | Obligatorio al pasar a `cerrada`. Máximo 1000. |
 | `motivo_retiro`, `retirada_en` | text / timestamptz | ✔ | | | Los llena el admin al retirar. |
 | `retirada_por` | uuid | | | | Id del admin. **No se lee** desde la app (migración 6). |
@@ -164,6 +164,19 @@ Conviene guardarlos en caché en la app: cambian muy poco.
 | `resuelto_por` | uuid | | | Id del admin. **No se lee** desde la app (migración 6). |
 
 - Solo estudiantes. Cada uno ve **solo los suyos**.
+- **Menor sin tutor validado:** hoy sí puede reportar, aunque no puede guardar oportunidades. **Decisión:** debe esperar a que el tutor valide, igual que para guardar. El cambio de esquema va en #134; hasta entonces, la app debe ocultar o desactivar el botón de reportar en ese caso.
+
+### 3.9 Columnas que pueden venir vacías (`NULL`)
+
+Para definir los modelos en Dart, estas columnas que la app lee pueden ser `NULL`. Todas las demás columnas legibles siempre traen valor.
+
+| Tabla | Columnas que pueden ser `NULL` |
+| :--- | :--- |
+| `becas` | `motivo_cierre`, `motivo_retiro`, `retirada_en`, `actualizado_en` (hasta la primera edición) |
+| `instituciones` | `sitio_web`, `url_logo`, `descripcion` |
+| `perfiles` | `consentimiento_datos_en`, `tutor_nombre`, `tutor_correo`, `tutor_resolucion`, `tutor_aviso_enviado_en`, `tutor_resuelto_en` (los datos del tutor solo existen si es menor) |
+| `becas_guardadas` | `aplicada_en` (hasta marcar "Ya apliqué") |
+| `reportes` | `reportado_por` (si se borró la cuenta de quien reportó), `resolucion`, `resuelto_en` |
 
 ---
 
@@ -205,11 +218,26 @@ Los mensajes de las funciones y triggers vienen en español y se pueden mostrar 
 | `23503` | Código que no está en un catálogo | "Elige una opción de la lista." |
 | `22023` | Parámetro fuera de límite (por ejemplo, más de 50 países) | El mensaje del servidor. |
 
-Una consulta de lectura que RLS no permite **no da error**: devuelve una lista vacía.
+**Leer sin permiso:** depende de si el rol tiene permiso sobre la tabla.
+- Si no lo tiene, da `42501`. Por ejemplo, un visitante que lee `perfiles`, `becas_guardadas` o `reportes`.
+- Si lo tiene pero RLS filtra las filas, no da error: devuelve una lista vacía. Por ejemplo, un estudiante que pide la oportunidad guardada de otro.
+
+**Ediciones sin efecto:** editar una fila que RLS no deja editar (una beca ajena o cerrada, o intentar reabrirla) **no da error: cambia 0 filas**. La app debe usar `.update(...).select('id')` y tratar la lista vacía como "No se guardó".
 
 ---
 
-## 7. Pendiente (no forma parte del contrato todavía)
+## 7. Lo que valida solo la app
+
+Estos puntos los valida la app y el servidor no los revisa, así que no son una barrera de seguridad:
+
+- **Aviso si el dominio del enlace oficial no coincide con el de la institución** (DEC-22). Es un aviso, no un bloqueo, y todavía no existe en el servidor.
+- **Que el correo del tutor sea distinto del correo del propio menor.** El servidor solo revisa el formato.
+- **Confirmaciones antes de acciones que no se deshacen**, como cerrar una oportunidad.
+- **Ocultar el botón de reportar a un menor sin tutor validado**, hasta que el servidor lo exija (#134).
+
+Los campos obligatorios y formatos (largo del título, `https://`, formato de correo) también se validan en el formulario para avisar antes de enviar, pero esos sí los revisa el servidor (secciones 3 y 5).
+
+## 8. Pendiente (no forma parte del contrato todavía)
 
 - Leer `verificada_en` de instituciones aprobadas (DB-6).
 - Acciones del admin: aprobar instituciones, retirar oportunidades, resolver reportes (DEC-49).
@@ -219,10 +247,11 @@ Una consulta de lectura que RLS no permite **no da error**: devuelve una lista v
 
 ---
 
-## 8. Registro de cambios
+## 9. Registro de cambios
 
 | Fecha | Cambio | Afecta a la app |
 | :--- | :--- | :--- |
+| 2026-12-25 | Correcciones de la revisión: crear solo en `borrador`, ediciones sin efecto, columnas que pueden ser `NULL`, lectura sin permiso, lo que valida solo la app y la decisión sobre los reportes de menores. | Sí: usar `.update(...).select('id')` y modelos con campos opcionales. |
 | 2026-12-19 | Migración 6: función `mi_institucion_id()`; `becas.retirada_por` y `reportes.resuelto_por` dejan de leerse. | Sí: en `becas` y `reportes` hay que pedir las columnas por nombre. |
 | 2026-12-08 | Migración 5: `paises`, `carreras`, `areas_estudio`, `beca_paises`, `beca_carreras` y las dos funciones RPC. Se eliminan `becas.pais` y `becas.area_estudio`. | Sí: países y carreras se leen de las tablas nuevas y se guardan con las funciones. |
 | 2026-12-08 | Migración 4: políticas de lectura unificadas. | No cambia lo que la app puede hacer. |
