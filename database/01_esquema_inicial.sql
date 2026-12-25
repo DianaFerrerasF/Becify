@@ -7,6 +7,9 @@
 -- FECHA: Noviembre 2026
 -- ALINEADO CON: docs/sprint-0/01-reglas-de-negocio.md (RN-01 a RN-43)
 -- ============================================================================
+-- HISTÓRICO (desde el PR #94): este script ya no se ejecuta. El esquema vigente
+-- está en supabase/migrations/ (ver supabase/README.md). Se conserva como
+-- referencia del diseño inicial del Sprint 0.
 
 -- Habilitar extensiones para generar identificadores únicos UUID
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
