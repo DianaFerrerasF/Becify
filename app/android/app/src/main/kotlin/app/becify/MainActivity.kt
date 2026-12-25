@@ -1,4 +1,4 @@
-package app.becify.becify
+package app.becify
 
 import io.flutter.embedding.android.FlutterActivity
 

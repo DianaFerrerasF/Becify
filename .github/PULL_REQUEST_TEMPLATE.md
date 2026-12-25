@@ -16,3 +16,4 @@ Describe brevemente qué implementa o corrige este Pull Request.
 - [ ] Reglas de acceso (RLS) y validaciones de seguridad verificadas (si aplica)
 - [ ] Documentación en `/docs` actualizada (si aplica)
 - [ ] Código claro, simple y comentado
+- [ ] Las correcciones de la revisión que quedaron fuera de este PR tienen su Issue (#N) (si aplica)
